@@ -1,3 +1,52 @@
-export default function Home() {
-  return <></>;
+import Image from "next/image";
+import Link from "next/link";
+import { Leaf } from "lucide-react";
+
+import { getWelcomeData } from "@/lib/data";
+import { Button } from "@/components/ui/button";
+
+export default async function Home() {
+  const { title, slogan, footerText, illustration } = await getWelcomeData();
+
+  return (
+    <div className="flex flex-col flex-1">
+      <main className="flex-grow flex flex-col items-center justify-center p-6 text-center space-y-8">
+        <div className="w-full max-w-2xl mx-auto">
+          <Image
+            src={illustration.imageUrl}
+            alt={illustration.description}
+            width={1200}
+            height={800}
+            className="rounded-xl shadow-2xl object-cover w-full h-auto aspect-[3/2]"
+            data-ai-hint={illustration.imageHint}
+            priority
+          />
+        </div>
+
+        <div className="space-y-4">
+          <div className="flex items-center justify-center gap-3">
+            <Leaf className="h-8 w-8 md:h-10 md:w-10 text-primary" />
+            <h1 className="text-4xl md:text-6xl font-headline font-bold text-primary tracking-tight">
+              {title}
+            </h1>
+          </div>
+          <p className="text-lg md:text-xl text-primary/80 max-w-md mx-auto">
+            {slogan}
+          </p>
+        </div>
+
+        <Button
+          asChild
+          size="lg"
+          className="bg-accent hover:bg-accent/90 text-accent-foreground px-12 py-7 text-lg font-bold rounded-full shadow-lg transform transition-transform hover:scale-105"
+        >
+          <Link href="/login">Comenzar</Link>
+        </Button>
+      </main>
+
+      <footer className="w-full bg-secondary py-4 px-6 text-center mt-auto">
+        <p className="text-sm text-secondary-foreground">{footerText}</p>
+      </footer>
+    </div>
+  );
 }

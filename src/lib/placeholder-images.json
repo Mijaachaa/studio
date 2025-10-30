@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "welcome-illustration",
+      "description": "An abstract illustration symbolizing nutrition and growth with green and natural elements.",
+      "imageUrl": "https://images.unsplash.com/photo-1546069180-03e8633ef134?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxudXRyaXRpb24lMjBncm93dGh8ZW58MHx8fHwxNzYxNzgzMzgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nutrition growth"
+    }
+  ]
 }
