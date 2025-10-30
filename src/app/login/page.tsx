@@ -16,21 +16,21 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-mint to-celadon-light">
-      <div className="grid md:grid-cols-2 min-h-screen">
-        <div className="hidden md:flex items-center justify-center p-8">
+      <div className="grid md:grid-cols-5 min-h-screen">
+        <div className="hidden md:flex items-center justify-center p-8 md:col-span-2">
           <Image
-            src="https://picsum.photos/seed/login-wellness/1200/1200"
-            alt="Wellness and nutrition illustration"
-            width={1200}
-            height={1200}
-            className="rounded-2xl shadow-2xl object-cover w-full h-full max-h-[80vh] aspect-square"
-            data-ai-hint="wellness nutrition"
+            src="https://picsum.photos/seed/nutrition-focus/800/1000"
+            alt="Healthy food bowl"
+            width={800}
+            height={1000}
+            className="rounded-2xl shadow-2xl object-cover w-full h-full max-h-[90vh]"
+            data-ai-hint="healthy food"
           />
         </div>
 
-        <div className="flex flex-col items-center justify-center p-6 md:p-12">
-          <Card className="w-full max-w-md bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border-none">
-            <CardContent className="p-8 md:p-10">
+        <div className="flex flex-col items-center justify-center p-6 md:p-12 md:col-span-3">
+          <Card className="w-full max-w-lg bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border-none">
+            <CardContent className="p-8 md:p-12">
               <div className="text-center mb-8">
                 <h1 className="text-4xl font-headline font-bold text-primary tracking-tight">
                   MN Optimization
