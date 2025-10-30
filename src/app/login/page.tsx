@@ -15,20 +15,20 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-mint to-celadon-light">
-      <div className="grid md:grid-cols-5 min-h-screen">
-        <div className="hidden md:flex items-center justify-center p-8 md:col-span-2">
+    <div className="min-h-screen bg-gradient-to-b from-mint to-celadon-light flex items-center justify-center p-4">
+      <div className="grid md:grid-cols-3 w-full max-w-6xl">
+        <div className="hidden md:flex items-center justify-center p-8 md:col-span-1">
           <Image
-            src="https://picsum.photos/seed/nutrition-focus/800/1000"
+            src="https://picsum.photos/seed/nutrition-close/600/800"
             alt="Healthy food bowl"
-            width={800}
-            height={1000}
-            className="rounded-2xl shadow-2xl object-cover w-full h-full max-h-[90vh]"
+            width={600}
+            height={800}
+            className="rounded-2xl shadow-2xl object-cover w-full h-auto max-h-[80vh]"
             data-ai-hint="healthy food"
           />
         </div>
 
-        <div className="flex flex-col items-center justify-center p-6 md:p-12 md:col-span-3">
+        <div className="flex flex-col items-center justify-center md:col-span-2">
           <Card className="w-full max-w-lg bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border-none">
             <CardContent className="p-8 md:p-12">
               <div className="text-center mb-8">
@@ -102,7 +102,7 @@ export default function LoginPage() {
               </div>
             </CardContent>
           </Card>
-          <footer className="text-center mt-8">
+          <footer className="text-center mt-8 md:hidden">
             <p className="text-sm text-primary/60">MN Optimization © 2025</p>
           </footer>
         </div>
