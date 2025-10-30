@@ -17,6 +17,7 @@ export default {
       colors: {
         mint: '#5DB790',
         celadon: '#AFF2AE',
+        'celadon-light': '#A7D7C5',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
