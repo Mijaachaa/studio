@@ -155,6 +155,40 @@
         "quantity",
         "unit"
       ]
+    },
+    "Alimento": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Alimento",
+      "description": "Represents a food item available for menus.",
+      "type": "object",
+      "properties": {
+        "nombre": {
+          "type": "string"
+        },
+        "grupo": {
+          "type": "string"
+        },
+        "caloriasPorRacion": {
+          "type": "number"
+        },
+        "unidad": {
+          "type": "string"
+        },
+        "porcionSugerida": {
+          "type": "number"
+        },
+        "imagenURL": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "nombre",
+        "grupo",
+        "caloriasPorRacion",
+        "unidad",
+        "porcionSugerida"
+      ]
     }
   },
   "auth": {
@@ -192,6 +226,16 @@
             "$ref": "#/entities/Suggestion"
           },
           "description": "Stores suggestions submitted by users. Includes the `userId` to associate suggestions with users."
+        }
+      },
+      {
+        "path": "/alimentos/{alimentoId}",
+        "definition": {
+          "entityName": "Alimento",
+          "schema": {
+            "$ref": "#/entities/Alimento"
+          },
+          "description": "Stores available food items. All authenticated users can read this collection."
         }
       }
     ]

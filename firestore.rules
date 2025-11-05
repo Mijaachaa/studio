@@ -20,6 +20,11 @@ service cloud.firestore {
       allow update, delete: if request.auth != null && get(/databases/$(database)/documents/menus/$(menuId)).data.userId == request.auth.uid;
     }
 
+    // Alimentos: todos los usuarios autenticados pueden leer
+    match /alimentos/{alimentoId} {
+      allow read: if request.auth != null;
+    }
+
     // Sugerencias: el usuario puede enviar, el admin puede leer
     match /suggestions/{suggestionId} {
       allow create: if request.auth != null;

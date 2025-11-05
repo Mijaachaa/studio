@@ -1,7 +1,7 @@
 'use client';
 
 import { useUser, useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, query, where, orderBy } from 'firebase/firestore';
+import { collection, query, where, orderBy, limit } from 'firebase/firestore';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { PlusCircle, Send, MenuSquare, Settings, LogOut, User as UserIcon, FileText, CheckCircle, Utensils, Save, Home, PanelLeft } from 'lucide-react';
@@ -16,6 +16,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import Link from 'next/link';
 
 export default function DashboardPage() {
     const { user } = useUser();
@@ -26,21 +27,14 @@ export default function DashboardPage() {
         if (!user) return null;
         return query(
             collection(firestore, 'menus'),
-            where('userId', '==', user.uid)
+            where('userId', '==', user.uid),
+            orderBy('createdAt', 'desc'),
+            limit(3)
         );
     }, [firestore, user]);
 
     const { data: menus, isLoading: isLoadingMenus } = useCollection(menusQuery);
 
-    const sortedMenus = useMemo(() => {
-        if (!menus) return [];
-        return [...menus].sort((a, b) => {
-            const dateA = a.createdAt?.seconds || 0;
-            const dateB = b.createdAt?.seconds || 0;
-            return dateB - dateA;
-        });
-    }, [menus]);
-    
     const handleLogout = () => {
         getAuth().signOut();
     };
@@ -139,8 +133,10 @@ export default function DashboardPage() {
                                 <p className="text-muted-foreground">
                                     Sigue los pasos para obtener nuevos menús alimenticios adaptados a tus requerimientos.
                                 </p>
-                                <Button size="lg" className="w-full md:w-auto bg-accent hover:bg-accent/90 text-accent-foreground">
+                                <Button asChild size="lg" className="w-full md:w-auto bg-accent hover:bg-accent/90 text-accent-foreground">
+                                  <Link href="/create-menu">
                                     <PlusCircle className="mr-2 h-5 w-5" /> Crear menú del día
+                                  </Link>
                                 </Button>
                             </div>
                             <div className="flex-shrink-0">
@@ -193,7 +189,7 @@ export default function DashboardPage() {
                             </CardHeader>
                             <CardContent>
                                 {isLoadingMenus && <p>Cargando menús...</p>}
-                                {!isLoadingMenus && (!sortedMenus || sortedMenus.length === 0) && (
+                                {!isLoadingMenus && (!menus || menus.length === 0) && (
                                     <div className="text-center text-gray-500 py-8">
                                         <FileText className="mx-auto h-12 w-12 text-gray-400" />
                                         <p className="mt-4 font-semibold">Aún no has creado ningún menú.</p>
@@ -201,7 +197,7 @@ export default function DashboardPage() {
                                     </div>
                                 )}
                                 <div className="space-y-4">
-                                    {sortedMenus?.slice(0, 3).map((menu) => (
+                                    {menus?.map((menu) => (
                                         <div key={menu.id} className="flex items-center justify-between rounded-lg border p-4 bg-gray-50 hover:bg-gray-100 transition-colors">
                                             <div>
                                                 <p className="font-semibold">{menu.title}</p>
