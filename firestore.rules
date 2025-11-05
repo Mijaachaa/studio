@@ -1,0 +1,97 @@
+/**
+ * @fileoverview Firestore Security Rules for MN Optimization App
+ *
+ * Core Philosophy:
+ * This ruleset enforces a user-ownership model for menus and users can submit suggestions.
+ * Administrative privileges are checked for managing suggestions.
+ *
+ * Data Structure:
+ * - /users/{userId}: Stores user profile data.
+ * - /menus/{menuId}: Stores menus created by users, with a `userId` field for ownership.
+ * - /suggestions/{suggestionId}: Stores user suggestions, with a `userId` field and `status` field for tracking.
+ *
+ * Key Security Decisions:
+ * - Users can only read their own profile data.
+ * - Users can only manage their own menus.
+ * - Only authenticated users can create suggestions.
+ * - Only users with the 'admin' role can read, update, or delete suggestions.
+ * - User listing is not allowed to protect user privacy.
+ *
+ * Denormalization for Authorization:
+ * - The `menus` and `suggestions` collections include the `userId` field to enable authorization
+ *   without needing to perform additional `get()` operations on the `/users/{userId}` document.
+ *   This improves performance and simplifies the security rules.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Allows users to read their own profile data.
+     * @path /users/{userId}
+     * @allow (get, list) if the user is signed in and the requested userId matches their own.
+     * @deny (get, list) if the user is not signed in or the requested userId does not match their own.
+     * @principle Enforces document ownership for reads.
+     */
+    match /users/{userId} {
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if false;
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isOwner(userId);
+      allow delete: if false;
+    }
+
+    /**
+     * @description Allows users to manage their own menus.
+     * @path /menus/{menuId}
+     * @allow (create) if the user is signed in.
+     * @allow (read, update, delete) if the user is signed in and owns the menu.
+     * @deny (create, update, delete) if the user is not signed in or does not own the menu.
+     * @principle Enforces document ownership for writes, and allows public reads.
+     */
+    match /menus/{menuId} {
+      allow get: if isSignedIn() && isOwnerOfMenu(resource.data.userId);
+      allow list: if isSignedIn() && isOwnerOfMenu(resource.data.userId);
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && isExistingOwnerOfMenu(resource.data.userId);
+      allow delete: if isSignedIn() && isExistingOwnerOfMenu(resource.data.userId);
+    }
+
+    /**
+     * @description Allows users to create suggestions, and admins to manage them.
+     * @path /suggestions/{suggestionId}
+     * @allow (create) if the user is signed in.
+     * @allow (read, update, delete) if the user is signed in and has the 'admin' role.
+     * @deny (create) if the user is not signed in.
+     * @deny (read, update, delete) if the user is not signed in or does not have the 'admin' role.
+     * @principle Restricts write access to admins, allows public reads.
+     */
+    match /suggestions/{suggestionId} {
+      allow get: if isSignedIn() && isAdmin();
+      allow list: if isSignedIn() && isAdmin();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && isAdmin();
+      allow delete: if isSignedIn() && isAdmin();
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    function isOwnerOfMenu(userId) {
+          return request.auth.uid == userId;
+    }
+
+    function isExistingOwnerOfMenu(userId) {
+        return request.auth.uid == userId && resource != null;
+    }
+
+    function isAdmin() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user within the MN Optimization application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name of the user."
+        },
+        "role": {
+          "type": "string",
+          "description": "Role of the user (e.g., 'user' or 'admin')."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user account was created.",
+          "format": "date-time"
+        },
+        "lastLogin": {
+          "type": "string",
+          "description": "Timestamp indicating the last time the user logged in.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "displayName",
+        "role",
+        "createdAt",
+        "lastLogin"
+      ]
+    },
+    "Menu": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Menu",
+      "type": "object",
+      "description": "Represents a menu created by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Menu entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Menu)"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the menu."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the menu."
+        },
+        "energyRequirement": {
+          "type": "number",
+          "description": "Energy requirement of the menu."
+        },
+        "ageGroup": {
+          "type": "string",
+          "description": "Age group for which the menu is designed (e.g., 'Primaria')."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the menu was created.",
+          "format": "date-time"
+        },
+        "ingredients": {
+          "type": "array",
+          "description": "List of ingredients in the menu.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "description",
+        "energyRequirement",
+        "ageGroup",
+        "createdAt",
+        "ingredients"
+      ]
+    },
+    "Suggestion": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Suggestion",
+      "type": "object",
+      "description": "Represents a suggestion or message sent by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Suggestion entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Suggestion)"
+        },
+        "message": {
+          "type": "string",
+          "description": "The suggestion message."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the suggestion was created.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the suggestion (e.g., 'pending' or 'reviewed')."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "message",
+        "createdAt",
+        "status"
+      ]
+    },
+    "Ingredient": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Ingredient",
+      "type": "object",
+      "description": "Represents an ingredient used in a menu.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the ingredient."
+        },
+        "quantity": {
+          "type": "number",
+          "description": "Quantity of the ingredient."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unit of measurement for the ingredient quantity."
+        }
+      },
+      "required": [
+        "name",
+        "quantity",
+        "unit"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. Only the authenticated user can read their own profile.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/menus/{menuId}",
+        "definition": {
+          "entityName": "Menu",
+          "schema": {
+            "$ref": "#/backend/entities/Menu"
+          },
+          "description": "Stores menus created by users. Each menu document includes the `userId` for authorization independence.",
+          "params": [
+            {
+              "name": "menuId",
+              "description": "The unique identifier of the menu."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/suggestions/{suggestionId}",
+        "definition": {
+          "entityName": "Suggestion",
+          "schema": {
+            "$ref": "#/backend/entities/Suggestion"
+          },
+          "description": "Stores suggestions submitted by users. Includes the `userId` to associate suggestions with users.",
+          "params": [
+            {
+              "name": "suggestionId",
+              "description": "The unique identifier of the suggestion."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support the MN Optimization application, focusing on user-specific data and suggestions. It prioritizes authorization independence to ensure secure and scalable operations. The structure leverages path-based ownership for user-specific data (menus and suggestions) and separates data with different access requirements into distinct collections, thereby simplifying security rules and enabling secure list operations.\n\nAuthorization Independence is achieved by storing the `userId` within the `menus` and `suggestions` documents. This eliminates the need for `get()` calls in security rules to verify ownership based on the parent `users` document, enabling atomic operations.\n\nQAPs (Rules are not Filters) is supported through structural segregation and the enforcement of homogeneous security postures within each collection. The `/users/{userId}/menus` and `/users/{userId}/suggestions` paths ensure that only the specific user's data is accessed, preventing unauthorized listing of other users' content. The `/suggestions` collection is secured to allow only authenticated users to create suggestions while restricting read/write access to admins (determined by checking for admin privileges in the `/users/{userId}` document)."
+  }
+}
