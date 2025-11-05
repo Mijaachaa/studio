@@ -1,33 +1,75 @@
-
 'use client';
 
 import { useState } from 'react';
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, Lock, Eye, EyeOff, Chrome, Facebook } from "lucide-react";
+import { useForm, SubmitHandler } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Mail, Lock, Eye, EyeOff } from "lucide-react";
+import { useRouter } from 'next/navigation';
+import { useAuth } from '@/firebase';
+import { initiateEmailSignIn } from '@/firebase/non-blocking-login';
+import { useToast } from '@/hooks/use-toast';
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent } from "@/components/ui/card";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+
+
+const loginSchema = z.object({
+  email: z.string().email({ message: "Por favor, introduce un correo electrónico válido." }),
+  password: z.string().min(6, { message: "La contraseña debe tener al menos 6 caracteres." }),
+});
+
+type LoginFormValues = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const router = useRouter();
+  const auth = useAuth();
+  const { toast } = useToast();
+
+  const form = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
+
+  const onSubmit: SubmitHandler<LoginFormValues> = async (data) => {
+    try {
+      initiateEmailSignIn(auth, data.email, data.password);
+      toast({
+        title: "Iniciando sesión...",
+        description: "Serás redirigido en un momento.",
+      });
+      // The auth state listener in useAuthSession will handle redirection
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Error de inicio de sesión",
+        description: "Las credenciales son incorrectas. Por favor, inténtalo de nuevo.",
+      });
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-mint to-celadon-light flex items-center justify-center p-4">
-      <div className="w-full max-w-6xl bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border-none overflow-hidden md:grid md:grid-cols-5">
-        <div className="hidden md:block md:col-span-2">
+      <div className="w-full max-w-4xl bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border-none overflow-hidden grid md:grid-cols-2">
+        <div className="hidden md:block">
           <Image
-            src="https://picsum.photos/seed/veggies/600/800"
+            src="https://picsum.photos/seed/nutrition-login/600/800"
             alt="Healthy food"
             width={600}
             height={800}
             className="object-cover w-full h-full"
-            data-ai-hint="healthy vegetables"
+            data-ai-hint="nutrition wellness"
           />
         </div>
 
-        <div className="md:col-span-3 flex flex-col justify-center p-8 md:p-12">
+        <div className="flex flex-col justify-center p-8 md:p-12">
           <div className="text-center mb-8">
             <h1 className="text-4xl font-headline font-bold text-primary tracking-tight">
               MN Optimization
@@ -37,37 +79,59 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <form className="space-y-6 max-w-md mx-auto w-full">
-            <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input 
-                type="email" 
-                placeholder="Correo electrónico" 
-                className="pl-10 h-12"
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 max-w-md mx-auto w-full">
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <div className="relative">
+                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                      <FormControl>
+                        <Input type="email" placeholder="Correo electrónico" className="pl-10 h-12" {...field} />
+                      </FormControl>
+                    </div>
+                    <FormMessage />
+                  </FormItem>
+                )}
               />
-            </div>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input
-                type={showPassword ? "text" : "password"}
-                placeholder="Contraseña"
-                className="pl-10 pr-10 h-12"
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <div className="relative">
+                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                       <FormControl>
+                        <Input
+                          type={showPassword ? "text" : "password"}
+                          placeholder="Contraseña"
+                          className="pl-10 pr-10 h-12"
+                          {...field}
+                        />
+                       </FormControl>
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                      >
+                        {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                      </button>
+                    </div>
+                     <FormMessage />
+                  </FormItem>
+                )}
               />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+              <Button
+                type="submit"
+                className="w-full bg-accent hover:bg-accent/90 text-accent-foreground h-12 text-base font-bold rounded-lg shadow-md transform transition-transform hover:scale-105"
+                disabled={form.formState.isSubmitting}
               >
-                {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-              </button>
-            </div>
-            <Button
-              type="submit"
-              className="w-full bg-accent hover:bg-accent/90 text-accent-foreground h-12 text-base font-bold rounded-lg shadow-md transform transition-transform hover:scale-105"
-            >
-              Iniciar sesión
-            </Button>
-          </form>
+                Iniciar sesión
+              </Button>
+            </form>
+          </Form>
           
           <div className="text-center text-sm text-gray-500 mt-6">
             <p>
@@ -77,29 +141,6 @@ export default function LoginPage() {
               </Link>
             </p>
           </div>
-
-          <div className="relative my-6 max-w-md mx-auto w-full">
-            <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t border-border"></span>
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-white px-2 text-muted-foreground">
-                O inicia sesión con
-              </span>
-            </div>
-          </div>
-
-          <div className="flex justify-center space-x-4">
-              <Button variant="outline" size="icon" className="rounded-full border-gray-300 text-gray-500 hover:bg-gray-100 hover:text-black">
-                  <Chrome className="h-5 w-5" />
-              </Button>
-               <Button variant="outline" size="icon" className="rounded-full border-gray-300 text-gray-500 hover:bg-gray-100 hover:text-blue-600">
-                  <Facebook className="h-5 w-5" />
-              </Button>
-          </div>
-          <footer className="text-center mt-8 md:hidden">
-            <p className="text-sm text-primary/60">MN Optimization © 2025</p>
-          </footer>
         </div>
       </div>
     </div>

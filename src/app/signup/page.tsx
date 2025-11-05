@@ -1,17 +1,90 @@
-
 'use client';
 
 import { useState } from 'react';
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, Lock, Eye, EyeOff, Chrome, Facebook, User, KeyRound } from "lucide-react";
+import { useForm, SubmitHandler } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Mail, Lock, Eye, EyeOff, User, KeyRound } from "lucide-react";
+import { useRouter } from 'next/navigation';
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
+import { useAuth } from '@/firebase';
+import { initiateEmailSignUp } from '@/firebase/non-blocking-login';
+import { useToast } from '@/hooks/use-toast';
+import { setDocumentNonBlocking } from '@/firebase';
+import { doc } from 'firebase/firestore';
+import { useFirestore } from '@/firebase';
+
+const signupSchema = z.object({
+  fullName: z.string().min(3, { message: "El nombre debe tener al menos 3 caracteres." }),
+  email: z.string().email({ message: "Por favor, introduce un correo electrónico válido." }),
+  password: z.string().min(6, { message: "La contraseña debe tener al menos 6 caracteres." }),
+  confirmPassword: z.string()
+}).refine(data => data.password === data.confirmPassword, {
+  message: "Las contraseñas no coinciden.",
+  path: ["confirmPassword"],
+});
+
+type SignupFormValues = z.infer<typeof signupSchema>;
 
 export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const router = useRouter();
+  const auth = useAuth();
+  const firestore = useFirestore();
+  const { toast } = useToast();
+
+  const form = useForm<SignupFormValues>({
+    resolver: zodResolver(signupSchema),
+    defaultValues: {
+      fullName: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+    }
+  });
+  
+  const { formState: { isSubmitting } } = form;
+
+  const onSubmit: SubmitHandler<SignupFormValues> = async (data) => {
+    try {
+        initiateEmailSignUp(auth, data.email, data.password);
+        
+        // We need to listen for the user creation to get the UID
+        const unsubscribe = auth.onAuthStateChanged(user => {
+            if (user) {
+                const userDocRef = doc(firestore, 'users', user.uid);
+                const userData = {
+                    uid: user.uid,
+                    email: data.email,
+                    displayName: data.fullName,
+                    role: 'user',
+                    createdAt: new Date().toISOString(),
+                    lastLogin: new Date().toISOString(),
+                };
+                setDocumentNonBlocking(userDocRef, userData, { merge: true });
+                unsubscribe(); // Unsubscribe after we're done
+                toast({
+                    title: "¡Cuenta creada!",
+                    description: "Serás redirigido a tu panel.",
+                });
+                router.push('/dashboard');
+            }
+        });
+        
+    } catch (error: any) {
+        toast({
+            variant: "destructive",
+            title: "Error al registrarse",
+            description: "No se pudo crear la cuenta. Por favor, inténtalo de nuevo.",
+        });
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-mint to-celadon-light flex items-center justify-center p-4">
@@ -43,61 +116,101 @@ export default function SignupPage() {
             </p>
           </div>
 
-          <form className="space-y-4 max-w-md mx-auto w-full">
-            <div className="relative">
-              <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input 
-                type="text" 
-                placeholder="Nombre completo" 
-                className="pl-10 h-12"
-              />
-            </div>
-            <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input 
-                type="email" 
-                placeholder="Correo electrónico" 
-                className="pl-10 h-12"
-              />
-            </div>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input
-                type={showPassword ? "text" : "password"}
-                placeholder="Contraseña"
-                className="pl-10 pr-10 h-12"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 max-w-md mx-auto w-full">
+                <FormField
+                    control={form.control}
+                    name="fullName"
+                    render={({ field }) => (
+                        <FormItem>
+                            <div className="relative">
+                                <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                <FormControl>
+                                    <Input type="text" placeholder="Nombre completo" className="pl-10 h-12" {...field} />
+                                </FormControl>
+                            </div>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                        <FormItem>
+                            <div className="relative">
+                                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                <FormControl>
+                                    <Input type="email" placeholder="Correo electrónico" className="pl-10 h-12" {...field} />
+                                </FormControl>
+                            </div>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="password"
+                    render={({ field }) => (
+                        <FormItem>
+                             <div className="relative">
+                                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                <FormControl>
+                                    <Input
+                                        type={showPassword ? "text" : "password"}
+                                        placeholder="Contraseña"
+                                        className="pl-10 pr-10 h-12"
+                                        {...field}
+                                    />
+                                </FormControl>
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                                >
+                                    {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                                </button>
+                            </div>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+                 <FormField
+                    control={form.control}
+                    name="confirmPassword"
+                    render={({ field }) => (
+                        <FormItem>
+                            <div className="relative">
+                                <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                <FormControl>
+                                    <Input
+                                        type={showConfirmPassword ? "text" : "password"}
+                                        placeholder="Confirmar contraseña"
+                                        className="pl-10 pr-10 h-12"
+                                        {...field}
+                                    />
+                                </FormControl>
+                                <button
+                                    type="button"
+                                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                                >
+                                    {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                                </button>
+                            </div>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+              <Button
+                type="submit"
+                className="w-full bg-accent hover:bg-accent/90 text-accent-foreground h-12 text-base font-bold rounded-lg shadow-md transform transition-transform hover:scale-105"
+                disabled={isSubmitting}
               >
-                {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-              </button>
-            </div>
-            <div className="relative">
-              <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input
-                type={showConfirmPassword ? "text" : "password"}
-                placeholder="Confirmar contraseña"
-                className="pl-10 pr-10 h-12"
-              />
-              <button
-                type="button"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-              >
-                {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-              </button>
-            </div>
-
-            <Button
-              type="submit"
-              className="w-full bg-accent hover:bg-accent/90 text-accent-foreground h-12 text-base font-bold rounded-lg shadow-md transform transition-transform hover:scale-105"
-            >
-              Registrarme
-            </Button>
-          </form>
+                {isSubmitting ? 'Registrando...' : 'Registrarme'}
+              </Button>
+            </form>
+          </Form>
           
           <p className="text-center text-xs text-muted-foreground mt-4 max-w-md mx-auto w-full">
             Al registrarte, aceptas nuestros{' '}
@@ -118,28 +231,6 @@ export default function SignupPage() {
             </p>
           </div>
 
-          <div className="relative my-6 max-w-md mx-auto w-full">
-            <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t border-border"></span>
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-white px-2 text-muted-foreground">
-                O regístrate con
-              </span>
-            </div>
-          </div>
-
-          <div className="flex justify-center space-x-4">
-              <Button variant="outline" size="icon" className="rounded-full border-gray-300 text-gray-500 hover:bg-gray-100 hover:text-black">
-                  <Chrome className="h-5 w-5" />
-              </Button>
-               <Button variant="outline" size="icon" className="rounded-full border-gray-300 text-gray-500 hover:bg-gray-100 hover:text-blue-600">
-                  <Facebook className="h-5 w-5" />
-              </Button>
-          </div>
-          <footer className="text-center mt-8 md:hidden">
-            <p className="text-sm text-primary/60">MN Optimization © 2025</p>
-          </footer>
         </div>
       </div>
     </div>

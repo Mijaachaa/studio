@@ -6,9 +6,9 @@
       "type": "object",
       "description": "Represents a user within the MN Optimization application.",
       "properties": {
-        "id": {
+        "uid": {
           "type": "string",
-          "description": "Unique identifier for the User entity."
+          "description": "Unique identifier for the User entity, from Firebase Auth."
         },
         "email": {
           "type": "string",
@@ -21,7 +21,8 @@
         },
         "role": {
           "type": "string",
-          "description": "Role of the user (e.g., 'user' or 'admin')."
+          "description": "Role of the user (e.g., 'user' or 'admin').",
+          "enum": ["user", "admin"]
         },
         "createdAt": {
           "type": "string",
@@ -35,12 +36,11 @@
         }
       },
       "required": [
-        "id",
+        "uid",
         "email",
         "displayName",
         "role",
-        "createdAt",
-        "lastLogin"
+        "createdAt"
       ]
     },
     "Menu": {
@@ -55,7 +55,7 @@
         },
         "userId": {
           "type": "string",
-          "description": "Reference to User. (Relationship: User 1:N Menu)"
+          "description": "Reference to User's uid."
         },
         "title": {
           "type": "string",
@@ -82,15 +82,13 @@
           "type": "array",
           "description": "List of ingredients in the menu.",
           "items": {
-            "type": "string"
+            "$ref": "#/entities/Ingredient"
           }
         }
       },
       "required": [
-        "id",
         "userId",
         "title",
-        "description",
         "energyRequirement",
         "ageGroup",
         "createdAt",
@@ -109,7 +107,7 @@
         },
         "userId": {
           "type": "string",
-          "description": "Reference to User. (Relationship: User 1:N Suggestion)"
+          "description": "Reference to User's uid."
         },
         "message": {
           "type": "string",
@@ -122,11 +120,11 @@
         },
         "status": {
           "type": "string",
-          "description": "Status of the suggestion (e.g., 'pending' or 'reviewed')."
+          "description": "Status of the suggestion (e.g., 'pending' or 'reviewed').",
+          "enum": ["pending", "reviewed"]
         }
       },
       "required": [
-        "id",
         "userId",
         "message",
         "createdAt",
@@ -161,8 +159,7 @@
   },
   "auth": {
     "providers": [
-      "password",
-      "anonymous"
+      "password"
     ]
   },
   "firestore": {
@@ -172,15 +169,9 @@
         "definition": {
           "entityName": "User",
           "schema": {
-            "$ref": "#/backend/entities/User"
+            "$ref": "#/entities/User"
           },
-          "description": "Stores user profiles. Only the authenticated user can read their own profile.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user."
-            }
-          ]
+          "description": "Stores user profiles. Only the authenticated user can read/write their own profile."
         }
       },
       {
@@ -188,15 +179,9 @@
         "definition": {
           "entityName": "Menu",
           "schema": {
-            "$ref": "#/backend/entities/Menu"
+            "$ref": "#/entities/Menu"
           },
-          "description": "Stores menus created by users. Each menu document includes the `userId` for authorization independence.",
-          "params": [
-            {
-              "name": "menuId",
-              "description": "The unique identifier of the menu."
-            }
-          ]
+          "description": "Stores menus created by users. Each menu document includes the `userId` for authorization."
         }
       },
       {
@@ -204,18 +189,11 @@
         "definition": {
           "entityName": "Suggestion",
           "schema": {
-            "$ref": "#/backend/entities/Suggestion"
+            "$ref": "#/entities/Suggestion"
           },
-          "description": "Stores suggestions submitted by users. Includes the `userId` to associate suggestions with users.",
-          "params": [
-            {
-              "name": "suggestionId",
-              "description": "The unique identifier of the suggestion."
-            }
-          ]
+          "description": "Stores suggestions submitted by users. Includes the `userId` to associate suggestions with users."
         }
       }
-    ],
-    "reasoning": "The Firestore data structure is designed to support the MN Optimization application, focusing on user-specific data and suggestions. It prioritizes authorization independence to ensure secure and scalable operations. The structure leverages path-based ownership for user-specific data (menus and suggestions) and separates data with different access requirements into distinct collections, thereby simplifying security rules and enabling secure list operations.\n\nAuthorization Independence is achieved by storing the `userId` within the `menus` and `suggestions` documents. This eliminates the need for `get()` calls in security rules to verify ownership based on the parent `users` document, enabling atomic operations.\n\nQAPs (Rules are not Filters) is supported through structural segregation and the enforcement of homogeneous security postures within each collection. The `/users/{userId}/menus` and `/users/{userId}/suggestions` paths ensure that only the specific user's data is accessed, preventing unauthorized listing of other users' content. The `/suggestions` collection is secured to allow only authenticated users to create suggestions while restricting read/write access to admins (determined by checking for admin privileges in the `/users/{userId}` document)."
+    ]
   }
 }
