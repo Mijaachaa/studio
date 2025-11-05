@@ -1,10 +1,10 @@
 'use client';
 
 import { useUser, useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, query, where } from 'firebase/firestore';
+import { collection, query, where, orderBy } from 'firebase/firestore';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { PlusCircle, Send, MenuSquare, Settings, LogOut, User as UserIcon, FileText, CheckCircle, Utensils, Save } from 'lucide-react';
+import { PlusCircle, Send, MenuSquare, Settings, LogOut, User as UserIcon, FileText, CheckCircle, Utensils, Save, Home } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { getAuth } from 'firebase/auth';
 import { useMemo } from 'react';
@@ -16,6 +16,7 @@ export default function DashboardPage() {
 
     const menusQuery = useMemoFirebase(() => {
         if (!user) return null;
+        // Simplified query to avoid composite index requirement for now
         return query(
             collection(firestore, 'menus'),
             where('userId', '==', user.uid)
@@ -24,11 +25,12 @@ export default function DashboardPage() {
 
     const { data: menus, isLoading: isLoadingMenus } = useCollection(menusQuery);
 
+    // Sort menus on the client-side
     const sortedMenus = useMemo(() => {
         if (!menus) return [];
         return [...menus].sort((a, b) => {
-            const dateA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
-            const dateB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+            const dateA = a.createdAt?.seconds || 0;
+            const dateB = b.createdAt?.seconds || 0;
             return dateB - dateA;
         });
     }, [menus]);
@@ -49,10 +51,12 @@ export default function DashboardPage() {
                     </Avatar>
                     <div className="text-center">
                         <p className="text-lg font-semibold">{user?.displayName}</p>
-                        <p className="text-sm text-gray-500">{user?.email}</p>
                     </div>
                 </div>
                 <nav className="flex-1 space-y-2 px-4">
+                    <Button variant="ghost" className="w-full justify-start gap-2 bg-accent/20 text-accent">
+                        <Home className="h-5 w-5" /> Inicio
+                    </Button>
                     <Button variant="ghost" className="w-full justify-start gap-2">
                         <MenuSquare className="h-5 w-5" /> Mis menús
                     </Button>
@@ -75,7 +79,7 @@ export default function DashboardPage() {
                         <div className="flex flex-col md:flex-row items-center gap-8">
                             <div className='flex-1 space-y-4'>
                                 <h1 className="text-3xl md:text-4xl font-bold text-primary leading-tight">
-                                    Gestiona menús saludables, controla porciones y evita el desperdicio alimentario.
+                                    Transforma la alimentación. Un menú a la vez.
                                 </h1>
                                 <p className="text-muted-foreground">
                                     Sigue los pasos para obtener nuevos menús alimenticios adaptados a tus requerimientos.
@@ -118,7 +122,7 @@ export default function DashboardPage() {
                             <Card className="bg-background/50">
                                 <CardContent className="p-6">
                                     <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent/20 text-accent mb-4">
-                                        <Save className="h-6 w-6" />
+                                        <Save className="h-6" />
                                     </div>
                                     <h3 className="text-lg font-semibold text-primary">Paso 3</h3>
                                     <p className="text-sm text-muted-foreground">Guarda o exporta el menú</p>
