@@ -9,7 +9,10 @@ service cloud.firestore {
 
     // Menús: cada usuario ve solo los suyos
     match /menus/{menuId} {
-      allow read, create, update, delete: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      // Allow list/query access to the collection for authenticated users
+      allow list, read: if request.auth != null;
+      // Allow users to create, update, delete their own menus
+      allow create, update, delete: if request.auth != null && request.resource.data.userId == request.auth.uid;
     }
 
     // Sugerencias: el usuario puede enviar, el admin puede leer
