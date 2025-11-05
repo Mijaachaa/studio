@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Mail, Lock, Eye, EyeOff, User, KeyRound } from "lucide-react";
 import { useRouter } from 'next/navigation';
+import { updateProfile } from 'firebase/auth';
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -55,9 +56,11 @@ export default function SignupPage() {
     try {
         initiateEmailSignUp(auth, data.email, data.password);
         
-        // We need to listen for the user creation to get the UID
-        const unsubscribe = auth.onAuthStateChanged(user => {
+        const unsubscribe = auth.onAuthStateChanged(async (user) => {
             if (user) {
+                // IMPORTANT: Update auth profile first
+                await updateProfile(user, { displayName: data.fullName });
+
                 const userDocRef = doc(firestore, 'users', user.uid);
                 const userData = {
                     uid: user.uid,
@@ -68,7 +71,9 @@ export default function SignupPage() {
                     lastLogin: new Date().toISOString(),
                 };
                 setDocumentNonBlocking(userDocRef, userData, { merge: true });
-                unsubscribe(); // Unsubscribe after we're done
+                
+                unsubscribe(); 
+                
                 toast({
                     title: "¡Cuenta creada!",
                     description: "Serás redirigido a tu panel.",
@@ -236,3 +241,5 @@ export default function SignupPage() {
     </div>
   );
 }
+
+    

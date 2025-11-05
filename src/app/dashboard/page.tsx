@@ -4,19 +4,26 @@ import { useUser, useCollection, useFirestore, useMemoFirebase } from '@/firebas
 import { collection, query, where, orderBy } from 'firebase/firestore';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { PlusCircle, Send, MenuSquare, Settings, LogOut, User as UserIcon, FileText, CheckCircle, Utensils, Save, Home } from 'lucide-react';
+import { PlusCircle, Send, MenuSquare, Settings, LogOut, User as UserIcon, FileText, CheckCircle, Utensils, Save, Home, PanelLeft } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { getAuth } from 'firebase/auth';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import Image from 'next/image';
+import { cn } from '@/lib/utils';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 export default function DashboardPage() {
     const { user } = useUser();
     const firestore = useFirestore();
+    const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
     const menusQuery = useMemoFirebase(() => {
         if (!user) return null;
-        // Simplified query to avoid composite index requirement for now
         return query(
             collection(firestore, 'menus'),
             where('userId', '==', user.uid)
@@ -25,7 +32,6 @@ export default function DashboardPage() {
 
     const { data: menus, isLoading: isLoadingMenus } = useCollection(menusQuery);
 
-    // Sort menus on the client-side
     const sortedMenus = useMemo(() => {
         if (!menus) return [];
         return [...menus].sort((a, b) => {
@@ -41,39 +47,88 @@ export default function DashboardPage() {
 
     return (
         <div className="min-h-screen bg-gray-50/50 flex">
-            <aside className="fixed inset-y-0 left-0 z-10 hidden w-60 flex-col border-r bg-white sm:flex">
-                <div className="flex flex-col items-center gap-4 px-4 py-6">
-                    <Avatar className="h-20 w-20">
-                        <AvatarImage src={user?.photoURL ?? undefined} />
-                        <AvatarFallback>
-                            {user?.displayName?.charAt(0).toUpperCase() || <UserIcon/>}
-                        </AvatarFallback>
-                    </Avatar>
-                    <div className="text-center">
-                        <p className="text-lg font-semibold">{user?.displayName}</p>
+            <TooltipProvider>
+                <aside 
+                    className={cn(
+                        "fixed inset-y-0 left-0 z-10 flex flex-col border-r bg-white transition-all duration-300 ease-in-out",
+                        isSidebarCollapsed ? 'w-20' : 'w-64'
+                    )}
+                >
+                    <div className="flex items-center justify-between p-4 border-b">
+                         {!isSidebarCollapsed && (
+                            <h1 className="text-lg font-bold text-primary">MN Opt</h1>
+                        )}
+                        <Button variant="ghost" size="icon" onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}>
+                            <PanelLeft className="h-5 w-5" />
+                        </Button>
                     </div>
-                </div>
-                <nav className="flex-1 space-y-2 px-4">
-                    <Button variant="ghost" className="w-full justify-start gap-2 bg-accent/20 text-accent">
-                        <Home className="h-5 w-5" /> Inicio
-                    </Button>
-                    <Button variant="ghost" className="w-full justify-start gap-2">
-                        <MenuSquare className="h-5 w-5" /> Mis menús
-                    </Button>
-                    <Button variant="ghost" className="w-full justify-start gap-2">
-                        <Send className="h-5 w-5" /> Sugerencias
-                    </Button>
-                </nav>
-                 <div className="mt-auto p-4 space-y-2">
-                    <Button variant="ghost" className="w-full justify-start gap-2">
-                        <Settings className="h-5 w-5" /> Configuración
-                    </Button>
-                    <Button variant="ghost" className="w-full justify-start gap-2" onClick={handleLogout}>
-                        <LogOut className="h-5 w-5" /> Cerrar sesión
-                    </Button>
-                </div>
-            </aside>
-            <main className="flex-1 sm:pl-60">
+
+                    <div className="flex flex-col items-center gap-4 px-4 py-6">
+                        <Avatar className={cn("transition-all", isSidebarCollapsed ? "h-12 w-12" : "h-20 w-20")}>
+                            <AvatarImage src={user?.photoURL ?? undefined} />
+                            <AvatarFallback>
+                                {user?.displayName?.charAt(0).toUpperCase() || <UserIcon/>}
+                            </AvatarFallback>
+                        </Avatar>
+                        {!isSidebarCollapsed && (
+                            <div className="text-center">
+                                <p className="text-lg font-semibold">{user?.displayName}</p>
+                            </div>
+                        )}
+                    </div>
+                    <nav className="flex-1 space-y-2 px-4">
+                        <Tooltip>
+                            <TooltipTrigger asChild>
+                                <Button variant="ghost" className={cn("w-full justify-start gap-2", isSidebarCollapsed && "justify-center")}>
+                                    <Home className="h-5 w-5" />
+                                    {!isSidebarCollapsed && 'Inicio'}
+                                </Button>
+                            </TooltipTrigger>
+                             {isSidebarCollapsed && <TooltipContent side="right">Inicio</TooltipContent>}
+                        </Tooltip>
+                         <Tooltip>
+                            <TooltipTrigger asChild>
+                                <Button variant="ghost" className={cn("w-full justify-start gap-2", isSidebarCollapsed && "justify-center")}>
+                                    <MenuSquare className="h-5 w-5" />
+                                    {!isSidebarCollapsed && 'Mis menús'}
+                                </Button>
+                             </TooltipTrigger>
+                             {isSidebarCollapsed && <TooltipContent side="right">Mis menús</TooltipContent>}
+                        </Tooltip>
+                        <Tooltip>
+                            <TooltipTrigger asChild>
+                                <Button variant="ghost" className={cn("w-full justify-start gap-2", isSidebarCollapsed && "justify-center")}>
+                                    <Send className="h-5 w-5" />
+                                    {!isSidebarCollapsed && 'Sugerencias'}
+                                </Button>
+                            </TooltipTrigger>
+                             {isSidebarCollapsed && <TooltipContent side="right">Sugerencias</TooltipContent>}
+                        </Tooltip>
+                    </nav>
+                     <div className="mt-auto p-4 space-y-2">
+                        <Tooltip>
+                            <TooltipTrigger asChild>
+                                 <Button variant="ghost" className={cn("w-full justify-start gap-2", isSidebarCollapsed && "justify-center")}>
+                                    <Settings className="h-5 w-5" />
+                                    {!isSidebarCollapsed && 'Configuración'}
+                                </Button>
+                            </TooltipTrigger>
+                             {isSidebarCollapsed && <TooltipContent side="right">Configuración</TooltipContent>}
+                        </Tooltip>
+                       <Tooltip>
+                            <TooltipTrigger asChild>
+                                <Button variant="ghost" className={cn("w-full justify-start gap-2", isSidebarCollapsed && "justify-center")} onClick={handleLogout}>
+                                    <LogOut className="h-5 w-5" />
+                                    {!isSidebarCollapsed && 'Cerrar sesión'}
+                                </Button>
+                            </TooltipTrigger>
+                             {isSidebarCollapsed && <TooltipContent side="right">Cerrar sesión</TooltipContent>}
+                        </Tooltip>
+                    </div>
+                </aside>
+            </TooltipProvider>
+
+            <main className={cn("flex-1 transition-all duration-300 ease-in-out", isSidebarCollapsed ? 'sm:pl-20' : 'sm:pl-64')}>
                 <div className="p-6 md:p-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <div className="lg:col-span-2 space-y-8">
                         <div className="flex flex-col md:flex-row items-center gap-8">
@@ -164,3 +219,5 @@ export default function DashboardPage() {
         </div>
     );
 }
+
+    
