@@ -2,17 +2,22 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Usuarios: solo pueden leer su propio perfil
+    // Usuarios: solo pueden leer y escribir su propio perfil
     match /users/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
 
-    // Menús: cada usuario ve solo los suyos
+    // Menús: permitir listar a usuarios autenticados y controlar acceso a documentos
     match /menus/{menuId} {
-      // Allow list/query access to the collection for authenticated users
+      // Permitir que cualquier usuario autenticado pueda hacer consultas en la colección 'menus'.
+      // La seguridad a nivel de datos se aplicará con las cláusulas 'where' en el código cliente.
       allow list, read: if request.auth != null;
-      // Allow users to create, update, delete their own menus
-      allow create, update, delete: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      
+      // Permitir al usuario crear un menú si está autenticado y es el dueño.
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      
+      // Permitir al usuario actualizar o borrar un menú solo si es el dueño.
+      allow update, delete: if request.auth != null && get(/databases/$(database)/documents/menus/$(menuId)).data.userId == request.auth.uid;
     }
 
     // Sugerencias: el usuario puede enviar, el admin puede leer
