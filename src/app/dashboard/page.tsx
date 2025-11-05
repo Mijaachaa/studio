@@ -28,12 +28,22 @@ export default function DashboardPage() {
         return query(
             collection(firestore, 'menus'),
             where('userId', '==', user.uid),
-            orderBy('createdAt', 'desc'),
             limit(3)
         );
     }, [firestore, user]);
 
     const { data: menus, isLoading: isLoadingMenus } = useCollection(menusQuery);
+    
+    // Sort menus on the client-side
+    const sortedMenus = useMemo(() => {
+        if (!menus) return [];
+        return [...menus].sort((a, b) => {
+            const dateA = a.createdAt?.toDate ? a.createdAt.toDate() : new Date(0);
+            const dateB = b.createdAt?.toDate ? b.createdAt.toDate() : new Date(0);
+            return dateB.getTime() - dateA.getTime();
+        });
+    }, [menus]);
+
 
     const handleLogout = () => {
         getAuth().signOut();
@@ -189,7 +199,7 @@ export default function DashboardPage() {
                             </CardHeader>
                             <CardContent>
                                 {isLoadingMenus && <p>Cargando menús...</p>}
-                                {!isLoadingMenus && (!menus || menus.length === 0) && (
+                                {!isLoadingMenus && (!sortedMenus || sortedMenus.length === 0) && (
                                     <div className="text-center text-gray-500 py-8">
                                         <FileText className="mx-auto h-12 w-12 text-gray-400" />
                                         <p className="mt-4 font-semibold">Aún no has creado ningún menú.</p>
@@ -197,7 +207,7 @@ export default function DashboardPage() {
                                     </div>
                                 )}
                                 <div className="space-y-4">
-                                    {menus?.map((menu) => (
+                                    {sortedMenus?.map((menu) => (
                                         <div key={menu.id} className="flex items-center justify-between rounded-lg border p-4 bg-gray-50 hover:bg-gray-100 transition-colors">
                                             <div>
                                                 <p className="font-semibold">{menu.title}</p>
@@ -215,5 +225,3 @@ export default function DashboardPage() {
         </div>
     );
 }
-
-    
