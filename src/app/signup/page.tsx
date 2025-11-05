@@ -91,7 +91,7 @@ export default function SignupPage() {
       <div className="w-full max-w-6xl bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border-none overflow-hidden md:grid md:grid-cols-5">
         <div className="hidden md:block md:col-span-2 relative">
           <Image
-            src="https://picsum.photos/seed/science/600/800"
+            src="https://images.unsplash.com/photo-1543353071-873f17a7a088?q=80&w=2070&auto=format&fit=crop"
             alt="Nutrition and science"
             width={600}
             height={800}

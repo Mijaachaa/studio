@@ -60,7 +60,7 @@ export default function LoginPage() {
       <div className="w-full max-w-4xl bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border-none overflow-hidden grid md:grid-cols-2">
         <div className="hidden md:block">
           <Image
-            src="https://picsum.photos/seed/nutrition-login/600/800"
+            src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?q=80&w=2070&auto=format&fit=crop"
             alt="Healthy food"
             width={600}
             height={800}
