@@ -62,7 +62,6 @@ export default function Step1AgeGroup({ onNext, data }: Props) {
               <User className="w-8 h-8 mx-auto text-viridian mb-3" />
               <p className="font-bold text-primary text-lg">{group.range}</p>
               <p className="text-sm text-muted-foreground">{group.level}</p>
-              <p className="text-sm font-semibold text-mint mt-1">{group.energy} kcal</p>
             </div>
           ))}
         </div>

@@ -52,6 +52,14 @@ export default function Step5Summary({ onBack, data }: Props) {
         });
     };
     
+    const formatIngredient = (ing: { name: string; quantity: number; unit: string }) => {
+        if (ing.unit === 'g' && ing.quantity >= 1000) {
+            const kg = ing.quantity / 1000;
+            return `${ing.name}: ${kg.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}kg`;
+        }
+        return `${ing.name}: ${ing.quantity}${ing.unit}`;
+    };
+
     if (isSaved) {
         return (
             <Card className="bg-white/90 backdrop-blur-sm border-none shadow-sm rounded-xl">
@@ -82,23 +90,23 @@ export default function Step5Summary({ onBack, data }: Props) {
         </CardHeader>
       <CardContent className="p-6 md:p-8 space-y-4">
         <div>
-            <h3 className="font-semibold text-primary">Grupo de Edad</h3>
-            <p className="text-muted-foreground">{data.ageGroup} ({data.energyRequirement} kcal)</p>
+            <h3 className="font-semibold text-primary">Grupo elegido</h3>
+            <p className="text-muted-foreground">{data.ageGroup}</p>
         </div>
         <div>
-            <h3 className="font-semibold text-primary">Nº de Personas</h3>
-            <p className="text-muted-foreground">{data.personCount}</p>
+            <h3 className="font-semibold text-primary">Raciones elegidas</h3>
+            <p className="text-muted-foreground">{data.personCount} persona(s)</p>
         </div>
         <div>
-            <h3 className="font-semibold text-primary">Alimentos</h3>
+            <h3 className="font-semibold text-primary">Alimentos elegidos</h3>
             <ul className="list-disc list-inside text-muted-foreground">
                 {data.foods?.map(food => <li key={food.name}>{food.name}</li>)}
             </ul>
         </div>
          <div>
-            <h3 className="font-semibold text-primary">Ingredientes Totales</h3>
+            <h3 className="font-semibold text-primary">Ingredientes necesarios</h3>
             <ul className="list-disc list-inside text-muted-foreground">
-                {data.totalIngredients?.map(ing => <li key={ing.name}>{ing.name}: {ing.quantity}{ing.unit}</li>)}
+                {data.totalIngredients?.map(ing => <li key={ing.name}>{formatIngredient(ing)}</li>)}
             </ul>
         </div>
         
