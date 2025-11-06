@@ -79,7 +79,7 @@ export default function DashboardPage() {
                                 <Utensils className="h-6 w-6" />
                             </div>
                             <h3 className="text-lg font-semibold text-primary">Paso 2</h3>
-                            <p className="text-sm text-muted-foreground">Agrega alimentos y define porciones</p>
+                            <p className="text-sm text-muted-foreground">Elige el menú que deseas preparar</p>
                         </CardContent>
                     </Card>
                     <Card className="bg-background/50">
