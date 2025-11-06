@@ -16,8 +16,6 @@ import {
 } from "@/components/ui/tooltip"
 import Link from 'next/link';
 import { usePathname } from "next/navigation";
-import { FirebaseClientProvider } from "@/firebase/client-provider";
-
 
 export default function DashboardLayout({
   children,
@@ -52,7 +50,6 @@ export default function DashboardLayout({
   }
 
   return (
-    <FirebaseClientProvider>
       <div className="min-h-screen bg-gray-50/50 flex">
           <TooltipProvider>
               <aside 
@@ -145,6 +142,5 @@ export default function DashboardLayout({
             </div>
           </main>
       </div>
-    </FirebaseClientProvider>
   );
 }
