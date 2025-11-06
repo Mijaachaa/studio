@@ -1,7 +1,7 @@
 'use client';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { MenuData } from '@/app/create-menu/page';
+import { MenuData } from '@/app/dashboard/create-menu/page';
 
 type Props = {
   onNext: (data: Partial<MenuData>) => void;
@@ -25,7 +25,7 @@ export default function Step2Foods({ onNext, onBack, data }: Props) {
   return (
     <Card className="bg-white/90 backdrop-blur-sm border-none shadow-sm rounded-xl">
       <CardContent className="p-6 md:p-8">
-        <h2 className="text-2xl font-semibold text-primary mb-2">Paso 2: Alimentos</h2>
+        <h2 className="text-2xl font-semibold text-primary mb-2">Paso 3: Alimentos</h2>
         <p className="text-muted-foreground mb-6">
           Elige los alimentos que formarán parte del menú.
         </p>
