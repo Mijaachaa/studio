@@ -13,7 +13,7 @@ service cloud.firestore {
       allow read: if request.auth != null && resource.data.userId == request.auth.uid;
       
       // Permitir listar menús solo si la consulta filtra por el UID del usuario
-      allow list: if request.auth != null;
+      allow list: if request.auth != null && request.query.where.userId == request.auth.uid;
 
       // Permitir al usuario crear un menú si está autenticado y es el dueño.
       allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
