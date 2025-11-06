@@ -1,7 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle, Utensils, Scale, List, ClipboardCheck } from 'lucide-react';
+import { CheckCircle, Utensils, Scale, List, ClipboardCheck, ChefHat } from 'lucide-react';
 import Step1AgeGroup from '@/components/create-menu/Step1AgeGroup';
 import Step2Foods from '@/components/create-menu/Step2Foods';
 import Step3Portions from '@/components/create-menu/Step3Portions';
@@ -15,7 +15,7 @@ const steps = [
   { id: 1, name: 'Edad / Nivel', icon: CheckCircle },
   { id: 2, name: 'Porciones', icon: Scale },
   { id: 3, name: 'Alimentos', icon: Utensils },
-  { id: 4, name: 'Ingredientes', icon: List },
+  { id: 4, name: 'Preparación', icon: ChefHat },
   { id: 5, name: 'Resumen', icon: ClipboardCheck },
 ];
 
