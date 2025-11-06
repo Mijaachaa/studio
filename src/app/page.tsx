@@ -9,7 +9,7 @@ export default async function Home() {
   const { title, slogan, footerText, illustration } = await getWelcomeData();
 
   return (
-    <div className="flex flex-col flex-1">
+    <div className="flex flex-col flex-1 bg-background">
       <main className="flex-grow flex flex-col items-center justify-center p-6 text-center space-y-8">
         <div className="w-full max-w-2xl mx-auto">
           <Image
