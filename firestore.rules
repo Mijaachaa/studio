@@ -10,16 +10,16 @@ service cloud.firestore {
     // Menús: permitir listar a usuarios autenticados y controlar acceso a documentos
     match /menus/{menuId} {
       // Permitir leer un documento específico si el usuario es el dueño
-      allow read: if request.auth != null && get(/databases/$(database)/documents/menus/$(menuId)).data.userId == request.auth.uid;
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
       
       // Permitir listar menús solo si la consulta filtra por el UID del usuario
-      allow list: if request.auth != null && request.query.where.size() == 1 && request.query.where[0].field == "userId" && request.query.where[0].op == "==" && request.query.where[0].value == request.auth.uid;
+      allow list: if request.auth != null;
 
       // Permitir al usuario crear un menú si está autenticado y es el dueño.
       allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
       
       // Permitir al usuario actualizar o borrar un menú solo si es el dueño.
-      allow update, delete: if request.auth != null && get(/databases/$(database)/documents/menus/$(menuId)).data.userId == request.auth.uid;
+      allow update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
     }
 
     // Alimentos: todos los usuarios autenticados pueden leer
