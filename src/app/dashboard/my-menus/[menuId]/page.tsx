@@ -35,7 +35,7 @@ export default function MenuDetailPage() {
     
     if (isLoading) {
         return (
-            <div className="flex items-center justify-center min-h-screen">
+            <div className="flex items-center justify-center h-screen">
                 <Loader2 className="w-12 h-12 text-primary animate-spin" />
             </div>
         );
@@ -43,11 +43,11 @@ export default function MenuDetailPage() {
     
     if (error) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-screen text-center text-destructive">
+            <div className="flex flex-col items-center justify-center h-screen text-center text-destructive p-4">
                 <AlertCircle className="w-12 h-12 mb-4" />
                 <h2 className="text-2xl font-bold">Error al cargar el menú</h2>
                 <p className="mt-2 text-sm">{error.message}</p>
-                <Button onClick={() => router.push('/my-menus')} variant="outline" className="mt-6">
+                <Button onClick={() => router.push('/dashboard/my-menus')} variant="outline" className="mt-6">
                     <ArrowLeft className="w-4 h-4 mr-2" />
                     Volver a Mis Menús
                 </Button>
@@ -57,9 +57,9 @@ export default function MenuDetailPage() {
 
     if (!menu) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-screen text-center">
+            <div className="flex flex-col items-center justify-center h-screen text-center p-4">
                 <h2 className="text-2xl font-bold text-primary">Menú no encontrado</h2>
-                 <Button onClick={() => router.push('/my-menus')} variant="outline" className="mt-6">
+                 <Button onClick={() => router.push('/dashboard/my-menus')} variant="outline" className="mt-6">
                     <ArrowLeft className="w-4 h-4 mr-2" />
                     Volver a Mis Menús
                 </Button>
@@ -70,10 +70,10 @@ export default function MenuDetailPage() {
     const creationDate = menu.createdAt?.toDate ? menu.createdAt.toDate().toLocaleDateString() : 'N/A';
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-mint to-celadon-light p-4 sm:p-6 md:p-8">
+        <div className="p-4 sm:p-6 md:p-8">
             <div className="max-w-4xl mx-auto">
                 <header className="mb-8">
-                     <Button onClick={() => router.push('/my-menus')} variant="outline" className="mb-4 bg-white/80">
+                     <Button onClick={() => router.push('/dashboard/my-menus')} variant="outline" className="mb-4 bg-white/80">
                         <ArrowLeft className="w-4 h-4 mr-2" />
                         Volver a Mis Menús
                     </Button>

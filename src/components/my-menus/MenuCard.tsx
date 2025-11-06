@@ -137,7 +137,7 @@ export default function MenuCard({ menu }: { menu: MenuDocument }) {
                     PDF
                 </Button>
                 <Button asChild size="sm">
-                    <Link href={`/my-menus/${menu.id}`}>
+                    <Link href={`/dashboard/my-menus/${menu.id}`}>
                         <Eye className="w-4 h-4 mr-2" />
                         Ver detalles
                     </Link>

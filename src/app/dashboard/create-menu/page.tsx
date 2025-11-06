@@ -1,7 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle, Utensils, Scale, List, ClipboardCheck, ChefHat } from 'lucide-react';
+import { CheckCircle, Utensils, Scale, ClipboardCheck, ChefHat } from 'lucide-react';
 import Step1AgeGroup from '@/components/create-menu/Step1AgeGroup';
 import Step2Foods from '@/components/create-menu/Step2Foods';
 import Step3Portions from '@/components/create-menu/Step3Portions';
@@ -66,7 +66,7 @@ export default function CreateMenuPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-mint to-celadon-light p-4 sm:p-6 md:p-8">
+    <div className="p-4 sm:p-6 md:p-8">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-8">
           <Link href="/dashboard">

@@ -32,7 +32,7 @@ export default function MyMenusPage() {
     }, [menus]);
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-mint to-celadon-light p-4 sm:p-6 md:p-8">
+        <div className="p-4 sm:p-6 md:p-8">
             <div className="max-w-7xl mx-auto">
                 <header className="flex flex-col sm:flex-row items-center justify-between mb-8 gap-4">
                     <div>
@@ -42,7 +42,7 @@ export default function MyMenusPage() {
                         </p>
                     </div>
                     <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                        <Link href="/create-menu">
+                        <Link href="/dashboard/create-menu">
                             <PlusCircle className="mr-2 h-5 w-5" />
                             Nuevo Menú
                         </Link>
@@ -71,7 +71,7 @@ export default function MyMenusPage() {
                             <h2 className="mt-6 text-2xl font-semibold text-primary">No tienes menús guardados</h2>
                             <p className="mt-2 text-muted-foreground">¡Es un buen momento para empezar a planificar!</p>
                              <Button asChild className="mt-6 bg-accent hover:bg-accent/90 text-accent-foreground">
-                                <Link href="/create-menu">
+                                <Link href="/dashboard/create-menu">
                                     <PlusCircle className="mr-2 h-5 w-5" />
                                     Crea tu primer menú
                                 </Link>
@@ -85,3 +85,4 @@ export default function MyMenusPage() {
 }
 
     
+

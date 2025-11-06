@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useUser, useFirestore, addDocumentNonBlocking } from "@/firebase";
 import { collection } from 'firebase/firestore';
 import { useToast } from "@/hooks/use-toast";
-import { MenuData } from '@/app/create-menu/page';
+import { MenuData } from '@/app/dashboard/create-menu/page';
 import { useRouter } from "next/navigation";
 import { CheckCircle, Leaf } from "lucide-react";
 import { useState } from "react";
@@ -99,6 +99,7 @@ export default function Step5Summary({ onBack, data }: Props) {
             description: `Menú para ${data.personCount} persona(s)`,
             ageGroup: data.ageGroup,
             energyRequirement: data.energyRequirement,
+            personCount: data.personCount,
             createdAt: new Date(),
             ingredients: data.totalIngredients || [],
             foods: data.foods || [],
@@ -128,7 +129,7 @@ export default function Step5Summary({ onBack, data }: Props) {
                          <Button onClick={() => router.push('/dashboard')} variant="outline" size="lg">
                             Ir al Inicio
                         </Button>
-                        <Button onClick={() => router.push('/my-menus')} size="lg">
+                        <Button onClick={() => router.push('/dashboard/my-menus')} size="lg">
                             Ver mis menús
                         </Button>
                     </div>
