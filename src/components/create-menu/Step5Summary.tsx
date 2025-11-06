@@ -90,21 +90,21 @@ export default function Step5Summary({ onBack, data }: Props) {
         </CardHeader>
       <CardContent className="p-6 md:p-8 space-y-4">
         <div>
-            <h3 className="font-semibold text-primary">Grupo elegido</h3>
+            <h3 className="font-semibold text-primary">Grupo de Edad</h3>
             <p className="text-muted-foreground">{data.ageGroup}</p>
         </div>
         <div>
-            <h3 className="font-semibold text-primary">Raciones elegidas</h3>
+            <h3 className="font-semibold text-primary">Número de Raciones</h3>
             <p className="text-muted-foreground">{data.personCount} persona(s)</p>
         </div>
         <div>
-            <h3 className="font-semibold text-primary">Alimentos elegidos</h3>
+            <h3 className="font-semibold text-primary">Alimentos Seleccionados</h3>
             <ul className="list-disc list-inside text-muted-foreground">
                 {data.foods?.map(food => <li key={food.name}>{food.name}</li>)}
             </ul>
         </div>
          <div>
-            <h3 className="font-semibold text-primary">Ingredientes necesarios</h3>
+            <h3 className="font-semibold text-primary">Ingredientes Necesarios</h3>
             <ul className="list-disc list-inside text-muted-foreground">
                 {data.totalIngredients?.map(ing => <li key={ing.name}>{formatIngredient(ing)}</li>)}
             </ul>
