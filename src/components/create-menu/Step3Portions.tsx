@@ -22,7 +22,7 @@ export default function Step3Portions({ onNext, onBack, data }: Props) {
   return (
     <Card className="bg-white/90 backdrop-blur-sm border-none shadow-sm rounded-xl">
       <CardContent className="p-6 md:p-8">
-        <h2 className="text-2xl font-semibold text-primary mb-2">Paso 2: Elige el menú que deseas preparar</h2>
+        <h2 className="text-2xl font-semibold text-primary mb-2">Paso 2: Porciones</h2>
         <p className="text-muted-foreground mb-6">
           Define para cuántas personas es el menú para ajustar las porciones.
         </p>
