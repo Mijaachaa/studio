@@ -19,7 +19,9 @@ export default function Step4Ingredients({ onNext, onBack, data }: Props) {
         { name: 'Manzana', quantity: 1 * (data.personCount || 1), unit: 'unidad' },
         { name: 'Pechuga de pollo', quantity: 150 * (data.personCount || 1), unit: 'g' },
     ];
-    onNext({ totalIngredients: ingredients });
+    const recipeDescription = "1. Cocina la avena con agua o leche. 2. Sirve el pollo a la plancha con verduras al vapor. 3. Pica la manzana para el postre.";
+
+    onNext({ totalIngredients: ingredients, recipeDescription });
   };
 
   return (

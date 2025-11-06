@@ -8,6 +8,7 @@ import { MenuData } from '@/app/create-menu/page';
 import { useRouter } from "next/navigation";
 import { CheckCircle, Leaf } from "lucide-react";
 import { useState } from "react";
+import jsPDF from "jspdf";
 
 type Props = {
   onBack: () => void;
@@ -20,6 +21,67 @@ export default function Step5Summary({ onBack, data }: Props) {
     const { toast } = useToast();
     const router = useRouter();
     const [isSaved, setIsSaved] = useState(false);
+
+    const formatIngredient = (ing: { name: string; quantity: number; unit: string }) => {
+        if (ing.unit === 'g' && ing.quantity >= 1000) {
+            const kg = ing.quantity / 1000;
+            return `${ing.name}: ${kg.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}kg`;
+        }
+        return `${ing.name}: ${ing.quantity}${ing.unit}`;
+    };
+
+    const generatePDF = () => {
+        const doc = new jsPDF();
+        
+        // Colors from theme
+        const primaryColor = '#17503D';
+        const accentColor = '#5DB790';
+        const textColor = '#333333';
+        const mutedColor = '#777777';
+
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(primaryColor);
+        doc.setFontSize(22);
+        doc.text("Resumen del Menú - MN Optimization", 14, 22);
+
+        doc.setLineWidth(0.5);
+        doc.setDrawColor(accentColor);
+        doc.line(14, 25, 196, 25);
+
+        let yPosition = 40;
+
+        const addSection = (title: string, content: string | string[]) => {
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(primaryColor);
+            doc.setFontSize(14);
+            doc.text(title, 14, yPosition);
+            yPosition += 8;
+
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(textColor);
+            doc.setFontSize(12);
+            if (Array.isArray(content)) {
+                content.forEach(item => {
+                    const splitText = doc.splitTextToSize(`- ${item}`, 170);
+                    doc.text(splitText, 20, yPosition);
+                    yPosition += (splitText.length * 5) + 2;
+                });
+            } else {
+                 const splitContent = doc.splitTextToSize(content, 170);
+                 doc.text(splitContent, 14, yPosition);
+                 yPosition += (splitContent.length * 6) + 4;
+            }
+            yPosition += 8;
+        };
+
+        if (data.ageGroup) addSection("Grupo de Edad:", data.ageGroup);
+        if (data.personCount) addSection("Número de Raciones:", `${data.personCount} persona(s)`);
+        if (data.foods?.length) addSection("Alimentos Seleccionados:", data.foods.map(f => f.name));
+        if (data.totalIngredients?.length) addSection("Ingredientes Necesarios:", data.totalIngredients.map(formatIngredient));
+        if (data.recipeDescription) addSection("Preparación:", data.recipeDescription);
+
+        doc.save(`Menu_${data.ageGroup?.replace(' ', '_') || 'Custom'}.pdf`);
+    };
 
     const handleSaveMenu = async () => {
         if (!user || !firestore) {
@@ -40,24 +102,19 @@ export default function Step5Summary({ onBack, data }: Props) {
             createdAt: new Date(),
             ingredients: data.totalIngredients || [],
             foods: data.foods || [],
+            recipeDescription: data.recipeDescription || '',
         };
         
         const menusCollection = collection(firestore, 'menus');
         addDocumentNonBlocking(menusCollection, menuToSave);
         
+        generatePDF();
+
         setIsSaved(true);
         toast({
             title: "¡Menú guardado!",
-            description: "Tu nuevo menú se ha guardado correctamente.",
+            description: "Tu nuevo menú se ha guardado y descargado.",
         });
-    };
-    
-    const formatIngredient = (ing: { name: string; quantity: number; unit: string }) => {
-        if (ing.unit === 'g' && ing.quantity >= 1000) {
-            const kg = ing.quantity / 1000;
-            return `${ing.name}: ${kg.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}kg`;
-        }
-        return `${ing.name}: ${ing.quantity}${ing.unit}`;
     };
 
     if (isSaved) {
@@ -66,7 +123,7 @@ export default function Step5Summary({ onBack, data }: Props) {
                  <CardContent className="p-6 md:p-8 text-center">
                     <CheckCircle className="w-16 h-16 text-viridian mx-auto mb-4"/>
                     <h2 className="text-2xl font-semibold text-primary mb-2">¡Tu menú fue guardado con éxito!</h2>
-                    <p className="text-muted-foreground mb-6">Ya puedes verlo en tu lista de menús.</p>
+                    <p className="text-muted-foreground mb-6">El PDF se ha descargado. Ya puedes ver el menú en tu lista.</p>
                     <div className="flex gap-4 justify-center">
                          <Button onClick={() => router.push('/dashboard')} variant="outline" size="lg">
                             Ir al Inicio
@@ -109,13 +166,17 @@ export default function Step5Summary({ onBack, data }: Props) {
                 {data.totalIngredients?.map(ing => <li key={ing.name}>{formatIngredient(ing)}</li>)}
             </ul>
         </div>
+         <div>
+            <h3 className="font-semibold text-primary">Preparación</h3>
+            <p className="text-muted-foreground whitespace-pre-line">{data.recipeDescription}</p>
+        </div>
         
         <div className="flex justify-between pt-6">
           <Button onClick={onBack} variant="outline" size="lg">
             &larr; Atrás
           </Button>
           <Button onClick={handleSaveMenu} size="lg">
-            Guardar Menú
+            Guardar y Descargar PDF
           </Button>
         </div>
       </CardContent>

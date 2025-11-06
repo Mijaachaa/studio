@@ -65,6 +65,10 @@
           "type": "string",
           "description": "Description of the menu."
         },
+        "recipeDescription": {
+          "type": "string",
+          "description": "Instructions on how to prepare the recipe."
+        },
         "energyRequirement": {
           "type": "number",
           "description": "Energy requirement of the menu."

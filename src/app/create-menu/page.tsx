@@ -26,6 +26,7 @@ export type MenuData = {
   foods: any[];
   totalIngredients: any[];
   totalCalories: number;
+  recipeDescription: string;
 };
 
 export default function CreateMenuPage() {
