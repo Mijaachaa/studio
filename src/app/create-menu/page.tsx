@@ -13,8 +13,8 @@ import Link from 'next/link';
 
 const steps = [
   { id: 1, name: 'Edad / Nivel', icon: CheckCircle },
-  { id: 2, name: 'Alimentos', icon: Utensils },
-  { id: 3, name: 'Porciones', icon: Scale },
+  { id: 2, name: 'Porciones', icon: Scale },
+  { id: 3, name: 'Alimentos', icon: Utensils },
   { id: 4, name: 'Ingredientes', icon: List },
   { id: 5, name: 'Resumen', icon: ClipboardCheck },
 ];
@@ -22,8 +22,8 @@ const steps = [
 export type MenuData = {
   ageGroup: string;
   energyRequirement: number;
-  foods: any[];
   personCount: number;
+  foods: any[];
   totalIngredients: any[];
   totalCalories: number;
 };
@@ -52,9 +52,9 @@ export default function CreateMenuPage() {
       case 1:
         return <Step1AgeGroup onNext={handleNext} data={menuData} />;
       case 2:
-        return <Step2Foods onNext={handleNext} onBack={handleBack} data={menuData} />;
-      case 3:
         return <Step3Portions onNext={handleNext} onBack={handleBack} data={menuData} />;
+      case 3:
+        return <Step2Foods onNext={handleNext} onBack={handleBack} data={menuData} />;
       case 4:
         return <Step4Ingredients onNext={handleNext} onBack={handleBack} data={menuData} />;
       case 5:
