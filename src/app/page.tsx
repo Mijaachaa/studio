@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { Leaf } from "lucide-react";
@@ -9,7 +10,7 @@ export default async function Home() {
   const { title, slogan, footerText, illustration } = await getWelcomeData();
 
   return (
-    <div className="flex flex-col flex-1 bg-background">
+    <div className="flex flex-col min-h-screen bg-gradient-to-b from-mint to-celadon-light">
       <main className="flex-grow flex flex-col items-center justify-center p-6 text-center space-y-8">
         <div className="w-full max-w-2xl mx-auto">
           <Image
@@ -44,8 +45,8 @@ export default async function Home() {
         </Button>
       </main>
 
-      <footer className="w-full bg-secondary py-4 px-6 text-center mt-auto">
-        <p className="text-sm text-secondary-foreground">{footerText}</p>
+      <footer className="w-full bg-white/30 py-4 px-6 text-center mt-auto">
+        <p className="text-sm text-primary/90">{footerText}</p>
       </footer>
     </div>
   );
