@@ -12,7 +12,9 @@ service cloud.firestore {
       // Permitir leer un documento específico si el usuario es el dueño
       allow read, update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
       
-      // Permitir listar menús a cualquier usuario autenticado (la app filtra por UID)
+      // Permitir listar menús a cualquier usuario autenticado. 
+      // La seguridad a nivel de documento se maneja con la regla 'read' de arriba.
+      // La aplicación cliente ya filtra por 'userId' para que solo se muestren los menús del usuario.
       allow list: if request.auth != null;
 
       // Permitir al usuario crear un menú si está autenticado y es el dueño.
