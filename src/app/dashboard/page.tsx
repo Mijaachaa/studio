@@ -36,7 +36,11 @@ export default function DashboardPage() {
     const recentMenus = useMemo(() => {
         if (!menus) return [];
         // Sort by date here, newest first
-        const sortedMenus = [...menus].sort((a, b) => b.createdAt.toDate() - a.createdAt.toDate());
+        const sortedMenus = [...menus].sort((a, b) => {
+            const dateA = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : 0;
+            const dateB = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : 0;
+            return dateB - dateA;
+        });
         return sortedMenus.slice(0, 3);
     }, [menus]);
 
@@ -224,3 +228,5 @@ export default function DashboardPage() {
         </div>
     );
 }
+
+    
