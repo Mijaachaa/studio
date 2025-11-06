@@ -28,23 +28,13 @@ export default function DashboardPage() {
         return query(
             collection(firestore, 'menus'),
             where('userId', '==', user.uid),
+            orderBy('createdAt', 'desc'),
             limit(3)
         );
     }, [firestore, user]);
 
     const { data: menus, isLoading: isLoadingMenus } = useCollection(menusQuery);
     
-    // Sort menus on the client-side
-    const sortedMenus = useMemo(() => {
-        if (!menus) return [];
-        return [...menus].sort((a, b) => {
-            const dateA = a.createdAt?.toDate ? a.createdAt.toDate() : new Date(0);
-            const dateB = b.createdAt?.toDate ? b.createdAt.toDate() : new Date(0);
-            return dateB.getTime() - dateA.getTime();
-        });
-    }, [menus]);
-
-
     const handleLogout = () => {
         getAuth().signOut();
     };
@@ -83,18 +73,22 @@ export default function DashboardPage() {
                     <nav className="flex-1 space-y-2 px-4">
                         <Tooltip>
                             <TooltipTrigger asChild>
-                                <Button variant="ghost" className={cn("w-full justify-start gap-2", isSidebarCollapsed && "justify-center")}>
-                                    <Home className="h-5 w-5" />
-                                    {!isSidebarCollapsed && 'Inicio'}
+                                <Button asChild variant="ghost" className={cn("w-full justify-start gap-2", isSidebarCollapsed && "justify-center")}>
+                                    <Link href="/dashboard">
+                                        <Home className="h-5 w-5" />
+                                        {!isSidebarCollapsed && 'Inicio'}
+                                    </Link>
                                 </Button>
                             </TooltipTrigger>
                              {isSidebarCollapsed && <TooltipContent side="right">Inicio</TooltipContent>}
                         </Tooltip>
                          <Tooltip>
                             <TooltipTrigger asChild>
-                                <Button variant="ghost" className={cn("w-full justify-start gap-2", isSidebarCollapsed && "justify-center")}>
-                                    <MenuSquare className="h-5 w-5" />
-                                    {!isSidebarCollapsed && 'Mis menús'}
+                                <Button asChild variant="ghost" className={cn("w-full justify-start gap-2", isSidebarCollapsed && "justify-center")}>
+                                    <Link href="/my-menus">
+                                        <MenuSquare className="h-5 w-5" />
+                                        {!isSidebarCollapsed && 'Mis menús'}
+                                    </Link>
                                 </Button>
                              </TooltipTrigger>
                              {isSidebarCollapsed && <TooltipContent side="right">Mis menús</TooltipContent>}
@@ -199,7 +193,7 @@ export default function DashboardPage() {
                             </CardHeader>
                             <CardContent>
                                 {isLoadingMenus && <p>Cargando menús...</p>}
-                                {!isLoadingMenus && (!sortedMenus || sortedMenus.length === 0) && (
+                                {!isLoadingMenus && (!menus || menus.length === 0) && (
                                     <div className="text-center text-gray-500 py-8">
                                         <FileText className="mx-auto h-12 w-12 text-gray-400" />
                                         <p className="mt-4 font-semibold">Aún no has creado ningún menú.</p>
@@ -207,7 +201,7 @@ export default function DashboardPage() {
                                     </div>
                                 )}
                                 <div className="space-y-4">
-                                    {sortedMenus?.map((menu) => (
+                                    {menus?.map((menu) => (
                                         <div key={menu.id} className="flex items-center justify-between rounded-lg border p-4 bg-gray-50 hover:bg-gray-100 transition-colors">
                                             <div>
                                                 <p className="font-semibold">{menu.title}</p>
@@ -225,3 +219,5 @@ export default function DashboardPage() {
         </div>
     );
 }
+
+    
