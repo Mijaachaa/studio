@@ -1,7 +1,7 @@
 'use client';
 
 import { useUser, useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, query, where, orderBy } from 'firebase/firestore';
+import { collection, query, where } from 'firebase/firestore';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { PlusCircle, Send, MenuSquare, Settings, LogOut, User as UserIcon, FileText, CheckCircle, Utensils, Save, Home, PanelLeft } from 'lucide-react';
@@ -27,8 +27,7 @@ export default function DashboardPage() {
         if (!user) return null;
         return query(
             collection(firestore, 'menus'),
-            where('userId', '==', user.uid),
-            orderBy('createdAt', 'desc')
+            where('userId', '==', user.uid)
         );
     }, [firestore, user]);
 
@@ -36,7 +35,9 @@ export default function DashboardPage() {
     
     const recentMenus = useMemo(() => {
         if (!menus) return [];
-        return menus.slice(0, 3);
+        // Sort by date here, newest first
+        const sortedMenus = [...menus].sort((a, b) => b.createdAt.toDate() - a.createdAt.toDate());
+        return sortedMenus.slice(0, 3);
     }, [menus]);
 
     const handleLogout = () => {
