@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle, Utensils, Scale, List, ClipboardCheck } from 'lucide-react';
 import Step1AgeGroup from '@/components/create-menu/Step1AgeGroup';
