@@ -108,10 +108,10 @@ export default function DashboardLayout({
                         <TooltipTrigger asChild>
                             <Button variant="ghost" className={cn("w-full justify-start gap-2", isSidebarCollapsed && "justify-center")}>
                                 <Send className="h-5 w-5" />
-                                {!isSidebarCollapsed && 'Sugerencias'}
+                                {!isSidebarCollapsed && 'Q&A'}
                             </Button>
                         </TooltipTrigger>
-                          {isSidebarCollapsed && <TooltipContent side="right">Sugerencias</TooltipContent>}
+                          {isSidebarCollapsed && <TooltipContent side="right">Q&A</TooltipContent>}
                     </Tooltip>
                 </nav>
                   <div className="mt-auto p-4 space-y-2">
