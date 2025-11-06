@@ -82,7 +82,7 @@ export default function CreateMenuPage() {
         {/* Step Indicator */}
         <div className="flex items-center justify-center mb-12">
           {steps.map((step, index) => (
-            <>
+            <React.Fragment key={step.id}>
               <div 
                 className={cn(
                     "flex flex-col items-center cursor-pointer",
@@ -107,7 +107,7 @@ export default function CreateMenuPage() {
               {index < steps.length - 1 && (
                 <div className="flex-1 h-0.5 mx-2 bg-gray-300" />
               )}
-            </>
+            </React.Fragment>
           ))}
         </div>
 
