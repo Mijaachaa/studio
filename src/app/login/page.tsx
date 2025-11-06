@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from "next/image";
 import Link from "next/link";
 import { useForm, SubmitHandler } from "react-hook-form";
@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import { useRouter } from 'next/navigation';
-import { useAuth } from '@/firebase';
+import { useAuth, useUser } from '@/firebase';
 import { initiateEmailSignIn } from '@/firebase/non-blocking-login';
 import { useToast } from '@/hooks/use-toast';
 
@@ -28,6 +28,7 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
   const auth = useAuth();
+  const { user, isUserLoading } = useUser();
   const { toast } = useToast();
 
   const form = useForm<LoginFormValues>({
@@ -38,6 +39,13 @@ export default function LoginPage() {
     },
   });
 
+  useEffect(() => {
+    if (!isUserLoading && user) {
+      router.push('/dashboard');
+    }
+  }, [user, isUserLoading, router]);
+
+
   const onSubmit: SubmitHandler<LoginFormValues> = async (data) => {
     try {
       initiateEmailSignIn(auth, data.email, data.password);
@@ -45,7 +53,7 @@ export default function LoginPage() {
         title: "Iniciando sesión...",
         description: "Serás redirigido en un momento.",
       });
-      // The auth state listener in useAuthSession will handle redirection
+      // The useEffect will handle redirection upon successful login
     } catch (error: any) {
       toast({
         variant: "destructive",

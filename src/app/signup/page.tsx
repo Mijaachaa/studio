@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from "next/image";
 import Link from "next/link";
 import { useForm, SubmitHandler } from "react-hook-form";
@@ -13,7 +13,7 @@ import { updateProfile } from 'firebase/auth';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
-import { useAuth } from '@/firebase';
+import { useAuth, useUser } from '@/firebase';
 import { initiateEmailSignUp } from '@/firebase/non-blocking-login';
 import { useToast } from '@/hooks/use-toast';
 import { setDocumentNonBlocking } from '@/firebase';
@@ -37,6 +37,7 @@ export default function SignupPage() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const router = useRouter();
   const auth = useAuth();
+  const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
 
@@ -51,37 +52,48 @@ export default function SignupPage() {
   });
   
   const { formState: { isSubmitting } } = form;
+  
+  useEffect(() => {
+    if (!isUserLoading && user) {
+        router.push('/dashboard');
+    }
+  }, [user, isUserLoading, router]);
 
   const onSubmit: SubmitHandler<SignupFormValues> = async (data) => {
     try {
-        initiateEmailSignUp(auth, data.email, data.password);
-        
-        const unsubscribe = auth.onAuthStateChanged(async (user) => {
-            if (user) {
-                // IMPORTANT: Update auth profile first
-                await updateProfile(user, { displayName: data.fullName });
+      // Create user non-blockingly
+      const userCredential = await initiateEmailSignUp(auth, data.email, data.password);
+      
+      // We need to wait for the user to be created to update profile and firestore
+      const unsubscribe = auth.onAuthStateChanged(async (firebaseUser) => {
+        if (firebaseUser) {
+          unsubscribe(); // Unsubscribe to prevent this from running multiple times
 
-                const userDocRef = doc(firestore, 'users', user.uid);
-                const userData = {
-                    uid: user.uid,
-                    email: data.email,
-                    displayName: data.fullName,
-                    role: 'user',
-                    createdAt: new Date().toISOString(),
-                    lastLogin: new Date().toISOString(),
-                };
-                setDocumentNonBlocking(userDocRef, userData, { merge: true });
-                
-                unsubscribe(); 
-                
-                toast({
-                    title: "¡Cuenta creada!",
-                    description: "Serás redirigido a tu panel.",
-                });
-                router.push('/dashboard');
-            }
-        });
-        
+          // IMPORTANT: Update auth profile first
+          await updateProfile(firebaseUser, { displayName: data.fullName });
+
+          // Then create the user document in Firestore
+          const userDocRef = doc(firestore, 'users', firebaseUser.uid);
+          const userData = {
+              uid: firebaseUser.uid,
+              email: data.email,
+              displayName: data.fullName,
+              role: 'user',
+              createdAt: new Date().toISOString(),
+              lastLogin: new Date().toISOString(),
+          };
+          
+          setDocumentNonBlocking(userDocRef, userData, { merge: true });
+          
+          toast({
+              title: "¡Cuenta creada!",
+              description: "Serás redirigido a tu panel.",
+          });
+          
+          // The useEffect will handle the redirection
+        }
+      });
+
     } catch (error: any) {
         toast({
             variant: "destructive",
@@ -241,5 +253,3 @@ export default function SignupPage() {
     </div>
   );
 }
-
-    
