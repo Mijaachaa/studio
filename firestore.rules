@@ -7,32 +7,31 @@ service cloud.firestore {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
 
-    // Menús: el usuario puede listar sus propios menús y gestionarlos individualmente
+    // Menús: El usuario puede crear, leer, actualizar y borrar sus propios menús.
     match /menus/{menuId} {
-      // Permitir leer, actualizar o borrar un menú si el usuario es el dueño
       allow read, update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
-      
-      // Permitir crear un menú si el usuario está autenticado y es el dueño.
       allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
     }
 
-    // Colección de Menús: Regla de listado segura
-    match /menus/{menuId} {
-        // Permitir listar menús SOLO si la consulta filtra por el ID del usuario autenticado.
-        // Esta es la regla de seguridad clave para consultas de colección.
-        allow list: if request.auth != null && request.query.where.userId == request.auth.uid;
+    // Menús (Listado): Un usuario solo puede listar los menús que le pertenecen.
+    // Esta regla obliga a que la consulta desde la app (useCollection) incluya
+    // una cláusula `where('userId', '==', request.auth.uid)`.
+    match /menus/{document=**} {
+      allow list: if request.auth != null && request.query.where.userId == request.auth.uid;
     }
-
-
+    
     // Alimentos: todos los usuarios autenticados pueden leer
     match /alimentos/{alimentoId} {
-      allow list, read: if request.auth != null;
+      allow read: if request.auth != null;
+    }
+    match /alimentos/{document=**} {
+       allow list: if request.auth != null;
     }
 
     // Sugerencias: el usuario puede enviar, el admin puede leer
     match /suggestions/{suggestionId} {
       allow create: if request.auth != null;
-      allow read, update, delete: if request.auth != null && 
+      allow read, list, update, delete: if request.auth != null && 
         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
     }
   }
