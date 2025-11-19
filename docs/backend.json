@@ -1,198 +1,274 @@
 {
   "entities": {
-    "User": {
+    "Ingrediente": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "User",
+      "title": "Ingrediente",
       "type": "object",
-      "description": "Represents a user within the MN Optimization application.",
-      "properties": {
-        "uid": {
-          "type": "string",
-          "description": "Unique identifier for the User entity, from Firebase Auth."
-        },
-        "email": {
-          "type": "string",
-          "description": "Email address of the user.",
-          "format": "email"
-        },
-        "displayName": {
-          "type": "string",
-          "description": "Display name of the user."
-        },
-        "role": {
-          "type": "string",
-          "description": "Role of the user (e.g., 'user' or 'admin').",
-          "enum": ["user", "admin"]
-        },
-        "createdAt": {
-          "type": "string",
-          "description": "Timestamp indicating when the user account was created.",
-          "format": "date-time"
-        },
-        "lastLogin": {
-          "type": "string",
-          "description": "Timestamp indicating the last time the user logged in.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "uid",
-        "email",
-        "displayName",
-        "role",
-        "createdAt"
-      ]
-    },
-    "Menu": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Menu",
-      "type": "object",
-      "description": "Represents a menu created by a user.",
+      "description": "Representa un ingrediente base.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the Menu entity."
+          "description": "ID del documento, ejemplo: 'ing001'"
         },
-        "userId": {
-          "type": "string",
-          "description": "Reference to User's uid."
-        },
-        "title": {
-          "type": "string",
-          "description": "Title of the menu."
-        },
-        "description": {
-          "type": "string",
-          "description": "Description of the menu."
-        },
-        "recipeDescription": {
-          "type": "string",
-          "description": "Instructions on how to prepare the recipe."
-        },
-        "energyRequirement": {
-          "type": "number",
-          "description": "Energy requirement of the menu."
-        },
-        "ageGroup": {
-          "type": "string",
-          "description": "Age group for which the menu is designed (e.g., 'Primaria')."
-        },
-        "createdAt": {
-          "type": "string",
-          "description": "Timestamp indicating when the menu was created.",
-          "format": "date-time"
-        },
-        "ingredients": {
-          "type": "array",
-          "description": "List of ingredients in the menu.",
-          "items": {
-            "$ref": "#/entities/Ingredient"
-          }
-        }
-      },
-      "required": [
-        "userId",
-        "title",
-        "energyRequirement",
-        "ageGroup",
-        "createdAt",
-        "ingredients"
-      ]
-    },
-    "Suggestion": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Suggestion",
-      "type": "object",
-      "description": "Represents a suggestion or message sent by a user.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Suggestion entity."
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to User's uid."
-        },
-        "message": {
-          "type": "string",
-          "description": "The suggestion message."
-        },
-        "createdAt": {
-          "type": "string",
-          "description": "Timestamp indicating when the suggestion was created.",
-          "format": "date-time"
-        },
-        "status": {
-          "type": "string",
-          "description": "Status of the suggestion (e.g., 'pending' or 'reviewed').",
-          "enum": ["pending", "reviewed"]
-        }
-      },
-      "required": [
-        "userId",
-        "message",
-        "createdAt",
-        "status"
-      ]
-    },
-    "Ingredient": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Ingredient",
-      "type": "object",
-      "description": "Represents an ingredient used in a menu.",
-      "properties": {
-        "name": {
-          "type": "string",
-          "description": "Name of the ingredient."
-        },
-        "quantity": {
-          "type": "number",
-          "description": "Quantity of the ingredient."
-        },
-        "unit": {
-          "type": "string",
-          "description": "Unit of measurement for the ingredient quantity."
-        }
-      },
-      "required": [
-        "name",
-        "quantity",
-        "unit"
-      ]
-    },
-    "Alimento": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Alimento",
-      "description": "Represents a food item available for menus.",
-      "type": "object",
-      "properties": {
         "nombre": {
           "type": "string"
         },
-        "grupo": {
-          "type": "string"
-        },
-        "caloriasPorRacion": {
-          "type": "number"
-        },
         "unidad": {
           "type": "string"
-        },
-        "porcionSugerida": {
-          "type": "number"
-        },
-        "imagenURL": {
-          "type": "string",
-          "format": "uri"
         }
       },
-      "required": [
-        "nombre",
-        "grupo",
-        "caloriasPorRacion",
-        "unidad",
-        "porcionSugerida"
-      ]
+      "required": ["id", "nombre", "unidad"]
+    },
+    "MenuComida": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Menu de Comida",
+      "type": "object",
+      "description": "Representa un menú de tipo comida.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ID del documento, ejemplo: 'c001'"
+        },
+        "nom_com": {
+          "type": "string"
+        },
+        "desc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Pasos de preparación"
+        },
+        "ingr_com": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "ID del ingrediente"
+              },
+              "cantidad": {
+                "type": ["number", "string"]
+              },
+              "unidad": {
+                "type": "string"
+              },
+              "nota": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "cantidad", "unidad"]
+          }
+        },
+        "imagen": {
+          "type": ["string", "null"]
+        },
+        "cat": {
+          "type": "string"
+        },
+        "activo": {
+          "type": "boolean"
+        }
+      },
+      "required": ["id", "nom_com", "desc", "ingr_com", "cat", "activo"]
+    },
+    "MenuColacion": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Menu de Colación",
+      "type": "object",
+      "description": "Representa un menú de tipo colación.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ID del documento, ejemplo: 'col001'"
+        },
+        "nom_col": {
+          "type": "string"
+        },
+        "desc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ingr_col": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "ID del ingrediente"
+              },
+              "cantidad": {
+                "type": ["number", "string"]
+              },
+              "unidad": {
+                "type": "string"
+              },
+              "nota": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "cantidad", "unidad"]
+          }
+        },
+        "cat": {
+          "type": "string"
+        },
+        "activo": {
+          "type": "boolean"
+        }
+      },
+      "required": ["id", "nom_col", "desc", "ingr_col", "cat", "activo"]
+    },
+    "MenuBebida": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Menu de Bebida",
+      "type": "object",
+      "description": "Representa un menú de tipo bebida.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ID del documento, ejemplo: 'beb001'"
+        },
+        "nom_beb": {
+          "type": "string"
+        },
+        "desc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ingr_beb": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "ID del ingrediente"
+              },
+              "cantidad": {
+                "type": ["number", "string"]
+              },
+              "unidad": {
+                "type": "string"
+              },
+              "nota": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "cantidad", "unidad"]
+          }
+        },
+        "cat": {
+          "type": "string"
+        },
+        "activo": {
+          "type": "boolean"
+        }
+      },
+      "required": ["id", "nom_beb", "desc", "ingr_beb", "cat", "activo"]
+    },
+    "GrupoEdad": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Grupo de Edad",
+      "type": "object",
+      "description": "Define los grupos de edad y sus requerimientos.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ID del documento, ejemplo: 'edad001'"
+        },
+        "grado": {
+          "type": "string"
+        },
+        "rango": {
+          "type": "string"
+        },
+        "hc": {
+          "type": "number"
+        },
+        "ps": {
+          "type": "number"
+        },
+        "lp": {
+          "type": "number"
+        },
+        "activo": {
+          "type": "boolean"
+        }
+      },
+      "required": ["id", "grado", "rango", "hc", "ps", "lp", "activo"]
+    },
+    "Usuario": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Usuario",
+      "type": "object",
+      "description": "Representa un usuario de la aplicación.",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "ID de Firebase Auth"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "admin"]
+        }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "MenuGuardado": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Menu Guardado",
+      "type": "object",
+      "description": "Representa un menú guardado por un usuario.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ID del documento, ejemplo: 'mg001'"
+        },
+        "titulo_menu": {
+          "type": "string"
+        },
+        "grupo_edad_id": {
+          "type": ["string", "null"]
+        },
+        "porciones": {
+          "type": "number"
+        },
+        "nom_menu_id": {
+          "type": "string"
+        },
+        "ingredientes_calculados": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "nombre": { "type": "string" },
+              "cantidad": { "type": "number" },
+              "unidad": { "type": "string" }
+            },
+            "required": ["id", "nombre", "cantidad", "unidad"]
+          }
+        },
+        "fecha_creacion": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "titulo_menu", "porciones", "nom_menu_id", "ingredientes_calculados", "fecha_creacion"]
     }
   },
   "auth": {
@@ -203,43 +279,73 @@
   "firestore": {
     "structure": [
       {
-        "path": "/users/{userId}",
+        "path": "/ingredientes/{ingredienteId}",
         "definition": {
-          "entityName": "User",
+          "entityName": "Ingrediente",
           "schema": {
-            "$ref": "#/entities/User"
+            "$ref": "#/entities/Ingrediente"
           },
-          "description": "Stores user profiles. Only the authenticated user can read/write their own profile."
+          "description": "Colección de todos los ingredientes disponibles."
         }
       },
       {
-        "path": "/menus/{menuId}",
+        "path": "/menus_comida/{menuComidaId}",
         "definition": {
-          "entityName": "Menu",
+          "entityName": "MenuComida",
           "schema": {
-            "$ref": "#/entities/Menu"
+            "$ref": "#/entities/MenuComida"
           },
-          "description": "Stores menus created by users. Each menu document includes the `userId` for authorization."
+          "description": "Colección de menús de tipo comida."
         }
       },
       {
-        "path": "/suggestions/{suggestionId}",
+        "path": "/menus_colacion/{menuColacionId}",
         "definition": {
-          "entityName": "Suggestion",
+          "entityName": "MenuColacion",
           "schema": {
-            "$ref": "#/entities/Suggestion"
+            "$ref": "#/entities/MenuColacion"
           },
-          "description": "Stores suggestions submitted by users. Includes the `userId` to associate suggestions with users."
+          "description": "Colección de menús de tipo colación."
         }
       },
       {
-        "path": "/alimentos/{alimentoId}",
+        "path": "/menus_bebida/{menuBebidaId}",
         "definition": {
-          "entityName": "Alimento",
+          "entityName": "MenuBebida",
           "schema": {
-            "$ref": "#/entities/Alimento"
+            "$ref": "#/entities/MenuBebida"
           },
-          "description": "Stores available food items. All authenticated users can read this collection."
+          "description": "Colección de menús de tipo bebida."
+        }
+      },
+      {
+        "path": "/gruposEdad/{grupoEdadId}",
+        "definition": {
+          "entityName": "GrupoEdad",
+          "schema": {
+            "$ref": "#/entities/GrupoEdad"
+          },
+          "description": "Colección de grupos de edad y sus requerimientos."
+        }
+      },
+      {
+        "path": "/usuarios/{usuarioId}",
+        "definition": {
+          "entityName": "Usuario",
+          "schema": {
+            "$ref": "#/entities/Usuario"
+          },
+          "description": "Colección para almacenar perfiles de usuario."
+        }
+      },
+      {
+        "path": "/usuarios/{usuarioId}/menus_guardados/{menuGuardadoId}",
+        "definition": {
+          "entityName": "MenuGuardado",
+          "schema": {
+            "$ref": "#/entities/MenuGuardado"
+          },
+          "description": "Subcolección de menús guardados por cada usuario."
         }
       }
     ]

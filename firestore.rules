@@ -2,30 +2,31 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // Usuarios: solo pueden leer y escribir su propio perfil
-    match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+    
+    // Función para verificar si el usuario es administrador
+    function isAdmin() {
+      return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.role == 'admin';
     }
 
-    // Menús: El usuario puede crear, leer, actualizar y borrar sus propios menús.
-    // La lectura individual está protegida. La consulta (list) se apoya en el filtrado
-    // del lado del cliente y esta regla de lectura para ser segura.
-    match /menus/{menuId} {
-      allow read, update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
-      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+    // Los usuarios autenticados pueden leer datos maestros (ingredientes, menús, etc.)
+    match /{collection}/{docId} where collection in ['ingredientes', 'menus_comida', 'menus_colacion', 'menus_bebida', 'gruposEdad'] {
+      allow read: if request.auth != null;
+      // Solo los administradores pueden escribir en las colecciones maestras
+      allow write: if isAdmin();
     }
 
-    // Alimentos: todos los usuarios autenticados pueden leer
-    match /alimentos/{alimentoId} {
-      allow read, list: if request.auth != null;
+    // Reglas para la colección de usuarios
+    match /usuarios/{userId} {
+      // Un usuario puede leer y escribir su propio perfil.
+      allow read, write: if request.auth.uid == userId;
+      // Un administrador puede leer cualquier perfil de usuario.
+      allow read: if isAdmin();
     }
 
-    // Sugerencias: el usuario puede enviar, el admin puede leer
-    match /suggestions/{suggestionId} {
-      allow create: if request.auth != null;
-      allow read, list, update, delete: if request.auth != null && 
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
+    // Reglas para la subcolección de menús guardados de un usuario
+    match /usuarios/{userId}/menus_guardados/{menuGuardadoId} {
+      // El propietario del perfil puede realizar cualquier operación en sus menús guardados.
+      allow read, write, create, delete: if request.auth.uid == userId;
     }
   }
 }
