@@ -28,6 +28,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'scontent-dfw5-2.xx.fbcdn.net',
+        port: '',
+        pathname: '/**',
+      }
     ],
   },
 };

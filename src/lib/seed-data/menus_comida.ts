@@ -71,7 +71,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "https://images.unsplash.com/photo-1528249581179-b1d936315024?q=80&w=870&auto=format&fit=crop"
+    "imagen": "https://images.unsplash.com/photo-1597393353292-c95a0d54c7a6?q=80&w=1887&auto=format&fit=crop"
   },
   {
     "tipo_menu": "comida",
@@ -241,5 +241,4 @@ export const menusComidaData = [
     "imagen": "https://images.unsplash.com/photo-1599454101349-7f3c4c1a5b82?q=80&w=870&auto=format&fit=crop"
   }
 ]
-
     
