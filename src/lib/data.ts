@@ -17,7 +17,7 @@ export async function getWelcomeData(): Promise<WelcomeData> {
   const content = {
     title: 'MN Optimization',
     slogan: 'Nutriendo al futuro',
-    footerText: '© 2024 MN Optimization. Un producto para el futuro de la nutrición.',
+    footerText: '© 2025 MN Optimization. Un producto para el futuro de la nutrición.',
   };
 
   // In a real app, you might get an image ID from Firestore and then get the URL from Firebase Storage
