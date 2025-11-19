@@ -8,6 +8,8 @@ import { collection, doc, writeBatch } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import ingredientesData from '@/lib/seed-data/ingredientes.json';
 import { Database, Loader2 } from 'lucide-react';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
 
 export default function SettingsPage() {
     const firestore = useFirestore();
@@ -46,11 +48,19 @@ export default function SettingsPage() {
             });
             setIsLoaded(true);
         } catch (error) {
-            console.error("Error seeding ingredients: ", error);
+            // Reemplazamos console.error con el emisor de errores contextuales
+            const permissionError = new FirestorePermissionError({
+                path: 'ingredientes', // La operación es a nivel de colección/batch
+                operation: 'write', // Un batch es una operación de escritura
+                requestResourceData: { info: `Batch write of ${ingredientesData.length} ingredients` }
+            });
+            errorEmitter.emit('permission-error', permissionError);
+
+            // Mantenemos una notificación genérica para el usuario
             toast({
                 variant: 'destructive',
                 title: 'Error al cargar los datos',
-                description: 'No se pudieron guardar los ingredientes en la base de datos.',
+                description: 'No se pudieron guardar los ingredientes. Permisos insuficientes.',
             });
         } finally {
             setIsLoading(false);
