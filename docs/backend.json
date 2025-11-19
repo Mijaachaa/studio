@@ -35,7 +35,7 @@
         "nom_com": {
           "type": "string"
         },
-        "pasos": {
+        "desc": {
           "type": "array",
           "items": {
             "type": "string"
@@ -77,7 +77,7 @@
             "type": ["number", "null"]
         }
       },
-      "required": ["id", "nom_com", "pasos", "ingredientes", "cat", "activo"]
+      "required": ["id", "nom_com", "desc", "ingredientes", "cat", "activo"]
     },
     "MenuColacion": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -92,7 +92,7 @@
         "nom_colacion": {
           "type": "string"
         },
-        "pasos": {
+        "desc": {
           "type": "array",
           "items": {
             "type": "string"
@@ -127,7 +127,7 @@
           "type": "boolean"
         }
       },
-      "required": ["id", "nom_colacion", "pasos", "ingredientes", "cat", "activo"]
+      "required": ["id", "nom_colacion", "desc", "ingredientes", "cat", "activo"]
     },
     "MenuBebida": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -142,7 +142,7 @@
         "nom_bebida": {
           "type": "string"
         },
-        "pasos": {
+        "desc": {
           "type": "array",
           "items": {
             "type": "string"
@@ -177,7 +177,7 @@
           "type": "boolean"
         }
       },
-      "required": ["id", "nom_bebida", "pasos", "ingredientes", "cat", "activo"]
+      "required": ["id", "nom_bebida", "desc", "ingredientes", "cat", "activo"]
     },
     "MenuDia": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -430,3 +430,5 @@
     ]
   }
 }
+
+    

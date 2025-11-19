@@ -5,7 +5,7 @@ export const menusComidaData = [
     "id": "c001",
     "nom_com": "Fusilli en crema de zanahoria con pollo",
     "calorias": null,
-    "pasos": [
+    "desc": [
       "Cocer a vapor la zanahoria.",
       "Una vez cocida la zanahoria, licuarla con crema, leche y sazonadores.",
       "Verter la mezcla en un sartén y agregar la pasta; cocinar algunos minutos.",
@@ -29,7 +29,7 @@ export const menusComidaData = [
     "id": "c002",
     "nom_com": "Flautas de requesón",
     "calorias": null,
-    "pasos": [
+    "desc": [
       "Partir rodajas del jitomate.",
       "Guisar jitomate y cebolla.",
       "Agregar el requesón y cocinar.",
@@ -54,7 +54,7 @@ export const menusComidaData = [
     "id": "c003",
     "nom_com": "Molletes gratinados con panela",
     "calorias": null,
-    "pasos": [
+    "desc": [
       "Freír los frijoles.",
       "Partir bolillo y untar frijoles; agregar panela.",
       "Preparar salsa mexicana con jitomate, cebolla y cilantro."
@@ -78,7 +78,7 @@ export const menusComidaData = [
     "id": "c004",
     "nom_com": "Tostadas de ensalada de pollo",
     "calorias": null,
-    "pasos": [
+    "desc": [
       "Cocer zanahoria, papa y calabacita.",
       "Agregar verduras a un recipiente.",
       "Deshebrar pollo y mezclar.",
@@ -103,7 +103,7 @@ export const menusComidaData = [
     "id": "c005",
     "nom_com": "Hot cakes de avena con plátano",
     "calorias": null,
-    "pasos": [
+    "desc": [
       "Licuar avena, plátano, huevo y leche.",
       "Colocar mezcla en sartén.",
       "Servir con miel."
@@ -125,7 +125,7 @@ export const menusComidaData = [
     "id": "c006",
     "nom_com": "Pan francés",
     "calorias": null,
-    "pasos": [
+    "desc": [
       "Batir huevos, leche, vainilla y canela.",
       "Remojar pan en mezcla.",
       "Derretir mantequilla.",
@@ -149,7 +149,7 @@ export const menusComidaData = [
     "id": "c007",
     "nom_com": "Huevo revuelto con papa y jitomate",
     "calorias": null,
-    "pasos": [
+    "desc": [
       "Picar papa, jitomate y cebolla.",
       "Sofreír papa en aceite.",
       "Agregar jitomate y cebolla.",
@@ -174,7 +174,7 @@ export const menusComidaData = [
     "id": "c008",
     "nom_com": "Sopitos de picadillo",
     "calorias": null,
-    "pasos": [
+    "desc": [
       "Picar papa y zanahoria.",
       "Cocinar verduras al vapor.",
       "Agregar pollo desmenuzado y condimentar.",
@@ -198,7 +198,7 @@ export const menusComidaData = [
     "id": "c009",
     "nom_com": "Torta de pollo deshebrado",
     "calorias": null,
-    "pasos": [
+    "desc": [
       "Sofreír jitomate y cebolla.",
       "Agregar pollo y adobo.",
       "Abrir bolillo y untar mayonesa.",
@@ -223,7 +223,7 @@ export const menusComidaData = [
     "id": "c010",
     "nom_com": "Tacos de soya adobada",
     "calorias": null,
-    "pasos": [
+    "desc": [
       "Cocinar soya con adobo.",
       "Calentar tortillas.",
       "Servir con frijoles, cebolla y cilantro."
@@ -241,4 +241,5 @@ export const menusComidaData = [
     "imagen": "https://images.unsplash.com/photo-1599454101349-7f3c4c1a5b82?q=80&w=870&auto=format&fit=crop"
   }
 ]
+    
     

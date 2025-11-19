@@ -11,7 +11,7 @@ type IngredientInfo = { id: string; nombre: string; };
 type IngredientRef = { id: string; cantidad: number | string; unidad: string; nota?: string; };
 
 type MenuDoc = {
-  pasos: string[];
+  desc: string[];
   ingredientes?: IngredientRef[];
   nom_com?: string;
   nom_colacion?: string;
@@ -90,9 +90,9 @@ export default function Step4Ingredients({ onNext, onBack, data }: Props) {
         ];
 
         const allDescriptions: string[] = [];
-        if (comida) allDescriptions.push(`--- ${comida.nom_com} ---\n${comida.pasos.join('\n')}`);
-        if (colacion) allDescriptions.push(`--- ${colacion.nom_colacion} ---\n${colacion.pasos.join('\n')}`);
-        if (bebida) allDescriptions.push(`--- ${bebida.nom_bebida} ---\n${bebida.pasos.join('\n')}`);
+        if (comida) allDescriptions.push(`--- ${comida.nom_com} ---\n${(comida.desc || []).join('\n')}`);
+        if (colacion) allDescriptions.push(`--- ${colacion.nom_colacion} ---\n${(colacion.desc || []).join('\n')}`);
+        if (bebida) allDescriptions.push(`--- ${bebida.nom_bebida} ---\n${(bebida.desc || []).join('\n')}`);
         
         setRecipeDescription(allDescriptions.join('\n\n'));
         
@@ -185,3 +185,5 @@ export default function Step4Ingredients({ onNext, onBack, data }: Props) {
     </Card>
   );
 }
+
+    

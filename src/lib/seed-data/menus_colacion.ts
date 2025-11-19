@@ -3,7 +3,7 @@ export const menusColacionData = [
     "tipo_menu": "colacion",
     "id": "cl001",
     "nom_colacion": "Mango picado",
-    "pasos": [
+    "desc": [
       "Picar el mango hasta llenar una taza.",
       "Servir."
     ],
@@ -17,7 +17,7 @@ export const menusColacionData = [
     "tipo_menu": "colacion",
     "id": "cl002",
     "nom_colacion": "Guayaba",
-    "pasos": [
+    "desc": [
       "Tomar una guayaba."
     ],
     "ingredientes": [
@@ -30,7 +30,7 @@ export const menusColacionData = [
     "tipo_menu": "colacion",
     "id": "cl003",
     "nom_colacion": "Manzana",
-    "pasos": [
+    "desc": [
       "Tomar una manzana."
     ],
     "ingredientes": [
@@ -43,7 +43,7 @@ export const menusColacionData = [
     "tipo_menu": "colacion",
     "id": "cl004",
     "nom_colacion": "Biónico",
-    "pasos": [
+    "desc": [
       "Picar una taza de fruta al gusto.",
       "Agregar yogurth a la fruta.",
       "Servir con granola."
@@ -60,7 +60,7 @@ export const menusColacionData = [
     "tipo_menu": "colacion",
     "id": "cl005",
     "nom_colacion": "Gelatina light",
-    "pasos": [
+    "desc": [
       "Calentar agua y agregar la gelatina en polvo.",
       "Mezclar constantemente hasta eliminar grumos.",
       "Agregar agua fría y mezclar.",
@@ -77,7 +77,7 @@ export const menusColacionData = [
     "tipo_menu": "colacion",
     "id": "cl006",
     "nom_colacion": "Fruta picada",
-    "pasos": [
+    "desc": [
       "Picar el pepino y la sandía.",
       "Agregar en un recipiente y exprimir limón."
     ],
@@ -93,7 +93,7 @@ export const menusColacionData = [
     "tipo_menu": "colacion",
     "id": "cl007",
     "nom_colacion": "Fruta rallada",
-    "pasos": [
+    "desc": [
       "Quitar la cáscara a la fruta.",
       "Rallar y servir en un recipiente."
     ],
@@ -110,7 +110,7 @@ export const menusColacionData = [
     "tipo_menu": "colacion",
     "id": "cl008",
     "nom_colacion": "Naranja",
-    "pasos": [
+    "desc": [
       "Tomar una naranja."
     ],
     "ingredientes": [
@@ -120,3 +120,5 @@ export const menusColacionData = [
     "activo": true
   }
 ];
+
+    

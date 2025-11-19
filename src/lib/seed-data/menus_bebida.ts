@@ -3,7 +3,7 @@ export const menusBebidaData = [
     "tipo_menu": "bebida",
     "id": "b001",
     "nom_bebida": "Agua de jamaica",
-    "pasos": [
+    "desc": [
       "Servir un vaso de agua de jamaica endulzado."
     ],
     "ingredientes": [
@@ -18,7 +18,7 @@ export const menusBebidaData = [
     "tipo_menu": "bebida",
     "id": "b002",
     "nom_bebida": "Agua de fresa",
-    "pasos": [
+    "desc": [
       "Licuar las fresas con el agua."
     ],
     "ingredientes": [
@@ -32,7 +32,7 @@ export const menusBebidaData = [
     "tipo_menu": "bebida",
     "id": "b003",
     "nom_bebida": "Agua de guayaba",
-    "pasos": [
+    "desc": [
       "Licuar las piezas de guayaba con el agua."
     ],
     "ingredientes": [
@@ -46,7 +46,7 @@ export const menusBebidaData = [
     "tipo_menu": "bebida",
     "id": "b004",
     "nom_bebida": "Agua de zarzamora",
-    "pasos": [
+    "desc": [
       "Licuar la zarzamora con el agua."
     ],
     "ingredientes": [
@@ -60,7 +60,7 @@ export const menusBebidaData = [
     "tipo_menu": "bebida",
     "id": "b005",
     "nom_bebida": "Taza de leche",
-    "pasos": [
+    "desc": [
       "Servir una taza de leche."
     ],
     "ingredientes": [
@@ -73,7 +73,7 @@ export const menusBebidaData = [
     "tipo_menu": "bebida",
     "id": "b006",
     "nom_bebida": "Agua fresca de avena",
-    "pasos": [
+    "desc": [
       "Servir agua fresca de avena endulzada con stevia."
     ],
     "ingredientes": [
@@ -88,7 +88,7 @@ export const menusBebidaData = [
     "tipo_menu": "bebida",
     "id": "b007",
     "nom_bebida": "Agua fresca de pepino",
-    "pasos": [
+    "desc": [
       "Licuar el pepino con el agua y agregar stevia."
     ],
     "ingredientes": [
@@ -103,7 +103,7 @@ export const menusBebidaData = [
     "tipo_menu": "bebida",
     "id": "b008",
     "nom_bebida": "Agua fresca de sandía",
-    "pasos": [
+    "desc": [
       "Licuar la sandía con el agua y endulzar con stevia."
     ],
     "ingredientes": [
@@ -118,7 +118,7 @@ export const menusBebidaData = [
     "tipo_menu": "bebida",
     "id": "b009",
     "nom_bebida": "Agua fresca de tamarindo",
-    "pasos": [
+    "desc": [
       "Servir un vaso de agua de tamarindo endulzado con stevia."
     ],
     "ingredientes": [
@@ -130,3 +130,5 @@ export const menusBebidaData = [
     "activo": true
   }
 ];
+
+    
