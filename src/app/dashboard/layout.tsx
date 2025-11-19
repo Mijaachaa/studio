@@ -116,9 +116,11 @@ export default function DashboardLayout({
                     <div className="mt-auto p-4 space-y-2">
                       <Tooltip>
                           <TooltipTrigger asChild>
-                                <Button variant="ghost" className={cn("w-full justify-start gap-2", isSidebarCollapsed && "justify-center")}>
-                                  <Settings className="h-5 w-5" />
-                                  {!isSidebarCollapsed && 'Configuración'}
+                                <Button asChild variant={getVariant('/dashboard/settings')} className={cn("w-full justify-start gap-2", isSidebarCollapsed && "justify-center")}>
+                                  <Link href="/dashboard/settings">
+                                      <Settings className="h-5 w-5" />
+                                      {!isSidebarCollapsed && 'Configuración'}
+                                  </Link>
                               </Button>
                           </TooltipTrigger>
                             {isSidebarCollapsed && <TooltipContent side="right">Configuración</TooltipContent>}
