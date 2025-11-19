@@ -23,7 +23,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "https://scontent-dfw5-2.xx.fbcdn.net/v/t39.30808-6/494643898_1261841482608891_1200306463773343162_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_ohc=uOTi-BC11E0Q7kNvwFbak55&_nc_oc=Adk3syXX3u1vRHkK3mBa0IFX1hfHgT5Vakk6OKN3RdrmlSmMnJnh7aA5m9TaV5NH_BQ&_nc_zt=23&_nc_ht=scontent-dfw5-2.xx&_nc_gid=s2As2RZk4pOY8Cs6aUEmJA&oh=00_AfgE_L29r7dXdjFUZHqjdcaHY5cUMzA10Fc9x_fEFrmEWw&oe=6922FE3A"
+    "imagen": "/images/menus/c001.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -48,7 +48,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "https://munchieslab.com.mx/wp-content/uploads/2023/05/portada-tacos-de-requeson.jpg"
+    "imagen": "/images/menus/c002.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -72,7 +72,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "https://images.unsplash.com/photo-1597393353292-c95a0d54c7a6?q=80&w=1887&auto=format&fit=crop"
+    "imagen": "/images/menus/c003.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -97,7 +97,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "https://thriftandspice.com/wp-content/uploads/2021/07/chicken-salad-tostadas.jpg"
+    "imagen": "/images/menus/c004.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -119,7 +119,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "https://images.unsplash.com/photo-1565299712540-6bb3b1de0b0b?q=80&w=760&auto=format&fit=crop"
+    "imagen": "/images/menus/c005.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -143,7 +143,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "https://images.unsplash.com/photo-1484723050470-7bf338938214?q=80&w=870&auto=format&fit=crop"
+    "imagen": "/images/menus/c006.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -168,7 +168,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "https://images.unsplash.com/photo-1594281357929-1a2c4183e956?q=80&w=870&auto=format&fit=crop"
+    "imagen": "/images/menus/c007.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -192,7 +192,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "https://images.unsplash.com/photo-1565299585323-21d1d1437236?q=80&w=788&auto=format&fit=crop"
+    "imagen": "/images/menus/c008.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -217,7 +217,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "https://images.unsplash.com/photo-1625944230942-13462a459529?q=80&w=870&auto=format&fit=crop"
+    "imagen": "/images/menus/c009.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -239,7 +239,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "https://images.unsplash.com/photo-1599454101349-7f3c4c1a5b82?q=80&w=870&auto=format&fit=crop"
+    "imagen": "/images/menus/c010.jpg"
   }
 ]
     
