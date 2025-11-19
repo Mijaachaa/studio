@@ -77,12 +77,7 @@ export default function Step4Ingredients({ onNext, onBack, data }: Props) {
       };
 
       try {
-        const menuDiaDoc = await getDocData('menus_dia', data.menuDia.id) as MenuDiaDoc | null;
-
-        if (!menuDiaDoc) {
-            setLoading(false);
-            return;
-        }
+        const menuDiaDoc = data.menuDia as MenuDiaDoc;
 
         const [comida, bebida, colacion] = await Promise.all([
           getDocData('menus_comida', menuDiaDoc.men_com) as Promise<MenuDoc | null>,

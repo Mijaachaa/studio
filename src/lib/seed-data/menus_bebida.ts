@@ -11,7 +11,7 @@ export const menusBebidaData = [
       { "id": "ing009", "cantidad": 1, "unidad": "cdta", "nota": "2 g aprox" },
       { "id": "ing040", "cantidad": 1, "unidad": "pza" }
     ],
-    "imagen": null,
+    "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Bebida",
     "cat": "Bebida",
     "activo": true
   },
@@ -26,7 +26,7 @@ export const menusBebidaData = [
       { "id": "ing042", "cantidad": 100, "unidad": "ml" },
       { "id": "ing016", "cantidad": 17, "unidad": "pza", "nota": "fresas medianas" }
     ],
-    "imagen": null,
+    "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Bebida",
     "cat": "Bebida",
     "activo": true
   },
@@ -41,7 +41,7 @@ export const menusBebidaData = [
       { "id": "ing042", "cantidad": 250, "unidad": "ml" },
       { "id": "ing022", "cantidad": 2, "unidad": "pza" }
     ],
-    "imagen": null,
+    "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Bebida",
     "cat": "Bebida",
     "activo": true
   },
@@ -56,7 +56,7 @@ export const menusBebidaData = [
       { "id": "ing042", "cantidad": 250, "unidad": "ml" },
       { "id": "ing028", "cantidad": 1, "unidad": "taza" }
     ],
-    "imagen": null,
+    "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Bebida",
     "cat": "Bebida",
     "activo": true
   },
@@ -70,7 +70,7 @@ export const menusBebidaData = [
     "ingr_beb": [
       { "id": "ing035", "cantidad": 1, "unidad": "taza" }
     ],
-    "imagen": null,
+    "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Bebida",
     "cat": "Bebida",
     "activo": true
   },
@@ -86,7 +86,7 @@ export const menusBebidaData = [
       { "id": "ing029", "cantidad": 2, "unidad": "cda", "nota": "20 g aprox" },
       { "id": "ing040", "cantidad": 1, "unidad": "pza" }
     ],
-    "imagen": null,
+    "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Bebida",
     "cat": "Bebida",
     "activo": true
   },
@@ -102,7 +102,7 @@ export const menusBebidaData = [
       { "id": "ing047", "cantidad": 50, "unidad": "g", "nota": "medio pepino" },
       { "id": "ing040", "cantidad": 1, "unidad": "pza" }
     ],
-    "imagen": null,
+    "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Bebida",
     "cat": "Bebida",
     "activo": true
   },
@@ -118,7 +118,7 @@ export const menusBebidaData = [
       { "id": "ing048", "cantidad": 100, "unidad": "g", "nota": "1 taza" },
       { "id": "ing040", "cantidad": 1, "unidad": "pza" }
     ],
-    "imagen": null,
+    "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Bebida",
     "cat": "Bebida",
     "activo": true
   },
@@ -134,7 +134,7 @@ export const menusBebidaData = [
       { "id": "ing053", "cantidad": 15, "unidad": "g", "nota": "1 cda" },
       { "id": "ing040", "cantidad": 1, "unidad": "pza" }
     ],
-    "imagen": null,
+    "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Bebida",
     "cat": "Bebida",
     "activo": true
   }

@@ -10,7 +10,7 @@ export const menusColacionData = [
     "ingr_col": [
       { "id": "ing008", "cantidad": 1, "unidad": "taza" }
     ],
-    "imagen": null,
+    "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Colacion",
     "cat": "Colación",
     "activo": true
   },
@@ -24,7 +24,7 @@ export const menusColacionData = [
     "ingr_col": [
       { "id": "ing022", "cantidad": 1, "unidad": "pza" }
     ],
-    "imagen": null,
+    "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Colacion",
     "cat": "Colación",
     "activo": true
   },
@@ -38,7 +38,7 @@ export const menusColacionData = [
     "ingr_col": [
       { "id": "ing027", "cantidad": 1, "unidad": "pza" }
     ],
-    "imagen": null,
+    "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Colacion",
     "cat": "Colación",
     "activo": true
   },
@@ -56,7 +56,7 @@ export const menusColacionData = [
       { "id": "ing044", "cantidad": 1, "unidad": "taza" },
       { "id": "ing043", "cantidad": 1, "unidad": "cda", "nota": "15 g aprox" }
     ],
-    "imagen": null,
+    "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Colacion",
     "cat": "Colación",
     "activo": true
   },
@@ -74,7 +74,7 @@ export const menusColacionData = [
       { "id": "ing046", "cantidad": 10, "unidad": "g" },
       { "id": "ing042", "cantidad": 100, "unidad": "ml" }
     ],
-    "imagen": null,
+    "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Colacion",
     "cat": "Colación",
     "activo": true
   },
@@ -91,7 +91,7 @@ export const menusColacionData = [
       { "id": "ing048", "cantidad": 1, "unidad": "taza", "nota": "100 g aprox" },
       { "id": "ing021", "cantidad": "1/2", "unidad": "pza" }
     ],
-    "imagen": null,
+    "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Colacion",
     "cat": "Colación",
     "activo": true
   },
@@ -109,7 +109,7 @@ export const menusColacionData = [
       { "id": "ing050", "cantidad": "1/3", "unidad": "pza" },
       { "id": "ing021", "cantidad": "1/2", "unidad": "pza" }
     ],
-    "imagen": null,
+    "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Colacion",
     "cat": "Colación",
     "activo": true
   },
@@ -123,7 +123,7 @@ export const menusColacionData = [
     "ingr_col": [
       { "id": "ing052", "cantidad": "1/2", "unidad": "pza" }
     ],
-    "imagen": null,
+    "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Colacion",
     "cat": "Colación",
     "activo": true
   }
