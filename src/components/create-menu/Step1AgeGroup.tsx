@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { User, Loader2 } from 'lucide-react';
 import { MenuData } from "@/app/dashboard/create-menu/page";
-import { useCollection, useFirestore } from "@/firebase";
+import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
 import { collection } from "firebase/firestore";
 
 type AgeGroup = {
@@ -26,7 +26,13 @@ export default function Step1AgeGroup({ onNext, data }: Props) {
   );
 
   const firestore = useFirestore();
-  const { data: ageGroups, isLoading } = useCollection<AgeGroup>(collection(firestore, 'gruposEdad'));
+  const ageGroupsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'gruposEdad');
+  }, [firestore]);
+  
+  const { data: ageGroups, isLoading } = useCollection<AgeGroup>(ageGroupsQuery);
+
 
   const handleSelect = (group: AgeGroup) => {
     setSelected(group);
@@ -92,5 +98,3 @@ export default function Step1AgeGroup({ onNext, data }: Props) {
     </Card>
   );
 }
-
-    

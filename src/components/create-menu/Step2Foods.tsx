@@ -2,7 +2,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { MenuData } from '@/app/dashboard/create-menu/page';
-import { useCollection, useFirestore } from "@/firebase";
+import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
 import { collection } from "firebase/firestore";
 import { useState, useEffect } from "react";
 import { Loader2 } from "lucide-react";
@@ -22,7 +22,12 @@ type Props = {
 
 export default function Step2Foods({ onNext, onBack, data }: Props) {
   const firestore = useFirestore();
-  const { data: menusDia, isLoading } = useCollection<MenuDia>(collection(firestore, 'menus_dia'));
+  const menusDiaQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'menus_dia');
+  }, [firestore]);
+  
+  const { data: menusDia, isLoading } = useCollection<MenuDia>(menusDiaQuery);
   const [selected, setSelected] = useState<MenuDia | null>(data.menuDia || null);
 
   useEffect(() => {
