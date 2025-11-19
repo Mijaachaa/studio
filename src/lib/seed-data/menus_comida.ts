@@ -19,7 +19,6 @@ export const menusComidaData = [
       { "id": "ing005", "cantidad": "1/4", "unidad": "taza" },
       { "id": "ing006", "cantidad": 1, "unidad": "cdta" }
     ],
-    "imagen": "https://images.unsplash.com/photo-1621996346565-e326e20f4b2a?q=80&w=2070&auto=format&fit=crop",
     "categoria": "Comida",
     "activo": true
   },
@@ -44,7 +43,6 @@ export const menusComidaData = [
       { "id": "ing014", "cantidad": 1, "unidad": "taza" },
       { "id": "ing015", "cantidad": "1/4", "unidad": "pza" }
     ],
-    "imagen": "https://images.unsplash.com/photo-1562059390-a761a084768e?q=80&w=2071&auto=format&fit=crop",
     "categoria": "Comida",
     "activo": true
   },
@@ -68,7 +66,6 @@ export const menusComidaData = [
       { "id": "ing021", "cantidad": 1, "unidad": "pza", "nota": "jugo" },
       { "id": "ing006", "cantidad": 1, "unidad": "cdta" }
     ],
-    "imagen": "https://images.unsplash.com/photo-1614532843538-a51197992a18?q=80&w=1974&auto=format&fit=crop",
     "categoria": "Comida",
     "activo": true
   },
@@ -93,7 +90,6 @@ export const menusComidaData = [
       { "id": "ing054", "cantidad": 1, "unidad": "cda" },
       { "id": "ing055", "cantidad": 4, "unidad": "pza" }
     ],
-    "imagen": "https://images.unsplash.com/photo-1599351372559-15a452d3a958?q=80&w=2000&auto=format&fit=crop",
     "categoria": "Comida",
     "activo": true
   },
@@ -115,7 +111,6 @@ export const menusComidaData = [
       { "id": "ing033", "cantidad": 5, "unidad": "disparos" },
       { "id": "ing034", "cantidad": 1, "unidad": "cdta" }
     ],
-    "imagen": "https://images.unsplash.com/photo-1554520735-0a6b8b6ce8b7?q=80&w=1964&auto=format&fit=crop",
     "categoria": "Comida",
     "activo": true
   },
@@ -139,7 +134,6 @@ export const menusComidaData = [
       { "id": "ing039", "cantidad": 1, "unidad": "cdta" },
       { "id": "ing038", "cantidad": 1, "unidad": "cdta" }
     ],
-    "imagen": "https://images.unsplash.com/photo-1484723050470-6b1d4a8a6544?q=80&w=1974&auto=format&fit=crop",
     "categoria": "Comida",
     "activo": true
   },
@@ -164,7 +158,6 @@ export const menusComidaData = [
       { "id": "ing013", "cantidad": 2, "unidad": "pza" },
       { "id": "ing045", "cantidad": "1/2", "unidad": "taza" }
     ],
-    "imagen": "https://images.unsplash.com/photo-1604345914603-6a91f46f3458?q=80&w=1964&auto=format&fit=crop",
     "categoria": "Comida",
     "activo": true
   },
@@ -188,7 +181,6 @@ export const menusComidaData = [
       { "id": "ing006", "cantidad": 1, "unidad": "cdta" },
       { "id": "ing014", "cantidad": 1, "unidad": "taza" }
     ],
-    "imagen": "https://images.unsplash.com/photo-1565299585323-2c3111a4e1d7?q=80&w=1964&auto=format&fit=crop",
     "categoria": "Comida",
     "activo": true
   },
@@ -213,7 +205,6 @@ export const menusComidaData = [
       { "id": "ing026", "cantidad": 1, "unidad": "cda" },
       { "id": "ing014", "cantidad": 1, "unidad": "taza" }
     ],
-    "imagen": "https://images.unsplash.com/photo-1625102142342-508b178c7855?q=80&w=1965&auto=format&fit=crop",
     "categoria": "Comida",
     "activo": true
   },
@@ -235,7 +226,6 @@ export const menusComidaData = [
       { "id": "ing015", "cantidad": 5, "unidad": "g" },
       { "id": "ing013", "cantidad": 4, "unidad": "pza" }
     ],
-    "imagen": "https://images.unsplash.com/photo-1626702324548-ab64a511b133?q=80&w=1974&auto=format&fit=crop",
     "categoria": "Comida",
     "activo": true
   }

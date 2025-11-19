@@ -50,7 +50,7 @@ export default function Step2Foods({ onNext, onBack, data }: Props) {
   
   const [selected, setSelected] = useState<CombinedMenu | null>(data.menuDia || null);
 
-  const combinedMenus = useMemo(() => {
+  const combinedMenus = useMemo((): CombinedMenu[] => {
     if (!menusDia || !menusComida || menusComida.length === 0) {
       return [];
     }
@@ -116,12 +116,12 @@ export default function Step2Foods({ onNext, onBack, data }: Props) {
                     src={menu.comidaInfo?.imagen || 'https://placehold.co/400x300/a7d7c5/17503d?text=Sin+Imagen'}
                     alt={menu.comidaInfo?.nom_com || menu.nom_men}
                     fill={true}
-                    objectFit="cover"
+                    style={{objectFit: 'cover'}}
                   />
                 </div>
                 <div className="p-2 flex-grow flex flex-col justify-center">
-                  <p className="font-bold text-primary text-sm leading-tight">{menu.comidaInfo?.nom_com || menu.nom_men}</p>
-                  <p className="text-xs text-muted-foreground">{menu.kcal} kcal</p>
+                  <p className="font-semibold text-xs text-muted-foreground">{menu.nom_men}</p>
+                  <p className="font-bold text-primary text-sm leading-tight">{menu.comidaInfo?.nom_com}</p>
                 </div>
               </div>
             ))}
