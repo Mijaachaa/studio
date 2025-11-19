@@ -10,6 +10,7 @@ import { menusComidaData } from '@/lib/seed-data/menus_comida';
 import { menusColacionData } from '@/lib/seed-data/menus_colacion';
 import { menusBebidaData } from '@/lib/seed-data/menus_bebida';
 import { menusDiaData } from '@/lib/seed-data/menus_dia';
+import { gruposEdadData } from '@/lib/seed-data/grupos_edad';
 import { Loader2, CheckCircle } from 'lucide-react';
 import { FirestorePermissionError } from '@/firebase/errors';
 import { errorEmitter } from '@/firebase/error-emitter';
@@ -27,6 +28,8 @@ export default function SettingsPage() {
     const [isCompletedBebidas, setIsCompletedBebidas] = useState(false);
     const [isLoadingMenusDia, setIsLoadingMenusDia] = useState(false);
     const [isCompletedMenusDia, setIsCompletedMenusDia] = useState(false);
+    const [isLoadingGruposEdad, setIsLoadingGruposEdad] = useState(false);
+    const [isCompletedGruposEdad, setIsCompletedGruposEdad] = useState(false);
 
     const handleSeedData = async (
         setIsLoading: React.Dispatch<React.SetStateAction<boolean>>,
@@ -192,6 +195,25 @@ export default function SettingsPage() {
                                             <CheckCircle className="mr-2 h-4 w-4" />
                                         ) : null}
                                         {isCompletedMenusDia ? 'Menús Cargados' : 'Cargar Menús del Día'}
+                                    </Button>
+                                </div>
+                            </div>
+                            <div className="flex items-center gap-4 p-4 border rounded-lg">
+                                <div>
+                                    <h3 className="font-semibold text-primary">Grupos de Edad</h3>
+                                    <p className="text-sm text-muted-foreground">Carga los grupos de edad y sus requerimientos.</p>
+                                </div>
+                                <div className="ml-auto flex-shrink-0">
+                                     <Button
+                                        onClick={() => handleSeedData(setIsLoadingGruposEdad, setIsCompletedGruposEdad, 'gruposEdad', gruposEdadData, 'grupos de edad')}
+                                        disabled={isLoadingGruposEdad || isCompletedGruposEdad}
+                                    >
+                                        {isLoadingGruposEdad ? (
+                                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                        ) : isCompletedGruposEdad ? (
+                                            <CheckCircle className="mr-2 h-4 w-4" />
+                                        ) : null}
+                                        {isCompletedGruposEdad ? 'Grupos Cargados' : 'Cargar Grupos de Edad'}
                                     </Button>
                                 </div>
                             </div>
