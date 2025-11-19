@@ -7,9 +7,13 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.role == 'admin';
     }
 
-    match /{collection}/{docId} where collection in ['ingredientes', 'menus_comida', 'menus_colacion', 'menus_bebida', 'gruposEdad'] {
+    match /{collection}/{docId} where collection in ['menus_comida', 'menus_colacion', 'menus_bebida', 'gruposEdad'] {
       allow read: if request.auth != null;
-      // Permitir escritura a cualquier usuario autenticado para la carga de datos inicial.
+      allow write: if request.auth != null;
+    }
+
+    match /ingredientes/{docId} {
+      allow read: if request.auth != null;
       allow write: if request.auth != null;
     }
 
