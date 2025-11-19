@@ -7,11 +7,23 @@ import { collection } from "firebase/firestore";
 import { useState, useEffect } from "react";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 type MenuDia = {
   id: string;
   nom_men: string;
   kcal: number;
+  men_com: string; // ID for menus_comida
+}
+
+type MenuComida = {
+  id: string;
+  nom_com: string;
+  imagen: string | null;
+}
+
+type CombinedMenu = MenuDia & {
+  comidaInfo?: MenuComida;
 }
 
 type Props = {
@@ -22,21 +34,42 @@ type Props = {
 
 export default function Step2Foods({ onNext, onBack, data }: Props) {
   const firestore = useFirestore();
+
   const menusDiaQuery = useMemoFirebase(() => {
     if (!firestore) return null;
     return collection(firestore, 'menus_dia');
   }, [firestore]);
+
+  const menusComidaQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'menus_comida');
+  }, [firestore]);
   
-  const { data: menusDia, isLoading } = useCollection<MenuDia>(menusDiaQuery);
-  const [selected, setSelected] = useState<MenuDia | null>(data.menuDia || null);
+  const { data: menusDia, isLoading: isLoadingMenusDia } = useCollection<MenuDia>(menusDiaQuery);
+  const { data: menusComida, isLoading: isLoadingMenusComida } = useCollection<MenuComida>(menusComidaQuery);
+  
+  const [combinedMenus, setCombinedMenus] = useState<CombinedMenu[]>([]);
+  const [selected, setSelected] = useState<CombinedMenu | null>(data.menuDia || null);
 
   useEffect(() => {
-    if (data.menuDia) {
-      setSelected(data.menuDia);
+    if (menusDia && menusComida) {
+      const menusComidaMap = new Map(menusComida.map(mc => [mc.id, mc]));
+      const combined = menusDia.map(md => ({
+        ...md,
+        comidaInfo: menusComidaMap.get(md.men_com),
+      }));
+      setCombinedMenus(combined);
+      
+      // Reselect if data is passed from parent
+      if (data.menuDia) {
+        const found = combined.find(m => m.id === data.menuDia.id);
+        if(found) setSelected(found);
+      }
     }
-  }, [data.menuDia]);
+  }, [menusDia, menusComida, data.menuDia]);
 
-  const handleSelect = (menu: MenuDia) => {
+
+  const handleSelect = (menu: CombinedMenu) => {
     setSelected(menu);
   }
 
@@ -45,13 +78,15 @@ export default function Step2Foods({ onNext, onBack, data }: Props) {
       onNext({ menuDia: selected });
     }
   };
+
+  const isLoading = isLoadingMenusDia || isLoadingMenusComida;
   
   return (
     <Card className="bg-white/90 backdrop-blur-sm border-none shadow-sm rounded-xl">
       <CardContent className="p-6 md:p-8">
         <h2 className="text-2xl font-semibold text-primary mb-2">Paso 3: Alimentos</h2>
         <p className="text-muted-foreground mb-6">
-          Elige una de las plantillas de menú del día para empezar.
+          Elige uno de los menús del día para empezar.
         </p>
 
         {isLoading && (
@@ -60,26 +95,35 @@ export default function Step2Foods({ onNext, onBack, data }: Props) {
           </div>
         )}
 
-        {!isLoading && menusDia && (
+        {!isLoading && combinedMenus.length > 0 && (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-8">
-            {menusDia.map((menu) => (
+            {combinedMenus.map((menu) => (
               <div
                 key={menu.id}
                 onClick={() => handleSelect(menu)}
                 className={cn(
-                  "p-4 rounded-lg border-2 cursor-pointer transition-all duration-200 text-center flex flex-col justify-center",
+                  "rounded-lg border-2 cursor-pointer transition-all duration-200 text-center flex flex-col overflow-hidden",
                   selected?.id === menu.id
                     ? "border-viridian bg-viridian/10"
                     : "border-gray-200 hover:border-viridian/50 hover:bg-gray-50/50"
                 )}
               >
-                <p className="font-bold text-primary">{menu.nom_men}</p>
-                <p className="text-sm text-muted-foreground">{menu.kcal} kcal</p>
+                <div className="relative w-full h-24">
+                  <Image
+                    src={menu.comidaInfo?.imagen || 'https://placehold.co/400x300/a7d7c5/17503d?text=Sin+Imagen'}
+                    alt={menu.comidaInfo?.nom_com || menu.nom_men}
+                    layout="fill"
+                    objectFit="cover"
+                  />
+                </div>
+                <div className="p-2 flex-grow flex flex-col justify-center">
+                  <p className="font-bold text-primary text-sm leading-tight">{menu.comidaInfo?.nom_com || menu.nom_men}</p>
+                  <p className="text-xs text-muted-foreground">{menu.kcal} kcal</p>
+                </div>
               </div>
             ))}
           </div>
         )}
-
 
         <div className="flex justify-between mt-8">
           <Button onClick={onBack} variant="outline" size="lg">
