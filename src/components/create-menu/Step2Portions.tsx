@@ -12,7 +12,7 @@ type Props = {
   data: Partial<MenuData>;
 };
 
-export default function Step3Portions({ onNext, onBack, data }: Props) {
+export default function Step2Portions({ onNext, onBack, data }: Props) {
     const [personCount, setPersonCount] = useState(data.personCount || 1);
 
     const handleNextClick = () => {

@@ -3,8 +3,8 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle, Utensils, Scale, ClipboardCheck, ChefHat } from 'lucide-react';
 import Step1AgeGroup from '@/components/create-menu/Step1AgeGroup';
-import Step2Foods from '@/components/create-menu/Step2Foods';
-import Step3Portions from '@/components/create-menu/Step3Portions';
+import Step2Portions from '@/components/create-menu/Step2Portions';
+import Step3Foods from '@/components/create-menu/Step3Foods';
 import Step4Ingredients from '@/components/create-menu/Step4Ingredients';
 import Step5Summary from '@/components/create-menu/Step5Summary';
 import { Button } from '@/components/ui/button';
@@ -54,9 +54,9 @@ export default function CreateMenuPage() {
       case 1:
         return <Step1AgeGroup onNext={handleNext} data={menuData} />;
       case 2:
-        return <Step3Portions onNext={handleNext} onBack={handleBack} data={menuData} />;
+        return <Step2Portions onNext={handleNext} onBack={handleBack} data={menuData} />;
       case 3:
-        return <Step2Foods onNext={handleNext} onBack={handleBack} data={menuData} />;
+        return <Step3Foods onNext={handleNext} onBack={handleBack} data={menuData} />;
       case 4:
         return <Step4Ingredients onNext={handleNext} onBack={handleBack} data={menuData} />;
       case 5:

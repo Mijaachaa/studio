@@ -56,7 +56,7 @@ const fixImagePath = (path?: string | null) => {
   return "/" + path;
 };
 
-export default function Step2Foods({ onNext, onBack, data }: Props) {
+export default function Step3Foods({ onNext, onBack, data }: Props) {
   const firestore = useFirestore();
 
   const menusDiaQuery = useMemoFirebase(() => {
