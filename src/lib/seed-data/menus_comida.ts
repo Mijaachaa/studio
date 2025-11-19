@@ -96,7 +96,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=870&auto=format&fit=crop"
+    "imagen": "https://thriftandspice.com/wp-content/uploads/2021/07/chicken-salad-tostadas.jpg"
   },
   {
     "tipo_menu": "comida",
