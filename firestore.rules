@@ -12,8 +12,7 @@ service cloud.firestore {
     match /{collection}/{docId} where collection in ['ingredientes', 'menus_comida', 'menus_colacion', 'menus_bebida', 'gruposEdad'] {
       // Cualquier usuario autenticado puede leer datos maestros.
       allow read: if request.auth != null;
-      // Cualquier usuario autenticado puede escribir en las colecciones maestras.
-      // NOTA: Esto es permisivo para la fase de desarrollo. En producción, se podría restringir a roles específicos.
+      // Se permite la escritura a cualquier usuario autenticado para facilitar la configuración inicial.
       allow write: if request.auth != null;
     }
 
@@ -27,7 +26,7 @@ service cloud.firestore {
 
     // Reglas para la subcolección de menús guardados de un usuario
     match /usuarios/{userId}/menus_guardados/{menuGuardadoId} {
-      // El propietario del perfil puede realizar cualquier operación en sus menús guardados.
+      // El propietario del perfil puede realizar any operación en sus menús guardados.
       allow read, write, create, delete: if request.auth.uid == userId;
     }
   }
