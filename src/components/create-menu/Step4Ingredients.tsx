@@ -11,10 +11,8 @@ type IngredientInfo = { id: string; nombre: string; };
 type IngredientRef = { id: string; cantidad: number | string; unidad: string; nota?: string; };
 
 type MenuDoc = {
-  desc: string[];
-  ingr_com?: IngredientRef[];
-  ingr_col?: IngredientRef[];
-  ingr_beb?: IngredientRef[];
+  pasos: string[];
+  ingredientes?: IngredientRef[];
   nom_com?: string;
   nom_col?: string;
   nom_beb?: string;
@@ -86,15 +84,15 @@ export default function Step4Ingredients({ onNext, onBack, data }: Props) {
         ]);
         
         const allIngredientRefs: IngredientRef[] = [
-          ...(comida?.ingr_com || []),
-          ...(bebida?.ingr_beb || []),
-          ...(colacion?.ingr_col || []),
+          ...(comida?.ingredientes || []),
+          ...(bebida?.ingredientes || []),
+          ...(colacion?.ingredientes || []),
         ];
 
         const allDescriptions: string[] = [];
-        if (comida) allDescriptions.push(`--- ${comida.nom_com} ---\n${comida.desc.join('\n')}`);
-        if (colacion) allDescriptions.push(`--- ${colacion.nom_col} ---\n${colacion.desc.join('\n')}`);
-        if (bebida) allDescriptions.push(`--- ${bebida.nom_beb} ---\n${bebida.desc.join('\n')}`);
+        if (comida) allDescriptions.push(`--- ${comida.nom_com} ---\n${comida.pasos.join('\n')}`);
+        if (colacion) allDescriptions.push(`--- ${colacion.nom_col} ---\n${colacion.pasos.join('\n')}`);
+        if (bebida) allDescriptions.push(`--- ${bebida.nom_beb} ---\n${bebida.pasos.join('\n')}`);
         
         setRecipeDescription(allDescriptions.join('\n\n'));
         

@@ -3,139 +3,139 @@ export const menusBebidaData = [
     "tipo_menu": "bebida",
     "id": "b001",
     "nom_beb": "Agua de jamaica",
-    "desc": [
+    "pasos": [
       "Servir un vaso de agua de jamaica endulzado."
     ],
-    "ingr_beb": [
+    "ingredientes": [
       { "id": "ing042", "cantidad": 300, "unidad": "ml" },
       { "id": "ing009", "cantidad": 1, "unidad": "cdta", "nota": "2 g aprox" },
       { "id": "ing040", "cantidad": 1, "unidad": "pza" }
     ],
     "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Bebida",
-    "cat": "Bebida",
+    "categoria": "Bebida",
     "activo": true
   },
   {
     "tipo_menu": "bebida",
     "id": "b002",
     "nom_beb": "Agua de fresa",
-    "desc": [
+    "pasos": [
       "Licuar las fresas con el agua."
     ],
-    "ingr_beb": [
+    "ingredientes": [
       { "id": "ing042", "cantidad": 100, "unidad": "ml" },
       { "id": "ing016", "cantidad": 17, "unidad": "pza", "nota": "fresas medianas" }
     ],
     "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Bebida",
-    "cat": "Bebida",
+    "categoria": "Bebida",
     "activo": true
   },
   {
     "tipo_menu": "bebida",
     "id": "b003",
     "nom_beb": "Agua de guayaba",
-    "desc": [
+    "pasos": [
       "Licuar las piezas de guayaba con el agua."
     ],
-    "ingr_beb": [
+    "ingredientes": [
       { "id": "ing042", "cantidad": 250, "unidad": "ml" },
       { "id": "ing022", "cantidad": 2, "unidad": "pza" }
     ],
     "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Bebida",
-    "cat": "Bebida",
+    "categoria": "Bebida",
     "activo": true
   },
   {
     "tipo_menu": "bebida",
     "id": "b004",
     "nom_beb": "Agua de zarzamora",
-    "desc": [
+    "pasos": [
       "Licuar la zarzamora con el agua."
     ],
-    "ingr_beb": [
+    "ingredientes": [
       { "id": "ing042", "cantidad": 250, "unidad": "ml" },
       { "id": "ing028", "cantidad": 1, "unidad": "taza" }
     ],
     "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Bebida",
-    "cat": "Bebida",
+    "categoria": "Bebida",
     "activo": true
   },
   {
     "tipo_menu": "bebida",
     "id": "b005",
     "nom_beb": "Taza de leche",
-    "desc": [
+    "pasos": [
       "Servir una taza de leche."
     ],
-    "ingr_beb": [
+    "ingredientes": [
       { "id": "ing035", "cantidad": 1, "unidad": "taza" }
     ],
     "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Bebida",
-    "cat": "Bebida",
+    "categoria": "Bebida",
     "activo": true
   },
   {
     "tipo_menu": "bebida",
     "id": "b006",
     "nom_beb": "Agua fresca de avena",
-    "desc": [
+    "pasos": [
       "Servir agua fresca de avena endulzada con stevia."
     ],
-    "ingr_beb": [
+    "ingredientes": [
       { "id": "ing042", "cantidad": 300, "unidad": "ml" },
       { "id": "ing029", "cantidad": 2, "unidad": "cda", "nota": "20 g aprox" },
       { "id": "ing040", "cantidad": 1, "unidad": "pza" }
     ],
     "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Bebida",
-    "cat": "Bebida",
+    "categoria": "Bebida",
     "activo": true
   },
   {
     "tipo_menu": "bebida",
     "id": "b007",
     "nom_beb": "Agua fresca de pepino",
-    "desc": [
+    "pasos": [
       "Licuar el pepino con el agua y agregar stevia."
     ],
-    "ingr_beb": [
+    "ingredientes": [
       { "id": "ing042", "cantidad": 300, "unidad": "ml" },
       { "id": "ing047", "cantidad": 50, "unidad": "g", "nota": "medio pepino" },
       { "id": "ing040", "cantidad": 1, "unidad": "pza" }
     ],
     "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Bebida",
-    "cat": "Bebida",
+    "categoria": "Bebida",
     "activo": true
   },
   {
     "tipo_menu": "bebida",
     "id": "b008",
     "nom_beb": "Agua fresca de sandía",
-    "desc": [
+    "pasos": [
       "Licuar la sandía con el agua y endulzar con stevia."
     ],
-    "ingr_beb": [
+    "ingredientes": [
       { "id": "ing042", "cantidad": 300, "unidad": "ml" },
       { "id": "ing048", "cantidad": 100, "unidad": "g", "nota": "1 taza" },
       { "id": "ing040", "cantidad": 1, "unidad": "pza" }
     ],
     "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Bebida",
-    "cat": "Bebida",
+    "categoria": "Bebida",
     "activo": true
   },
   {
     "tipo_menu": "bebida",
     "id": "b009",
     "nom_beb": "Agua fresca de tamarindo",
-    "desc": [
+    "pasos": [
       "Servir un vaso de agua de tamarindo endulzado con stevia."
     ],
-    "ingr_beb": [
+    "ingredientes": [
       { "id": "ing042", "cantidad": 300, "unidad": "ml" },
       { "id": "ing053", "cantidad": 15, "unidad": "g", "nota": "1 cda" },
       { "id": "ing040", "cantidad": 1, "unidad": "pza" }
     ],
     "imagen": "https://placehold.co/400x300/a7d7c5/17503d?text=Bebida",
-    "cat": "Bebida",
+    "categoria": "Bebida",
     "activo": true
   }
 ];
