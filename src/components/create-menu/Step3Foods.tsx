@@ -32,29 +32,19 @@ type Props = {
   data: Partial<MenuData>;
 };
 
-const fixImagePath = (path?: string | null) => {
+const fixImagePath = (path?: string | null): string => {
   if (!path) {
     return "https://placehold.co/400x300/a7d7c5/17503d?text=Sin+Imagen";
   }
-
-  // si ya empieza con /, la ruta es correcta
+  if (path.startsWith("http")) {
+    return path;
+  }
   if (path.startsWith("/")) {
     return path;
   }
-  
-  // si empieza con public/, lo removemos y agregamos /
-  if (path.startsWith("public/")) {
-    return "/" + path.replace("public/", "");
-  }
-
-  // si es URL absoluta
-  if (path.startsWith("http://") || path.startsWith("https://")) {
-    return path;
-  }
-
-  // cualquier otra cosa: asumir que es relativa y agregar /
-  return "/" + path;
+  return `/${path}`;
 };
+
 
 export default function Step3Foods({ onNext, onBack, data }: Props) {
   const firestore = useFirestore();
