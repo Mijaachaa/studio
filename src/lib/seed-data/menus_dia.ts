@@ -7,7 +7,7 @@ export const menusDiaData = [
     "men_beb": "b001",
     "men_col": "cl001",
     "kcal": 560,
-    "imagen": "images/fusilli.jpg",
+    "imagen": "/images/fusilli.jpg",
     "activo": true
   },
   {
@@ -18,7 +18,7 @@ export const menusDiaData = [
     "men_beb": "b002",
     "men_col": null,
     "kcal": 560,
-    "imagen": "images/Flautas.jpeg",
+    "imagen": "/images/Flautas.jpeg",
     "activo": true
   },
   {
@@ -29,7 +29,7 @@ export const menusDiaData = [
     "men_beb": "b003",
     "men_col": "cl002",
     "kcal": 560,
-    "imagen": "images/Mollete.jpg",
+    "imagen": "/images/Mollete.jpg",
     "activo": true
   },
   {
@@ -40,7 +40,7 @@ export const menusDiaData = [
     "men_beb": "b004",
     "men_col": "cl003",
     "kcal": 560,
-    "imagen": "images/tostadas.jpeg",
+    "imagen": "/images/tostadas.jpeg",
     "activo": true
   },
   {
@@ -51,7 +51,7 @@ export const menusDiaData = [
     "men_beb": "b005",
     "men_col": null,
     "kcal": 560,
-    "imagen": "images/hotcakes.jpg",
+    "imagen": "/images/hotcakes.jpg",
     "activo": true
   },
   {
@@ -62,7 +62,7 @@ export const menusDiaData = [
     "men_beb": "b006",
     "men_col": "cl004",
     "kcal": 560,
-    "imagen": "images/pan.png",
+    "imagen": "/images/pan.png",
     "activo": true
   },
   {
@@ -73,7 +73,7 @@ export const menusDiaData = [
     "men_beb": "b007",
     "men_col": "cl005",
     "kcal": 560,
-    "imagen": "images/huevo.avif",
+    "imagen": "/images/huevo.avif",
     "activo": true
   },
   {
@@ -84,7 +84,7 @@ export const menusDiaData = [
     "men_beb": "b001",
     "men_col": "cl006",
     "kcal": 560,
-    "imagen": "images/sopitos.webp",
+    "imagen": "/images/sopitos.webp",
     "activo": true
   },
   {
@@ -95,7 +95,7 @@ export const menusDiaData = [
     "men_beb": "b008",
     "men_col": "cl007",
     "kcal": 560,
-    "imagen": "images/torta de pollo.jpg",
+    "imagen": "/images/torta de pollo.jpg",
     "activo": true
   },
   {
@@ -106,7 +106,7 @@ export const menusDiaData = [
     "men_beb": "b009",
     "men_col": "cl008",
     "kcal": 560,
-    "imagen": "images/tacos.jpg",
+    "imagen": "/images/tacos.jpg",
     "activo": true
   }
 ];

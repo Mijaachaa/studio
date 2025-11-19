@@ -22,7 +22,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/fusilli.jpg"
+    "imagen": "https://images.unsplash.com/photo-1598866594240-a71619c064b9?q=80&w=870&auto=format&fit=crop"
   },
   {
     "tipo_menu": "comida",
@@ -47,7 +47,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/Flautas.jpeg"
+    "imagen": "https://images.unsplash.com/photo-1615870216519-2f4fa2449c83?q=80&w=870&auto=format&fit=crop"
   },
   {
     "tipo_menu": "comida",
@@ -71,7 +71,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/Mollete.jpg"
+    "imagen": "https://images.unsplash.com/photo-1528249581179-b1d936315024?q=80&w=870&auto=format&fit=crop"
   },
   {
     "tipo_menu": "comida",
@@ -96,7 +96,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/tostadas.jpeg"
+    "imagen": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=870&auto=format&fit=crop"
   },
   {
     "tipo_menu": "comida",
@@ -118,7 +118,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/hotcakes.jpg"
+    "imagen": "https://images.unsplash.com/photo-1565299712540-6bb3b1de0b0b?q=80&w=760&auto=format&fit=crop"
   },
   {
     "tipo_menu": "comida",
@@ -142,7 +142,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/pan.png"
+    "imagen": "https://images.unsplash.com/photo-1484723050470-7bf338938214?q=80&w=870&auto=format&fit=crop"
   },
   {
     "tipo_menu": "comida",
@@ -167,7 +167,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/huevo.avif"
+    "imagen": "https://images.unsplash.com/photo-1594281357929-1a2c4183e956?q=80&w=870&auto=format&fit=crop"
   },
   {
     "tipo_menu": "comida",
@@ -191,7 +191,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/sopitos.webp"
+    "imagen": "https://images.unsplash.com/photo-1565299585323-21d1d1437236?q=80&w=788&auto=format&fit=crop"
   },
   {
     "tipo_menu": "comida",
@@ -216,7 +216,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/torta de pollo.jpg"
+    "imagen": "https://images.unsplash.com/photo-1625944230942-13462a459529?q=80&w=870&auto=format&fit=crop"
   },
   {
     "tipo_menu": "comida",
@@ -238,8 +238,10 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/tacos.jpg"
+    "imagen": "https://images.unsplash.com/photo-1599454101349-7f3c4c1a5b82?q=80&w=870&auto=format&fit=crop"
   }
 ]
+
+    
 
     
