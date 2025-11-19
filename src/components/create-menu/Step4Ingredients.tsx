@@ -10,12 +10,20 @@ import { Loader2 } from "lucide-react";
 type IngredientInfo = { id: string; nombre: string; };
 type IngredientRef = { id: string; cantidad: number | string; unidad: string; nota?: string; };
 
-type MenuDoc = {
+type MenuComidaDoc = {
   desc: string[];
   ingredientes?: IngredientRef[];
-  nom_com?: string;
-  nom_colacion?: string;
-  nom_bebida?: string;
+  nom_com: string;
+};
+type MenuColacionDoc = {
+  desc: string[];
+  ingredientes?: IngredientRef[];
+  nom_colacion: string;
+};
+type MenuBebidaDoc = {
+  desc: string[];
+  ingredientes?: IngredientRef[];
+  nom_bebida: string;
 };
 
 type MenuDiaDoc = {
@@ -78,9 +86,9 @@ export default function Step4Ingredients({ onNext, onBack, data }: Props) {
         const menuDiaDoc = data.menuDia as MenuDiaDoc;
 
         const [comida, bebida, colacion] = await Promise.all([
-          getDocData('menus_comida', menuDiaDoc.men_com) as Promise<MenuDoc | null>,
-          getDocData('menus_bebida', menuDiaDoc.men_beb) as Promise<MenuDoc | null>,
-          getDocData('menus_colacion', menuDiaDoc.men_col) as Promise<MenuDoc | null>,
+          getDocData('menus_comida', menuDiaDoc.men_com) as Promise<MenuComidaDoc | null>,
+          getDocData('menus_bebida', menuDiaDoc.men_beb) as Promise<MenuBebidaDoc | null>,
+          getDocData('menus_colacion', menuDiaDoc.men_col) as Promise<MenuColacionDoc | null>,
         ]);
         
         const allIngredientRefs: IngredientRef[] = [
@@ -185,5 +193,3 @@ export default function Step4Ingredients({ onNext, onBack, data }: Props) {
     </Card>
   );
 }
-
-    
