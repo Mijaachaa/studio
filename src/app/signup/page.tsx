@@ -73,12 +73,12 @@ export default function SignupPage() {
           await updateProfile(firebaseUser, { displayName: data.fullName });
 
           // Then create the user document in Firestore
-          const userDocRef = doc(firestore, 'users', firebaseUser.uid);
+          const userDocRef = doc(firestore, 'usuarios', firebaseUser.uid);
           const userData = {
               uid: firebaseUser.uid,
               email: data.email,
               displayName: data.fullName,
-              role: 'user',
+              role: 'admin',
               createdAt: new Date().toISOString(),
               lastLogin: new Date().toISOString(),
           };
