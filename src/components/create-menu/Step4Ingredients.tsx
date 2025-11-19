@@ -15,7 +15,16 @@ type MenuDoc = {
   ingr_com?: IngredientRef[];
   ingr_col?: IngredientRef[];
   ingr_beb?: IngredientRef[];
+  nom_com?: string;
+  nom_col?: string;
+  nom_beb?: string;
 };
+
+type MenuDiaDoc = {
+    men_com?: string;
+    men_beb?: string;
+    men_col?: string;
+}
 
 type CalculatedIngredient = {
   id: string;
@@ -53,7 +62,7 @@ export default function Step4Ingredients({ onNext, onBack, data }: Props) {
 
   useEffect(() => {
     const fetchAndCalculate = async () => {
-      if (!firestore || !data.menuDia) {
+      if (!firestore || !data.menuDia || !data.personCount) {
         setLoading(false);
         return;
       }
@@ -64,14 +73,21 @@ export default function Step4Ingredients({ onNext, onBack, data }: Props) {
         if (!id) return null;
         const docRef = doc(firestore, collectionName, id);
         const docSnap = await (await import('firebase/firestore')).getDoc(docRef);
-        return docSnap.exists() ? docSnap.data() : null;
+        return docSnap.exists() ? { id: docSnap.id, ...docSnap.data() } : null;
       };
 
       try {
+        const menuDiaDoc = await getDocData('menus_dia', data.menuDia.id) as MenuDiaDoc | null;
+
+        if (!menuDiaDoc) {
+            setLoading(false);
+            return;
+        }
+
         const [comida, bebida, colacion] = await Promise.all([
-          getDocData('menus_comida', data.menuDia.men_com) as Promise<MenuDoc | null>,
-          getDocData('menus_bebida', data.menuDia.men_beb) as Promise<MenuDoc | null>,
-          getDocData('menus_colacion', data.menuDia.men_col) as Promise<MenuDoc | null>,
+          getDocData('menus_comida', menuDiaDoc.men_com) as Promise<MenuDoc | null>,
+          getDocData('menus_bebida', menuDiaDoc.men_beb) as Promise<MenuDoc | null>,
+          getDocData('menus_colacion', menuDiaDoc.men_col) as Promise<MenuDoc | null>,
         ]);
         
         const allIngredientRefs: IngredientRef[] = [
@@ -80,12 +96,12 @@ export default function Step4Ingredients({ onNext, onBack, data }: Props) {
           ...(colacion?.ingr_col || []),
         ];
 
-        const allDescriptions = [
-            ...(comida?.desc || []),
-            ...(bebida?.desc || []),
-            ...(colacion?.desc || []),
-        ].join('\n\n');
-        setRecipeDescription(allDescriptions);
+        const allDescriptions: string[] = [];
+        if (comida) allDescriptions.push(`--- ${comida.nom_com} ---\n${comida.desc.join('\n')}`);
+        if (colacion) allDescriptions.push(`--- ${colacion.nom_col} ---\n${colacion.desc.join('\n')}`);
+        if (bebida) allDescriptions.push(`--- ${bebida.nom_beb} ---\n${bebida.desc.join('\n')}`);
+        
+        setRecipeDescription(allDescriptions.join('\n\n'));
         
         const ingredientIds = [...new Set(allIngredientRefs.map(ing => ing.id))];
         const ingredientDocs = await Promise.all(
@@ -137,7 +153,7 @@ export default function Step4Ingredients({ onNext, onBack, data }: Props) {
       <CardContent className="p-6 md:p-8">
         <h2 className="text-2xl font-semibold text-primary mb-2">Paso 4: Preparación e Ingredientes</h2>
         <p className="text-muted-foreground mb-6">
-          Revisa la lista de ingredientes calculados y los pasos de la receta.
+          Revisa la lista de ingredientes calculados para {data.personCount} persona(s) y los pasos de la receta.
         </p>
 
         {loading ? (
@@ -148,10 +164,10 @@ export default function Step4Ingredients({ onNext, onBack, data }: Props) {
         ) : (
           <div className="space-y-6">
             <div className="p-4 border rounded-lg bg-gray-50/50">
-              <h3 className="font-semibold text-lg text-primary mb-2">Ingredientes Calculados ({data.personCount} porciones)</h3>
-              <ul className="list-disc list-inside text-muted-foreground columns-2">
+              <h3 className="font-semibold text-lg text-primary mb-2">Ingredientes Calculados</h3>
+              <ul className="list-disc list-inside text-muted-foreground columns-1 sm:columns-2 md:columns-3">
                 {totalIngredients.map(ing => (
-                  <li key={ing.name}>{ing.name}: {ing.quantity} {ing.unit}</li>
+                  <li key={`${ing.id}-${ing.unit}`}>{ing.name}: {Number(ing.quantity.toFixed(2))} {ing.unit}</li>
                 ))}
               </ul>
             </div>
@@ -176,5 +192,3 @@ export default function Step4Ingredients({ onNext, onBack, data }: Props) {
     </Card>
   );
 }
-
-    

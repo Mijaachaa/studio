@@ -44,9 +44,9 @@ export default function Step2Foods({ onNext, onBack, data }: Props) {
   return (
     <Card className="bg-white/90 backdrop-blur-sm border-none shadow-sm rounded-xl">
       <CardContent className="p-6 md:p-8">
-        <h2 className="text-2xl font-semibold text-primary mb-2">Paso 3: Menú del Día</h2>
+        <h2 className="text-2xl font-semibold text-primary mb-2">Paso 3: Alimentos</h2>
         <p className="text-muted-foreground mb-6">
-          Elige una de las plantillas de menú para empezar.
+          Elige una de las plantillas de menú del día para empezar.
         </p>
 
         {isLoading && (
@@ -88,5 +88,3 @@ export default function Step2Foods({ onNext, onBack, data }: Props) {
     </Card>
   );
 }
-
-    
