@@ -52,19 +52,22 @@ export default function Step2Foods({ onNext, onBack, data }: Props) {
   const [selected, setSelected] = useState<CombinedMenu | null>(data.menuDia || null);
 
   useEffect(() => {
-    if (menusDia && menusComida) {
-      const menusComidaMap = new Map(menusComida.map(mc => [mc.id, mc]));
-      const combined = menusDia.map(md => ({
-        ...md,
-        comidaInfo: menusComidaMap.get(md.men_com),
-      }));
-      setCombinedMenus(combined);
-      
-      // Reselect if data is passed from parent
-      if (data.menuDia) {
-        const found = combined.find(m => m.id === data.menuDia.id);
-        if(found) setSelected(found);
-      }
+    // CRITICAL FIX: Ensure both data sets are loaded before processing
+    if (!menusDia || !menusComida) {
+      return;
+    }
+    
+    const menusComidaMap = new Map(menusComida.map(mc => [mc.id, mc]));
+    const combined = menusDia.map(md => ({
+      ...md,
+      comidaInfo: menusComidaMap.get(md.men_com),
+    }));
+    setCombinedMenus(combined);
+    
+    // Reselect if data is passed from parent
+    if (data.menuDia) {
+      const found = combined.find(m => m.id === data.menuDia.id);
+      if(found) setSelected(found);
     }
   }, [menusDia, menusComida, data.menuDia]);
 
