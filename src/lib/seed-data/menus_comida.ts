@@ -22,7 +22,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "https://images.unsplash.com/photo-1598866594240-a71619c064b9?q=80&w=870&auto=format&fit=crop"
+    "imagen": "https://scontent-dfw5-2.xx.fbcdn.net/v/t39.30808-6/494643898_1261841482608891_1200306463773343162_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_ohc=uOTi-BC11E0Q7kNvwFbak55&_nc_oc=Adk3syXX3u1vRHkK3mBa0IFX1hfHgT5Vakk6OKN3RdrmlSmMnJnh7aA5m9TaV5NH_BQ&_nc_zt=23&_nc_ht=scontent-dfw5-2.xx&_nc_gid=s2As2RZk4pOY8Cs6aUEmJA&oh=00_AfgE_L29r7dXdjFUZHqjdcaHY5cUMzA10Fc9x_fEFrmEWw&oe=6922FE3A"
   },
   {
     "tipo_menu": "comida",
@@ -241,7 +241,5 @@ export const menusComidaData = [
     "imagen": "https://images.unsplash.com/photo-1599454101349-7f3c4c1a5b82?q=80&w=870&auto=format&fit=crop"
   }
 ]
-
-    
 
     
