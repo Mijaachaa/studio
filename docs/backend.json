@@ -15,9 +15,12 @@
         },
         "unidad": {
           "type": "string"
+        },
+        "activo": {
+          "type": "boolean"
         }
       },
-      "required": ["id", "nombre", "unidad"]
+      "required": ["id", "nombre", "unidad", "activo"]
     },
     "MenuComida": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -69,6 +72,9 @@
         },
         "activo": {
           "type": "boolean"
+        },
+        "calorias": {
+            "type": ["number", "null"]
         }
       },
       "required": ["id", "nom_com", "desc", "ingr_com", "cat", "activo"]

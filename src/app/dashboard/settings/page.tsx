@@ -1,4 +1,3 @@
-
 'use client';
 import { useState } from 'react';
 import { useFirestore } from '@/firebase';
@@ -7,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { ingredientesData } from '@/lib/seed-data/ingredientes';
+import { menusComidaData } from '@/lib/seed-data/menus_comida';
 import { Loader2, CheckCircle } from 'lucide-react';
 import { FirestorePermissionError } from '@/firebase/errors';
 import { errorEmitter } from '@/firebase/error-emitter';
@@ -14,10 +14,18 @@ import { errorEmitter } from '@/firebase/error-emitter';
 export default function SettingsPage() {
     const firestore = useFirestore();
     const { toast } = useToast();
-    const [isLoading, setIsLoading] = useState(false);
-    const [isCompleted, setIsCompleted] = useState(false);
+    const [isLoadingIngredients, setIsLoadingIngredients] = useState(false);
+    const [isCompletedIngredients, setIsCompletedIngredients] = useState(false);
+    const [isLoadingMenus, setIsLoadingMenus] = useState(false);
+    const [isCompletedMenus, setIsCompletedMenus] = useState(false);
 
-    const handleSeedIngredients = async () => {
+    const handleSeedData = async (
+        setIsLoading: React.Dispatch<React.SetStateAction<boolean>>,
+        setIsCompleted: React.Dispatch<React.SetStateAction<boolean>>,
+        collectionName: string,
+        data: any[],
+        dataLabel: string,
+    ) => {
         setIsLoading(true);
         if (!firestore) {
             toast({
@@ -31,25 +39,25 @@ export default function SettingsPage() {
 
         try {
             const batch = writeBatch(firestore);
-            const ingredientesCollection = collection(firestore, 'ingredientes');
+            const dataCollection = collection(firestore, collectionName);
 
-            ingredientesData.forEach((ingrediente) => {
-                const docRef = doc(ingredientesCollection, ingrediente.id);
-                batch.set(docRef, ingrediente);
+            data.forEach((item) => {
+                const docRef = doc(dataCollection, item.id);
+                batch.set(docRef, item);
             });
 
             await batch.commit();
 
             toast({
                 title: '¡Éxito!',
-                description: `Se han cargado ${ingredientesData.length} ingredientes a Firestore.`,
+                description: `Se han cargado ${data.length} ${dataLabel} a Firestore.`,
             });
             setIsCompleted(true);
         } catch (error) {
              const permissionError = new FirestorePermissionError({
-                path: 'ingredientes',
+                path: collectionName,
                 operation: 'write',
-                requestResourceData: { info: `Batch write of ${ingredientesData.length} ingredients` }
+                requestResourceData: { info: `Batch write of ${data.length} ${dataLabel}` }
             });
             errorEmitter.emit('permission-error', permissionError);
             toast({
@@ -61,6 +69,7 @@ export default function SettingsPage() {
             setIsLoading(false);
         }
     };
+
 
     return (
         <div className="p-4 sm:p-6 md:p-8">
@@ -78,23 +87,47 @@ export default function SettingsPage() {
                             <CardTitle>Gestión de Datos Maestros</CardTitle>
                             <CardDescription>
                                 Carga los datos iniciales necesarios para el funcionamiento de la aplicación en Firestore.
-                                Esta acción solo debe realizarse una vez.
+                                Cada acción solo debe realizarse una vez.
                             </CardDescription>
                         </CardHeader>
-                        <CardContent>
-                            <div className="flex items-center gap-4">
-                                <Button
-                                    onClick={handleSeedIngredients}
-                                    disabled={isLoading || isCompleted}
-                                >
-                                    {isLoading ? (
-                                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                    ) : isCompleted ? (
-                                        <CheckCircle className="mr-2 h-4 w-4" />
-                                    ) : null}
-                                    {isCompleted ? 'Ingredientes Cargados' : 'Cargar Ingredientes a Firestore'}
-                                </Button>
-                                {isCompleted && <p className="text-sm text-green-600">¡Carga completada con éxito!</p>}
+                        <CardContent className="space-y-4">
+                            <div className="flex items-center gap-4 p-4 border rounded-lg">
+                                <div>
+                                    <h3 className="font-semibold text-primary">Ingredientes</h3>
+                                    <p className="text-sm text-muted-foreground">Carga la lista de todos los ingredientes base.</p>
+                                </div>
+                                <div className="ml-auto flex-shrink-0">
+                                     <Button
+                                        onClick={() => handleSeedData(setIsLoadingIngredients, setIsCompletedIngredients, 'ingredientes', ingredientesData, 'ingredientes')}
+                                        disabled={isLoadingIngredients || isCompletedIngredients}
+                                    >
+                                        {isLoadingIngredients ? (
+                                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                        ) : isCompletedIngredients ? (
+                                            <CheckCircle className="mr-2 h-4 w-4" />
+                                        ) : null}
+                                        {isCompletedIngredients ? 'Ingredientes Cargados' : 'Cargar Ingredientes'}
+                                    </Button>
+                                </div>
+                            </div>
+                             <div className="flex items-center gap-4 p-4 border rounded-lg">
+                                <div>
+                                    <h3 className="font-semibold text-primary">Menús de Comida</h3>
+                                    <p className="text-sm text-muted-foreground">Carga la lista de recetas de comida principal.</p>
+                                </div>
+                                <div className="ml-auto flex-shrink-0">
+                                     <Button
+                                        onClick={() => handleSeedData(setIsLoadingMenus, setIsCompletedMenus, 'menus_comida', menusComidaData, 'menús de comida')}
+                                        disabled={isLoadingMenus || isCompletedMenus}
+                                    >
+                                        {isLoadingMenus ? (
+                                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                        ) : isCompletedMenus ? (
+                                            <CheckCircle className="mr-2 h-4 w-4" />
+                                        ) : null}
+                                        {isCompletedMenus ? 'Menús Cargados' : 'Cargar Menús de Comida'}
+                                    </Button>
+                                </div>
                             </div>
                         </CardContent>
                     </Card>
