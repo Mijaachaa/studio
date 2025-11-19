@@ -1,5 +1,4 @@
-
-[
+export const ingredientesData = [
     { "id": "ing001", "nombre": "Milanesa de pollo", "unidad": "g" },
     { "id": "ing002", "nombre": "Zanahoria", "unidad": "g" },
     { "id": "ing003", "nombre": "Crema lala light", "unidad": "g" },
@@ -55,4 +54,4 @@
     { "id": "ing053", "nombre": "Tamarindo", "unidad": "pza" },
     { "id": "ing054", "nombre": "Crema", "unidad": "cda" },
     { "id": "ing055", "nombre": "Tostadas de maíz horneadas", "unidad": "pza" }
-]
+];
