@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useToast } from '@/hooks/use-toast';
 import { ingredientesData } from '@/lib/seed-data/ingredientes';
 import { menusComidaData } from '@/lib/seed-data/menus_comida';
+import { menusColacionData } from '@/lib/seed-data/menus_colacion';
 import { Loader2, CheckCircle } from 'lucide-react';
 import { FirestorePermissionError } from '@/firebase/errors';
 import { errorEmitter } from '@/firebase/error-emitter';
@@ -18,6 +19,8 @@ export default function SettingsPage() {
     const [isCompletedIngredients, setIsCompletedIngredients] = useState(false);
     const [isLoadingMenus, setIsLoadingMenus] = useState(false);
     const [isCompletedMenus, setIsCompletedMenus] = useState(false);
+    const [isLoadingColaciones, setIsLoadingColaciones] = useState(false);
+    const [isCompletedColaciones, setIsCompletedColaciones] = useState(false);
 
     const handleSeedData = async (
         setIsLoading: React.Dispatch<React.SetStateAction<boolean>>,
@@ -126,6 +129,25 @@ export default function SettingsPage() {
                                             <CheckCircle className="mr-2 h-4 w-4" />
                                         ) : null}
                                         {isCompletedMenus ? 'Menús Cargados' : 'Cargar Menús de Comida'}
+                                    </Button>
+                                </div>
+                            </div>
+                            <div className="flex items-center gap-4 p-4 border rounded-lg">
+                                <div>
+                                    <h3 className="font-semibold text-primary">Menús de Colación</h3>
+                                    <p className="text-sm text-muted-foreground">Carga la lista de recetas de colaciones o snacks.</p>
+                                </div>
+                                <div className="ml-auto flex-shrink-0">
+                                     <Button
+                                        onClick={() => handleSeedData(setIsLoadingColaciones, setIsCompletedColaciones, 'menus_colacion', menusColacionData, 'menús de colación')}
+                                        disabled={isLoadingColaciones || isCompletedColaciones}
+                                    >
+                                        {isLoadingColaciones ? (
+                                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                        ) : isCompletedColaciones ? (
+                                            <CheckCircle className="mr-2 h-4 w-4" />
+                                        ) : null}
+                                        {isCompletedColaciones ? 'Menús Cargados' : 'Cargar Menús de Colación'}
                                     </Button>
                                 </div>
                             </div>
