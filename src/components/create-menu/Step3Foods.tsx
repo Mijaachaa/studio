@@ -7,7 +7,6 @@ import { collection } from "firebase/firestore";
 import { useState, useEffect, useMemo } from "react";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
 
 type MenuDia = {
   id: string;
@@ -31,20 +30,6 @@ type Props = {
   onBack: () => void;
   data: Partial<MenuData>;
 };
-
-const fixImagePath = (path?: string | null): string => {
-  if (!path) {
-    return "https://placehold.co/400x300/a7d7c5/17503d?text=Sin+Imagen";
-  }
-  if (path.startsWith("http")) {
-    return path;
-  }
-  if (path.startsWith("/")) {
-    return path;
-  }
-  return `/${path}`;
-};
-
 
 export default function Step3Foods({ onNext, onBack, data }: Props) {
   const firestore = useFirestore();
@@ -125,15 +110,7 @@ export default function Step3Foods({ onNext, onBack, data }: Props) {
                     : "border-gray-200 hover:border-viridian/50 hover:bg-gray-50/50"
                 )}
               >
-                <div className="relative w-full h-24">
-                  <Image
-                    src={fixImagePath(menu.comidaInfo?.imagen)}
-                    alt={menu.comidaInfo?.nom_com || menu.nom_men}
-                    fill={true}
-                    style={{objectFit: 'cover'}}
-                  />
-                </div>
-                <div className="p-2 flex-grow flex flex-col justify-center">
+                <div className="p-4 flex-grow flex flex-col justify-center">
                   <p className="font-semibold text-xs text-muted-foreground">{menu.nom_men}</p>
                   <p className="font-bold text-primary text-sm leading-tight">{menu.comidaInfo?.nom_com}</p>
                 </div>

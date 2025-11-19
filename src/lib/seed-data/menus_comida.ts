@@ -23,7 +23,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/fusilli.jpg"
+    "imagen": ":/images/fusilli.jpg"
   },
   {
     "tipo_menu": "comida",
