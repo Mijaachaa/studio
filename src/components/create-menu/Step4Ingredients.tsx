@@ -4,63 +4,48 @@ import { Button } from "@/components/ui/button";
 import { MenuData } from '@/app/dashboard/create-menu/page';
 import { useEffect, useState } from "react";
 import { useFirestore } from "@/firebase";
-import { doc } from 'firebase/firestore';
+import { doc, getDoc } from 'firebase/firestore';
 import { Loader2 } from "lucide-react";
 
-type IngredientInfo = { id: string; nombre: string; };
 type IngredientRef = { id: string; cantidad: number | string; unidad: string; nota?: string; };
 
-type MenuComidaDoc = {
-  desc: string[];
-  ingredientes?: IngredientRef[];
-  nom_com: string;
-};
-type MenuColacionDoc = {
-  desc: string[];
-  ingredientes?: IngredientRef[];
-  nom_colacion: string;
-};
-type MenuBebidaDoc = {
-  desc: string[];
-  ingredientes?: IngredientRef[];
-  nom_bebida: string;
-};
+type MenuComidaDoc = { desc: string[]; ingredientes?: IngredientRef[]; nom_com: string; };
+type MenuColacionDoc = { desc: string[]; ingredientes?: IngredientRef[]; nom_col: string; };
+type MenuBebidaDoc = { desc: string[]; ingredientes?: IngredientRef[]; nom_beb: string; };
 
-type MenuDiaDoc = {
-    men_com?: string;
-    men_beb?: string;
-    men_col?: string;
-}
+type MenuDiaDoc = { men_com?: string; men_beb?: string; men_col?: string; }
 
-type CalculatedIngredient = {
-  id: string;
-  name: string;
-  quantity: number;
-  unit: string;
-}
+type CalculatedIngredient = { id: string; name: string; quantity: number; unit: string; }
 
 type Props = {
   onNext: (data: Partial<MenuData>) => void;
   onBack: () => void;
   data: Partial<MenuData>;
+  selectedDayId: string; // ID del documento de menus_dia que corresponde al día seleccionado
 };
 
-// Helper function to parse quantity which can be a number or a fraction string like "1/2"
+// Convierte números y fracciones tipo "1/2" a número decimal de forma segura
 const parseQuantity = (qty: number | string): number => {
-  if (typeof qty === 'number') {
-    return qty;
-  }
+  if (typeof qty === 'number') return qty;
   if (typeof qty === 'string') {
     if (qty.includes('/')) {
       const parts = qty.split('/');
-      return parseInt(parts[0], 10) / parseInt(parts[1], 10);
+      const num = parseInt(parts[0], 10);
+      const den = parseInt(parts[1], 10);
+      if (!isNaN(num) && !isNaN(den) && den !== 0) {
+        return num / den;
+      }
+    } else {
+      const parsed = parseFloat(qty);
+      if (!isNaN(parsed)) {
+        return parsed;
+      }
     }
-    return parseFloat(qty);
   }
-  return 0;
+  return 0; // Devuelve 0 si la cantidad no es un número o fracción válida
 };
 
-export default function Step4Ingredients({ onNext, onBack, data }: Props) {
+export default function Step4Ingredients({ onNext, onBack, data, selectedDayId }: Props) {
   const firestore = useFirestore();
   const [loading, setLoading] = useState(true);
   const [recipeDescription, setRecipeDescription] = useState("");
@@ -68,82 +53,95 @@ export default function Step4Ingredients({ onNext, onBack, data }: Props) {
 
   useEffect(() => {
     const fetchAndCalculate = async () => {
-      if (!firestore || !data.menuDia || !data.personCount) {
+      if (!firestore || !selectedDayId) {
         setLoading(false);
         return;
       }
 
       setLoading(true);
-      
-      const getDocData = async (collectionName: string, id: string | undefined | null) => {
+      const personCount = data.personCount || 1;
+
+      const getDocData = async (collection: string, id?: string | null) => {
         if (!id) return null;
-        const docRef = doc(firestore, collectionName, id);
-        const docSnap = await (await import('firebase/firestore')).getDoc(docRef);
+        const docRef = doc(firestore, collection, id);
+        const docSnap = await getDoc(docRef);
         return docSnap.exists() ? { id: docSnap.id, ...docSnap.data() } : null;
       };
 
       try {
-        const menuDiaDoc = data.menuDia as MenuDiaDoc;
+        // 1. Traer documento menus_dia
+        const menuDiaDoc = await getDocData('menus_dia', selectedDayId) as MenuDiaDoc | null;
+        if (!menuDiaDoc) {
+          console.error("Menu del día no encontrado con el id:", selectedDayId);
+          setLoading(false);
+          return;
+        }
 
-        const [comida, bebida, colacion] = await Promise.all([
+        // 2. Traer documentos de comida, colación y bebida en paralelo
+        const [comida, colacion, bebida] = await Promise.all([
           getDocData('menus_comida', menuDiaDoc.men_com) as Promise<MenuComidaDoc | null>,
-          getDocData('menus_bebida', menuDiaDoc.men_beb) as Promise<MenuBebidaDoc | null>,
           getDocData('menus_colacion', menuDiaDoc.men_col) as Promise<MenuColacionDoc | null>,
+          getDocData('menus_bebida', menuDiaDoc.men_beb) as Promise<MenuBebidaDoc | null>,
         ]);
         
+        // 3. Juntar todas las referencias a ingredientes
         const allIngredientRefs: IngredientRef[] = [
           ...(comida?.ingredientes || []),
-          ...(bebida?.ingredientes || []),
           ...(colacion?.ingredientes || []),
+          ...(bebida?.ingredientes || []),
         ];
+        
+        // 4. Construir la descripción completa
+        const descriptions: string[] = [];
+        if (comida?.nom_com && comida?.desc) descriptions.push(`--- ${comida.nom_com} ---\n${comida.desc.join('\n')}`);
+        if (colacion?.nom_col && colacion?.desc) descriptions.push(`--- ${colacion.nom_col} ---\n${colacion.desc.join('\n')}`);
+        if (bebida?.nom_beb && bebida?.desc) descriptions.push(`--- ${bebida.nom_beb} ---\n${bebida.desc.join('\n')}`);
+        setRecipeDescription(descriptions.join('\n\n'));
 
-        const allDescriptions: string[] = [];
-        if (comida) allDescriptions.push(`--- ${comida.nom_com} ---\n${(comida.desc || []).join('\n')}`);
-        if (colacion) allDescriptions.push(`--- ${colacion.nom_colacion} ---\n${(colacion.desc || []).join('\n')}`);
-        if (bebida) allDescriptions.push(`--- ${bebida.nom_bebida} ---\n${(bebida.desc || []).join('\n')}`);
-        
-        setRecipeDescription(allDescriptions.join('\n\n'));
-        
-        const ingredientIds = [...new Set(allIngredientRefs.map(ing => ing.id))];
+        // 5. Traer la información de cada ingrediente
+        const ingredientIds = [...new Set(allIngredientRefs.map(i => i.id))];
         const ingredientDocs = await Promise.all(
-          ingredientIds.map(id => getDocData('ingredientes', id) as Promise<IngredientInfo | null>)
+          ingredientIds.map(id => getDocData('ingredientes', id))
         );
-        const ingredientsMap = new Map(ingredientDocs.filter(Boolean).map(ing => [ing!.id, ing!]));
-        
-        const combinedIngredients = new Map<string, { id: string, name: string, quantity: number, unit: string }>();
+        const ingredientsInfoMap = new Map(
+          ingredientDocs.filter(Boolean).map(ing => [ing!.id, ing! as { nombre: string, unidad: string }])
+        );
 
-        allIngredientRefs.forEach(ingRef => {
-          const ingInfo = ingredientsMap.get(ingRef.id);
-          if (ingInfo) {
-            const baseQuantity = parseQuantity(ingRef.cantidad) * (data.personCount || 1);
-            const key = `${ingInfo.nombre}-${ingRef.unidad}`; // Combine by name and unit
-            
-            if (combinedIngredients.has(key)) {
-              const existing = combinedIngredients.get(key)!;
-              existing.quantity += baseQuantity;
+        // 6. Calcular cantidades finales y agrupar
+        const calculatedIngredientsMap = new Map<string, CalculatedIngredient>();
+
+        allIngredientRefs.forEach(ref => {
+          const info = ingredientsInfoMap.get(ref.id);
+          if (info) {
+            const quantity = parseQuantity(ref.cantidad) * personCount;
+            const existing = calculatedIngredientsMap.get(ref.id);
+
+            if (existing) {
+              existing.quantity += quantity;
             } else {
-              combinedIngredients.set(key, {
-                id: ingRef.id,
-                name: ingInfo.nombre,
-                quantity: baseQuantity,
-                unit: ingRef.unidad,
+              calculatedIngredientsMap.set(ref.id, {
+                id: ref.id,
+                name: info.nombre,
+                quantity: quantity,
+                unit: info.unidad,
               });
             }
           }
         });
         
-        setTotalIngredients(Array.from(combinedIngredients.values()));
-        
+        setTotalIngredients(Array.from(calculatedIngredientsMap.values()));
+
       } catch (error) {
         console.error("Error calculating ingredients:", error);
+        setTotalIngredients([]);
+        setRecipeDescription("");
       } finally {
         setLoading(false);
       }
     };
-    
-    fetchAndCalculate();
 
-  }, [firestore, data.menuDia, data.personCount]);
+    fetchAndCalculate();
+  }, [firestore, selectedDayId, data.personCount]);
 
   const handleNextClick = () => {
     onNext({ totalIngredients, recipeDescription });
@@ -152,9 +150,11 @@ export default function Step4Ingredients({ onNext, onBack, data }: Props) {
   return (
     <Card className="bg-white/90 backdrop-blur-sm border-none shadow-sm rounded-xl">
       <CardContent className="p-6 md:p-8">
-        <h2 className="text-2xl font-semibold text-primary mb-2">Paso 4: Preparación e Ingredientes</h2>
+        <h2 className="text-2xl font-semibold text-primary mb-2">
+          Paso 4: Preparación e Ingredientes
+        </h2>
         <p className="text-muted-foreground mb-6">
-          Revisa la lista de ingredientes calculados para {data.personCount} persona(s) y los pasos de la receta.
+          Revisa la lista de ingredientes calculados para {data.personCount || 1} persona(s) y los pasos de la receta.
         </p>
 
         {loading ? (
@@ -166,16 +166,23 @@ export default function Step4Ingredients({ onNext, onBack, data }: Props) {
           <div className="space-y-6">
             <div className="p-4 border rounded-lg bg-gray-50/50">
               <h3 className="font-semibold text-lg text-primary mb-2">Ingredientes Calculados</h3>
-              <ul className="list-disc list-inside text-muted-foreground columns-1 sm:columns-2 md:columns-3">
-                {totalIngredients.map(ing => (
-                  <li key={`${ing.id}-${ing.unit}`}>{ing.name}: {Number(ing.quantity.toFixed(2))} {ing.unit}</li>
-                ))}
-              </ul>
+              {totalIngredients.length > 0 ? (
+                <ul className="list-disc list-inside text-muted-foreground columns-1 sm:columns-2 md:columns-3">
+                  {totalIngredients.map(ing => (
+                    <li key={`${ing.id}-${ing.unit}`}>
+                      {ing.name}: {Number(ing.quantity.toFixed(2))} {ing.unit}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-muted-foreground">No hay ingredientes calculados.</p>
+              )}
             </div>
+
             <div className="p-4 border rounded-lg bg-gray-50/50">
               <h3 className="font-semibold text-lg text-primary mb-2">Pasos de Preparación</h3>
               <p className="text-muted-foreground whitespace-pre-line">
-                {recipeDescription}
+                {recipeDescription || "No hay pasos disponibles."}
               </p>
             </div>
           </div>
@@ -185,7 +192,7 @@ export default function Step4Ingredients({ onNext, onBack, data }: Props) {
           <Button onClick={onBack} variant="outline" size="lg">
             &larr; Atrás
           </Button>
-           <Button onClick={handleNextClick} size="lg" disabled={loading}>
+          <Button onClick={handleNextClick} size="lg" disabled={loading}>
             Siguiente &rarr;
           </Button>
         </div>

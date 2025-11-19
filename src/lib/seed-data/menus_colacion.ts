@@ -2,7 +2,7 @@ export const menusColacionData = [
   {
     "tipo_menu": "colacion",
     "id": "cl001",
-    "nom_colacion": "Mango picado",
+    "nom_col": "Mango picado",
     "desc": [
       "Picar el mango hasta llenar una taza.",
       "Servir."
@@ -16,7 +16,7 @@ export const menusColacionData = [
   {
     "tipo_menu": "colacion",
     "id": "cl002",
-    "nom_colacion": "Guayaba",
+    "nom_col": "Guayaba",
     "desc": [
       "Tomar una guayaba."
     ],
@@ -29,7 +29,7 @@ export const menusColacionData = [
   {
     "tipo_menu": "colacion",
     "id": "cl003",
-    "nom_colacion": "Manzana",
+    "nom_col": "Manzana",
     "desc": [
       "Tomar una manzana."
     ],
@@ -42,7 +42,7 @@ export const menusColacionData = [
   {
     "tipo_menu": "colacion",
     "id": "cl004",
-    "nom_colacion": "Biónico",
+    "nom_cola": "Biónico",
     "desc": [
       "Picar una taza de fruta al gusto.",
       "Agregar yogurth a la fruta.",
@@ -59,7 +59,7 @@ export const menusColacionData = [
   {
     "tipo_menu": "colacion",
     "id": "cl005",
-    "nom_colacion": "Gelatina light",
+    "nom_col": "Gelatina light",
     "desc": [
       "Calentar agua y agregar la gelatina en polvo.",
       "Mezclar constantemente hasta eliminar grumos.",
@@ -76,7 +76,7 @@ export const menusColacionData = [
   {
     "tipo_menu": "colacion",
     "id": "cl006",
-    "nom_colacion": "Fruta picada",
+    "nom_col": "Fruta picada",
     "desc": [
       "Picar el pepino y la sandía.",
       "Agregar en un recipiente y exprimir limón."
@@ -92,7 +92,7 @@ export const menusColacionData = [
   {
     "tipo_menu": "colacion",
     "id": "cl007",
-    "nom_colacion": "Fruta rallada",
+    "nom_col": "Fruta rallada",
     "desc": [
       "Quitar la cáscara a la fruta.",
       "Rallar y servir en un recipiente."
@@ -109,7 +109,7 @@ export const menusColacionData = [
   {
     "tipo_menu": "colacion",
     "id": "cl008",
-    "nom_colacion": "Naranja",
+    "nom_col": "Naranja",
     "desc": [
       "Tomar una naranja."
     ],

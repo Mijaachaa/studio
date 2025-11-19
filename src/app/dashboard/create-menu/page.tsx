@@ -58,7 +58,8 @@ export default function CreateMenuPage() {
       case 3:
         return <Step3Foods onNext={handleNext} onBack={handleBack} data={menuData} />;
       case 4:
-        return <Step4Ingredients onNext={handleNext} onBack={handleBack} data={menuData} />;
+        // Pasamos el ID del menú del día seleccionado al Step4
+        return <Step4Ingredients onNext={handleNext} onBack={handleBack} data={menuData} selectedDayId={menuData.menuDia?.id} />;
       case 5:
         return <Step5Summary onBack={handleBack} data={menuData} />;
       default:

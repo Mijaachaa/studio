@@ -2,7 +2,7 @@ export const menusBebidaData = [
   {
     "tipo_menu": "bebida",
     "id": "b001",
-    "nom_bebida": "Agua de jamaica",
+    "nom_beb": "Agua de jamaica",
     "desc": [
       "Servir un vaso de agua de jamaica endulzado."
     ],
@@ -17,7 +17,7 @@ export const menusBebidaData = [
   {
     "tipo_menu": "bebida",
     "id": "b002",
-    "nom_bebida": "Agua de fresa",
+    "nom_beb": "Agua de fresa",
     "desc": [
       "Licuar las fresas con el agua."
     ],
@@ -31,7 +31,7 @@ export const menusBebidaData = [
   {
     "tipo_menu": "bebida",
     "id": "b003",
-    "nom_bebida": "Agua de guayaba",
+    "nom_beb": "Agua de guayaba",
     "desc": [
       "Licuar las piezas de guayaba con el agua."
     ],
@@ -45,7 +45,7 @@ export const menusBebidaData = [
   {
     "tipo_menu": "bebida",
     "id": "b004",
-    "nom_bebida": "Agua de zarzamora",
+    "nom_beb": "Agua de zarzamora",
     "desc": [
       "Licuar la zarzamora con el agua."
     ],
@@ -59,7 +59,7 @@ export const menusBebidaData = [
   {
     "tipo_menu": "bebida",
     "id": "b005",
-    "nom_bebida": "Taza de leche",
+    "nom_beb": "Taza de leche",
     "desc": [
       "Servir una taza de leche."
     ],
@@ -72,7 +72,7 @@ export const menusBebidaData = [
   {
     "tipo_menu": "bebida",
     "id": "b006",
-    "nom_bebida": "Agua fresca de avena",
+    "nom_beb": "Agua fresca de avena",
     "desc": [
       "Servir agua fresca de avena endulzada con stevia."
     ],
@@ -87,7 +87,7 @@ export const menusBebidaData = [
   {
     "tipo_menu": "bebida",
     "id": "b007",
-    "nom_bebida": "Agua fresca de pepino",
+    "nom_beb": "Agua fresca de pepino",
     "desc": [
       "Licuar el pepino con el agua y agregar stevia."
     ],
@@ -102,7 +102,7 @@ export const menusBebidaData = [
   {
     "tipo_menu": "bebida",
     "id": "b008",
-    "nom_bebida": "Agua fresca de sandía",
+    "nom_beb": "Agua fresca de sandía",
     "desc": [
       "Licuar la sandía con el agua y endulzar con stevia."
     ],
@@ -117,7 +117,7 @@ export const menusBebidaData = [
   {
     "tipo_menu": "bebida",
     "id": "b009",
-    "nom_bebida": "Agua fresca de tamarindo",
+    "nom_beb": "Agua fresca de tamarindo",
     "desc": [
       "Servir un vaso de agua de tamarindo endulzado con stevia."
     ],
