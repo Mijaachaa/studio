@@ -8,6 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 import { ingredientesData } from '@/lib/seed-data/ingredientes';
 import { menusComidaData } from '@/lib/seed-data/menus_comida';
 import { menusColacionData } from '@/lib/seed-data/menus_colacion';
+import { menusBebidaData } from '@/lib/seed-data/menus_bebida';
 import { Loader2, CheckCircle } from 'lucide-react';
 import { FirestorePermissionError } from '@/firebase/errors';
 import { errorEmitter } from '@/firebase/error-emitter';
@@ -21,6 +22,8 @@ export default function SettingsPage() {
     const [isCompletedMenus, setIsCompletedMenus] = useState(false);
     const [isLoadingColaciones, setIsLoadingColaciones] = useState(false);
     const [isCompletedColaciones, setIsCompletedColaciones] = useState(false);
+    const [isLoadingBebidas, setIsLoadingBebidas] = useState(false);
+    const [isCompletedBebidas, setIsCompletedBebidas] = useState(false);
 
     const handleSeedData = async (
         setIsLoading: React.Dispatch<React.SetStateAction<boolean>>,
@@ -148,6 +151,25 @@ export default function SettingsPage() {
                                             <CheckCircle className="mr-2 h-4 w-4" />
                                         ) : null}
                                         {isCompletedColaciones ? 'Menús Cargados' : 'Cargar Menús de Colación'}
+                                    </Button>
+                                </div>
+                            </div>
+                            <div className="flex items-center gap-4 p-4 border rounded-lg">
+                                <div>
+                                    <h3 className="font-semibold text-primary">Menús de Bebida</h3>
+                                    <p className="text-sm text-muted-foreground">Carga la lista de recetas de bebidas.</p>
+                                </div>
+                                <div className="ml-auto flex-shrink-0">
+                                     <Button
+                                        onClick={() => handleSeedData(setIsLoadingBebidas, setIsCompletedBebidas, 'menus_bebida', menusBebidaData, 'menús de bebida')}
+                                        disabled={isLoadingBebidas || isCompletedBebidas}
+                                    >
+                                        {isLoadingBebidas ? (
+                                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                        ) : isCompletedBebidas ? (
+                                            <CheckCircle className="mr-2 h-4 w-4" />
+                                        ) : null}
+                                        {isCompletedBebidas ? 'Bebidas Cargadas' : 'Cargar Menús de Bebida'}
                                     </Button>
                                 </div>
                             </div>
