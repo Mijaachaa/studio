@@ -14,8 +14,8 @@ type MenuDoc = {
   pasos: string[];
   ingredientes?: IngredientRef[];
   nom_com?: string;
-  nom_col?: string;
-  nom_beb?: string;
+  nom_colacion?: string;
+  nom_bebida?: string;
 };
 
 type MenuDiaDoc = {
@@ -91,8 +91,8 @@ export default function Step4Ingredients({ onNext, onBack, data }: Props) {
 
         const allDescriptions: string[] = [];
         if (comida) allDescriptions.push(`--- ${comida.nom_com} ---\n${comida.pasos.join('\n')}`);
-        if (colacion) allDescriptions.push(`--- ${colacion.nom_col} ---\n${colacion.pasos.join('\n')}`);
-        if (bebida) allDescriptions.push(`--- ${bebida.nom_beb} ---\n${bebida.pasos.join('\n')}`);
+        if (colacion) allDescriptions.push(`--- ${colacion.nom_colacion} ---\n${colacion.pasos.join('\n')}`);
+        if (bebida) allDescriptions.push(`--- ${bebida.nom_bebida} ---\n${bebida.pasos.join('\n')}`);
         
         setRecipeDescription(allDescriptions.join('\n\n'));
         

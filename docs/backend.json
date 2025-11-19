@@ -35,14 +35,14 @@
         "nom_com": {
           "type": "string"
         },
-        "desc": {
+        "pasos": {
           "type": "array",
           "items": {
             "type": "string"
           },
           "description": "Pasos de preparación"
         },
-        "ingr_com": {
+        "ingredientes": {
           "type": "array",
           "items": {
             "type": "object",
@@ -77,7 +77,7 @@
             "type": ["number", "null"]
         }
       },
-      "required": ["id", "nom_com", "desc", "ingr_com", "cat", "activo"]
+      "required": ["id", "nom_com", "pasos", "ingredientes", "cat", "activo"]
     },
     "MenuColacion": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -89,16 +89,16 @@
           "type": "string",
           "description": "ID del documento, ejemplo: 'col001'"
         },
-        "nom_col": {
+        "nom_colacion": {
           "type": "string"
         },
-        "desc": {
+        "pasos": {
           "type": "array",
           "items": {
             "type": "string"
           }
         },
-        "ingr_col": {
+        "ingredientes": {
           "type": "array",
           "items": {
             "type": "object",
@@ -127,7 +127,7 @@
           "type": "boolean"
         }
       },
-      "required": ["id", "nom_col", "desc", "ingr_col", "cat", "activo"]
+      "required": ["id", "nom_colacion", "pasos", "ingredientes", "cat", "activo"]
     },
     "MenuBebida": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -139,16 +139,16 @@
           "type": "string",
           "description": "ID del documento, ejemplo: 'beb001'"
         },
-        "nom_beb": {
+        "nom_bebida": {
           "type": "string"
         },
-        "desc": {
+        "pasos": {
           "type": "array",
           "items": {
             "type": "string"
           }
         },
-        "ingr_beb": {
+        "ingredientes": {
           "type": "array",
           "items": {
             "type": "object",
@@ -177,7 +177,7 @@
           "type": "boolean"
         }
       },
-      "required": ["id", "nom_beb", "desc", "ingr_beb", "cat", "activo"]
+      "required": ["id", "nom_bebida", "pasos", "ingredientes", "cat", "activo"]
     },
     "MenuDia": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -430,5 +430,3 @@
     ]
   }
 }
-
-    
