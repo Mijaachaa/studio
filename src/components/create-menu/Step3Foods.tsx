@@ -37,14 +37,14 @@ const fixImagePath = (path?: string | null) => {
     return "https://placehold.co/400x300/a7d7c5/17503d?text=Sin+Imagen";
   }
 
+  // si ya empieza con /, la ruta es correcta
+  if (path.startsWith("/")) {
+    return path;
+  }
+  
   // si empieza con public/, lo removemos y agregamos /
   if (path.startsWith("public/")) {
     return "/" + path.replace("public/", "");
-  }
-
-  // si ya empieza con /
-  if (path.startsWith("/")) {
-    return path;
   }
 
   // si es URL absoluta
