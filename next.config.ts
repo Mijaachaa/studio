@@ -39,6 +39,12 @@ const nextConfig: NextConfig = {
         hostname: 'scontent-dfw5-2.xx.fbcdn.net',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'munchieslab.com.mx',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

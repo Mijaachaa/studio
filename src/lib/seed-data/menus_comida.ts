@@ -22,7 +22,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "https://plus.unsplash.com/premium_photo-1705412929013-459dc9b90652?w=1600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fGZ1c2lsbGl8ZW58MHx8MHx8fDA%3D"
+    "imagen": "https://scontent-dfw5-2.xx.fbcdn.net/v/t39.30808-6/494643898_1261841482608891_1200306463773343162_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_ohc=uOTi-BC11E0Q7kNvwFbak55&_nc_oc=Adk3syXX3u1vRHkK3mBa0IFX1hfHgT5Vakk6OKN3RdrmlSmMnJnh7aA5m9TaV5NH_BQ&_nc_zt=23&_nc_ht=scontent-dfw5-2.xx&_nc_gid=s2As2RZk4pOY8Cs6aUEmJA&oh=00_AfgE_L29r7dXdjFUZHqjdcaHY5cUMzA10Fc9x_fEFrmEWw&oe=6922FE3A"
   },
   {
     "tipo_menu": "comida",
@@ -47,7 +47,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "https://images.unsplash.com/photo-1615870216519-2f4fa2449c83?q=80&w=870&auto=format&fit=crop"
+    "imagen": "https://munchieslab.com.mx/wp-content/uploads/2023/05/portada-tacos-de-requeson.jpg"
   },
   {
     "tipo_menu": "comida",
