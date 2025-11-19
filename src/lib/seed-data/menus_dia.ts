@@ -7,7 +7,7 @@ export const menusDiaData = [
     "men_beb": "b001",
     "men_col": "cl001",
     "kcal": 560,
-    "imagen": "/images/menus/c001.jpg",
+    "imagen": "/images/c001.jpg",
     "activo": true
   },
   {
@@ -18,7 +18,7 @@ export const menusDiaData = [
     "men_beb": "b002",
     "men_col": null,
     "kcal": 560,
-    "imagen": "/images/menus/c002.jpg",
+    "imagen": "/images/c002.jpg",
     "activo": true
   },
   {
@@ -29,7 +29,7 @@ export const menusDiaData = [
     "men_beb": "b003",
     "men_col": "cl002",
     "kcal": 560,
-    "imagen": "/images/menus/c003.jpg",
+    "imagen": "/images/c003.jpg",
     "activo": true
   },
   {
@@ -40,7 +40,7 @@ export const menusDiaData = [
     "men_beb": "b004",
     "men_col": "cl003",
     "kcal": 560,
-    "imagen": "/images/menus/c004.jpg",
+    "imagen": "/images/c004.jpg",
     "activo": true
   },
   {
@@ -51,7 +51,7 @@ export const menusDiaData = [
     "men_beb": "b005",
     "men_col": null,
     "kcal": 560,
-    "imagen": "/images/menus/c005.jpg",
+    "imagen": "/images/c005.jpg",
     "activo": true
   },
   {
@@ -62,7 +62,7 @@ export const menusDiaData = [
     "men_beb": "b006",
     "men_col": "cl004",
     "kcal": 560,
-    "imagen": "/images/menus/c006.jpg",
+    "imagen": "/images/c006.jpg",
     "activo": true
   },
   {
@@ -73,7 +73,7 @@ export const menusDiaData = [
     "men_beb": "b007",
     "men_col": "cl005",
     "kcal": 560,
-    "imagen": "/images/menus/c007.jpg",
+    "imagen": "/images/c007.jpg",
     "activo": true
   },
   {
@@ -84,7 +84,7 @@ export const menusDiaData = [
     "men_beb": "b001",
     "men_col": "cl006",
     "kcal": 560,
-    "imagen": "/images/menus/c008.jpg",
+    "imagen": "/images/c008.jpg",
     "activo": true
   },
   {
@@ -95,7 +95,7 @@ export const menusDiaData = [
     "men_beb": "b008",
     "men_col": "cl007",
     "kcal": 560,
-    "imagen": "/images/menus/c009.jpg",
+    "imagen": "/images/c009.jpg",
     "activo": true
   },
   {
@@ -106,7 +106,7 @@ export const menusDiaData = [
     "men_beb": "b009",
     "men_col": "cl008",
     "kcal": 560,
-    "imagen": "/images/menus/c010.jpg",
+    "imagen": "/images/c010.jpg",
     "activo": true
   }
 ];

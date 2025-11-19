@@ -23,7 +23,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/menus/c001.jpg"
+    "imagen": "/images/c001.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -48,7 +48,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/menus/c002.jpg"
+    "imagen": "/images/c002.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -65,14 +65,14 @@ export const menusComidaData = [
       { "id": "ing018", "cantidad": 80, "unidad": "g" },
       { "id": "ing019", "cantidad": 43, "unidad": "g" },
       { "id": "ing011", "cantidad": 1, "unidad": "pza" },
-      { "id": "ing015", "cantidad": "1/4", "unidad": "taza", "nota": "picada" },
+      { "id": "ing015", "cantidad": "1/4", "taza": "picada" },
       { "id": "ing020", "cantidad": 1, "unidad": "pza" },
       { "id": "ing021", "cantidad": 1, "unidad": "pza", "nota": "jugo" },
       { "id": "ing006", "cantidad": 1, "unidad": "cdta" }
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/menus/c003.jpg"
+    "imagen": "/images/c003.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -97,7 +97,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/menus/c004.jpg"
+    "imagen": "/images/c004.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -119,7 +119,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/menus/c005.jpg"
+    "imagen": "/images/c005.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -143,7 +143,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/menus/c006.jpg"
+    "imagen": "/images/c006.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -168,7 +168,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/menus/c007.jpg"
+    "imagen": "/images/c007.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -192,7 +192,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/menus/c008.jpg"
+    "imagen": "/images/c008.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -217,7 +217,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/menus/c009.jpg"
+    "imagen": "/images/c009.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -239,7 +239,7 @@ export const menusComidaData = [
     ],
     "categoria": "Comida",
     "activo": true,
-    "imagen": "/images/menus/c010.jpg"
+    "imagen": "/images/c010.jpg"
   }
 ]
     
