@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { MenuData } from '@/app/dashboard/create-menu/page';
 import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
 import { collection } from "firebase/firestore";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
@@ -48,28 +48,28 @@ export default function Step2Foods({ onNext, onBack, data }: Props) {
   const { data: menusDia, isLoading: isLoadingMenusDia } = useCollection<MenuDia>(menusDiaQuery);
   const { data: menusComida, isLoading: isLoadingMenusComida } = useCollection<MenuComida>(menusComidaQuery);
   
-  const [combinedMenus, setCombinedMenus] = useState<CombinedMenu[]>([]);
   const [selected, setSelected] = useState<CombinedMenu | null>(data.menuDia || null);
 
-  useEffect(() => {
-    // CRITICAL FIX: Ensure both data sets are loaded before processing
-    if (!menusDia || !menusComida) {
-      return;
+  const combinedMenus = useMemo(() => {
+    if (!menusDia || !menusComida || menusComida.length === 0) {
+      return [];
     }
     
     const menusComidaMap = new Map(menusComida.map(mc => [mc.id, mc]));
-    const combined = menusDia.map(md => ({
+    
+    return menusDia.map(md => ({
       ...md,
       comidaInfo: menusComidaMap.get(md.men_com),
     }));
-    setCombinedMenus(combined);
-    
-    // Reselect if data is passed from parent
-    if (data.menuDia) {
-      const found = combined.find(m => m.id === data.menuDia.id);
+  }, [menusDia, menusComida]);
+  
+  // Reselect if data is passed from parent or when combinedMenus are recalculated
+  useEffect(() => {
+    if (data.menuDia && combinedMenus.length > 0) {
+      const found = combinedMenus.find(m => m.id === data.menuDia.id);
       if(found) setSelected(found);
     }
-  }, [menusDia, menusComida, data.menuDia]);
+  }, [data.menuDia, combinedMenus]);
 
 
   const handleSelect = (menu: CombinedMenu) => {
@@ -115,7 +115,7 @@ export default function Step2Foods({ onNext, onBack, data }: Props) {
                   <Image
                     src={menu.comidaInfo?.imagen || 'https://placehold.co/400x300/a7d7c5/17503d?text=Sin+Imagen'}
                     alt={menu.comidaInfo?.nom_com || menu.nom_men}
-                    layout="fill"
+                    fill={true}
                     objectFit="cover"
                   />
                 </div>
