@@ -9,6 +9,7 @@ import { ingredientesData } from '@/lib/seed-data/ingredientes';
 import { menusComidaData } from '@/lib/seed-data/menus_comida';
 import { menusColacionData } from '@/lib/seed-data/menus_colacion';
 import { menusBebidaData } from '@/lib/seed-data/menus_bebida';
+import { menusDiaData } from '@/lib/seed-data/menus_dia';
 import { Loader2, CheckCircle } from 'lucide-react';
 import { FirestorePermissionError } from '@/firebase/errors';
 import { errorEmitter } from '@/firebase/error-emitter';
@@ -24,6 +25,8 @@ export default function SettingsPage() {
     const [isCompletedColaciones, setIsCompletedColaciones] = useState(false);
     const [isLoadingBebidas, setIsLoadingBebidas] = useState(false);
     const [isCompletedBebidas, setIsCompletedBebidas] = useState(false);
+    const [isLoadingMenusDia, setIsLoadingMenusDia] = useState(false);
+    const [isCompletedMenusDia, setIsCompletedMenusDia] = useState(false);
 
     const handleSeedData = async (
         setIsLoading: React.Dispatch<React.SetStateAction<boolean>>,
@@ -170,6 +173,25 @@ export default function SettingsPage() {
                                             <CheckCircle className="mr-2 h-4 w-4" />
                                         ) : null}
                                         {isCompletedBebidas ? 'Bebidas Cargadas' : 'Cargar Menús de Bebida'}
+                                    </Button>
+                                </div>
+                            </div>
+                            <div className="flex items-center gap-4 p-4 border rounded-lg">
+                                <div>
+                                    <h3 className="font-semibold text-primary">Menús del Día</h3>
+                                    <p className="text-sm text-muted-foreground">Carga los menús del día predefinidos.</p>
+                                </div>
+                                <div className="ml-auto flex-shrink-0">
+                                     <Button
+                                        onClick={() => handleSeedData(setIsLoadingMenusDia, setIsCompletedMenusDia, 'menus_dia', menusDiaData, 'menús del día')}
+                                        disabled={isLoadingMenusDia || isCompletedMenusDia}
+                                    >
+                                        {isLoadingMenusDia ? (
+                                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                        ) : isCompletedMenusDia ? (
+                                            <CheckCircle className="mr-2 h-4 w-4" />
+                                        ) : null}
+                                        {isCompletedMenusDia ? 'Menús Cargados' : 'Cargar Menús del Día'}
                                     </Button>
                                 </div>
                             </div>

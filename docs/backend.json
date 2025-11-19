@@ -179,6 +179,36 @@
       },
       "required": ["id", "nom_beb", "desc", "ingr_beb", "cat", "activo"]
     },
+    "MenuDia": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Menu del Día",
+      "type": "object",
+      "description": "Representa un menú del día predefinido.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "nom_men": {
+          "type": "string"
+        },
+        "men_com": {
+          "type": "string"
+        },
+        "men_beb": {
+          "type": ["string", "null"]
+        },
+        "men_col": {
+          "type": ["string", "null"]
+        },
+        "kcal": {
+          "type": ["number", "null"]
+        },
+        "activo": {
+          "type": "boolean"
+        }
+      },
+      "required": ["id", "nom_men", "men_com", "kcal", "activo"]
+    },
     "GrupoEdad": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Grupo de Edad",
@@ -322,6 +352,16 @@
             "$ref": "#/entities/MenuBebida"
           },
           "description": "Colección de menús de tipo bebida."
+        }
+      },
+      {
+        "path": "/menus_dia/{menuDiaId}",
+        "definition": {
+          "entityName": "MenuDia",
+          "schema": {
+            "$ref": "#/entities/MenuDia"
+          },
+          "description": "Colección de menús del día predefinidos."
         }
       },
       {
