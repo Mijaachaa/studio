@@ -3,7 +3,7 @@ import { useAuthSession } from "@/hooks/use-auth-session";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useUser } from '@/firebase';
 import { Button } from '@/components/ui/button';
-import { MenuSquare, LogOut, User as UserIcon, Home, PanelLeft, Send } from 'lucide-react';
+import { MenuSquare, LogOut, User as UserIcon, Home, PanelLeft, Send, Settings } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { getAuth } from 'firebase/auth';
 import { useState } from 'react';
@@ -111,6 +111,17 @@ export default function DashboardLayout({
                               </Button>
                           </TooltipTrigger>
                             {isSidebarCollapsed && <TooltipContent side="right">Q&A</TooltipContent>}
+                      </Tooltip>
+                       <Tooltip>
+                          <TooltipTrigger asChild>
+                              <Button asChild variant={getVariant('/dashboard/settings')} className={cn("w-full justify-start gap-2", isSidebarCollapsed && "justify-center")}>
+                                  <Link href="/dashboard/settings">
+                                      <Settings className="h-5 w-5" />
+                                      {!isSidebarCollapsed && 'Configuración'}
+                                  </Link>
+                              </Button>
+                            </TooltipTrigger>
+                            {isSidebarCollapsed && <TooltipContent side="right">Configuración</TooltipContent>}
                       </Tooltip>
                   </nav>
                     <div className="mt-auto p-4 space-y-2">

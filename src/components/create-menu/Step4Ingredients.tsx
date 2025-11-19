@@ -1,7 +1,8 @@
 'use client';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { MenuData } from '@/app/create-menu/page';
+import { MenuData } from '@/app/dashboard/create-menu/page';
+import { ingredientesData } from '@/lib/seed-data/ingredientes';
 
 type Props = {
   onNext: (data: Partial<MenuData>) => void;
@@ -9,7 +10,6 @@ type Props = {
   data: Partial<MenuData>;
 };
 
-// This is a placeholder component.
 export default function Step4Ingredients({ onNext, onBack, data }: Props) {
   
   const handleNextClick = () => {
