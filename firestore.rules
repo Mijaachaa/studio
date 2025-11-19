@@ -3,25 +3,19 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     
-    function isAdmin() {
-      return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.role == 'admin';
-    }
-
-    match /{collection}/{docId} where collection in ['menus_comida', 'menus_colacion', 'menus_bebida', 'gruposEdad'] {
+    // Regla general para colecciones de datos maestros.
+    // Permite leer y escribir a cualquier usuario que haya iniciado sesión.
+    match /{collection}/{docId} where collection in ['ingredientes', 'menus_comida', 'menus_colacion', 'menus_bebida', 'gruposEdad'] {
       allow read: if request.auth != null;
       allow write: if request.auth != null;
     }
 
-    match /ingredientes/{docId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null;
-    }
-
+    // Los usuarios pueden leer y escribir su propio perfil.
     match /usuarios/{userId} {
       allow read, write: if request.auth.uid == userId;
-      allow read: if isAdmin();
     }
 
+    // Los usuarios tienen control total sobre su subcolección de menús guardados.
     match /usuarios/{userId}/menus_guardados/{menuGuardadoId} {
       allow read, write, create, delete: if request.auth.uid == userId;
     }
