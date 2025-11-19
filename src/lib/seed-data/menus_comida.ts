@@ -1,3 +1,4 @@
+
 export const menusComidaData = [
   {
     "tipo_menu": "comida",
@@ -20,7 +21,8 @@ export const menusComidaData = [
       { "id": "ing006", "cantidad": 1, "unidad": "cdta" }
     ],
     "categoria": "Comida",
-    "activo": true
+    "activo": true,
+    "imagen": "/images/fusilli.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -44,7 +46,8 @@ export const menusComidaData = [
       { "id": "ing015", "cantidad": "1/4", "unidad": "pza" }
     ],
     "categoria": "Comida",
-    "activo": true
+    "activo": true,
+    "imagen": "/images/Flautas.jpeg"
   },
   {
     "tipo_menu": "comida",
@@ -67,7 +70,8 @@ export const menusComidaData = [
       { "id": "ing006", "cantidad": 1, "unidad": "cdta" }
     ],
     "categoria": "Comida",
-    "activo": true
+    "activo": true,
+    "imagen": "/images/Mollete.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -91,7 +95,8 @@ export const menusComidaData = [
       { "id": "ing055", "cantidad": 4, "unidad": "pza" }
     ],
     "categoria": "Comida",
-    "activo": true
+    "activo": true,
+    "imagen": "/images/tostadas.jpeg"
   },
   {
     "tipo_menu": "comida",
@@ -112,7 +117,8 @@ export const menusComidaData = [
       { "id": "ing034", "cantidad": 1, "unidad": "cdta" }
     ],
     "categoria": "Comida",
-    "activo": true
+    "activo": true,
+    "imagen": "/images/hotcakes.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -135,7 +141,8 @@ export const menusComidaData = [
       { "id": "ing038", "cantidad": 1, "unidad": "cdta" }
     ],
     "categoria": "Comida",
-    "activo": true
+    "activo": true,
+    "imagen": "/images/pan.png"
   },
   {
     "tipo_menu": "comida",
@@ -159,7 +166,8 @@ export const menusComidaData = [
       { "id": "ing045", "cantidad": "1/2", "unidad": "taza" }
     ],
     "categoria": "Comida",
-    "activo": true
+    "activo": true,
+    "imagen": "/images/huevo.avif"
   },
   {
     "tipo_menu": "comida",
@@ -182,7 +190,8 @@ export const menusComidaData = [
       { "id": "ing014", "cantidad": 1, "unidad": "taza" }
     ],
     "categoria": "Comida",
-    "activo": true
+    "activo": true,
+    "imagen": "/images/sopitos.webp"
   },
   {
     "tipo_menu": "comida",
@@ -206,7 +215,8 @@ export const menusComidaData = [
       { "id": "ing014", "cantidad": 1, "unidad": "taza" }
     ],
     "categoria": "Comida",
-    "activo": true
+    "activo": true,
+    "imagen": "/images/torta de pollo.jpg"
   },
   {
     "tipo_menu": "comida",
@@ -227,6 +237,9 @@ export const menusComidaData = [
       { "id": "ing013", "cantidad": 4, "unidad": "pza" }
     ],
     "categoria": "Comida",
-    "activo": true
+    "activo": true,
+    "imagen": "/images/tacos.jpg"
   }
 ]
+
+    
