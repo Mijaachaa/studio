@@ -1,23 +1,19 @@
 'use client';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
-import { User } from 'lucide-react';
-import { MenuData } from "@/app/create-menu/page";
+import { User, Loader2 } from 'lucide-react';
+import { MenuData } from "@/app/dashboard/create-menu/page";
+import { useCollection, useFirestore } from "@/firebase";
+import { collection } from "firebase/firestore";
 
 type AgeGroup = {
-  range: string;
-  level: string;
-  energy: number;
+  id: string;
+  rango: string;
+  grado: string;
+  hc: number; // Assuming energy comes from here, might need adjustment
 };
-
-const ageGroups: AgeGroup[] = [
-  { range: '3-5 años', level: 'Preescolar', energy: 1200 },
-  { range: '6-9 años', level: 'Primaria Baja', energy: 1600 },
-  { range: '10-12 años', level: 'Primaria Alta', energy: 2000 },
-  { range: '13-15 años', level: 'Adolescentes', energy: 2400 },
-];
 
 type Props = {
   onNext: (data: Partial<MenuData>) => void;
@@ -26,16 +22,29 @@ type Props = {
 
 export default function Step1AgeGroup({ onNext, data }: Props) {
   const [selected, setSelected] = useState<AgeGroup | null>(
-     ageGroups.find(ag => ag.range === data.ageGroup) || null
+     data.ageGroupId ? { id: data.ageGroupId, rango: data.ageGroup, grado: '', hc: 0 } as AgeGroup : null
   );
+
+  const firestore = useFirestore();
+  const { data: ageGroups, isLoading } = useCollection<AgeGroup>(collection(firestore, 'gruposEdad'));
 
   const handleSelect = (group: AgeGroup) => {
     setSelected(group);
   };
   
+  // Effect to re-select if data is passed from parent
+  useEffect(() => {
+    if (data.ageGroupId && ageGroups) {
+      const found = ageGroups.find(ag => ag.id === data.ageGroupId);
+      if (found) setSelected(found);
+    }
+  }, [data.ageGroupId, ageGroups]);
+
+
   const handleNextClick = () => {
     if (selected) {
-      onNext({ ageGroup: selected.range, energyRequirement: selected.energy });
+      // We need to define where energyRequirement comes from. Let's use 'hc' for now.
+      onNext({ ageGroupId: selected.id, ageGroup: selected.rango, energyRequirement: selected.hc });
     }
   };
 
@@ -47,24 +56,32 @@ export default function Step1AgeGroup({ onNext, data }: Props) {
           Selecciona el grupo de edad para determinar los requerimientos energéticos base.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {ageGroups.map((group) => (
-            <div
-              key={group.range}
-              onClick={() => handleSelect(group)}
-              className={cn(
-                "p-6 rounded-lg border-2 cursor-pointer transition-all duration-200 text-center",
-                selected?.range === group.range
-                  ? "border-viridian bg-viridian/10"
-                  : "border-gray-200 hover:border-viridian/50 hover:bg-gray-50/50"
-              )}
-            >
-              <User className="w-8 h-8 mx-auto text-viridian mb-3" />
-              <p className="font-bold text-primary text-lg">{group.range}</p>
-              <p className="text-sm text-muted-foreground">{group.level}</p>
+        {isLoading && (
+            <div className="flex justify-center items-center h-40">
+                <Loader2 className="w-8 h-8 text-primary animate-spin" />
             </div>
-          ))}
-        </div>
+        )}
+
+        {!isLoading && ageGroups && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            {ageGroups.map((group) => (
+                <div
+                key={group.id}
+                onClick={() => handleSelect(group)}
+                className={cn(
+                    "p-6 rounded-lg border-2 cursor-pointer transition-all duration-200 text-center",
+                    selected?.id === group.id
+                    ? "border-viridian bg-viridian/10"
+                    : "border-gray-200 hover:border-viridian/50 hover:bg-gray-50/50"
+                )}
+                >
+                <User className="w-8 h-8 mx-auto text-viridian mb-3" />
+                <p className="font-bold text-primary text-lg">{group.rango}</p>
+                <p className="text-sm text-muted-foreground">{group.grado}</p>
+                </div>
+            ))}
+            </div>
+        )}
         
         <div className="flex justify-end">
             <Button onClick={handleNextClick} disabled={!selected} size="lg">
@@ -75,3 +92,5 @@ export default function Step1AgeGroup({ onNext, data }: Props) {
     </Card>
   );
 }
+
+    

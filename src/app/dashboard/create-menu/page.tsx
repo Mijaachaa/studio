@@ -21,9 +21,10 @@ const steps = [
 
 export type MenuData = {
   ageGroup: string;
+  ageGroupId: string;
   energyRequirement: number;
   personCount: number;
-  foods: any[];
+  menuDia: any; // Full menu_dia object
   totalIngredients: any[];
   totalCalories: number;
   recipeDescription: string;
@@ -128,3 +129,5 @@ export default function CreateMenuPage() {
     </div>
   );
 }
+
+    

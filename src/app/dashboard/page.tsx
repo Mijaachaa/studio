@@ -1,11 +1,10 @@
 'use client';
 
 import { useUser, useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, query, where } from 'firebase/firestore';
+import { collection, query, orderBy, limit } from 'firebase/firestore';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { PlusCircle, CheckCircle, Utensils, Save, FileText } from 'lucide-react';
-import { useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -16,23 +15,13 @@ export default function DashboardPage() {
     const menusQuery = useMemoFirebase(() => {
         if (!user) return null;
         return query(
-            collection(firestore, 'menus'),
-            where('userId', '==', user.uid)
+            collection(firestore, 'usuarios', user.uid, 'menus_guardados'),
+            orderBy('fecha_creacion', 'desc'),
+            limit(3)
         );
     }, [firestore, user]);
 
-    const { data: menus, isLoading: isLoadingMenus } = useCollection(menusQuery);
-    
-    const recentMenus = useMemo(() => {
-        if (!menus) return [];
-        // Sort by date here, newest first
-        const sortedMenus = [...menus].sort((a, b) => {
-            const dateA = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : 0;
-            const dateB = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : 0;
-            return dateB - dateA;
-        });
-        return sortedMenus.slice(0, 3);
-    }, [menus]);
+    const { data: recentMenus, isLoading: isLoadingMenus } = useCollection(menusQuery);
 
     return (
         <div className="p-6 md:p-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -113,8 +102,8 @@ export default function DashboardPage() {
                                 <Link key={menu.id} href={`/dashboard/my-menus/${menu.id}`} className="block">
                                     <div className="flex items-center justify-between rounded-lg border p-4 bg-gray-50 hover:bg-gray-100 transition-colors">
                                         <div>
-                                            <p className="font-semibold">{menu.title}</p>
-                                            <p className="text-sm text-gray-500">{menu.ageGroup} - {menu.energyRequirement} kcal</p>
+                                            <p className="font-semibold">{menu.titulo_menu}</p>
+                                            <p className="text-sm text-gray-500">{menu.porciones} porciones</p>
                                         </div>
                                         <Button variant="outline" size="sm">Ver</Button>
                                     </div>
@@ -127,3 +116,5 @@ export default function DashboardPage() {
         </div>
     );
 }
+
+    

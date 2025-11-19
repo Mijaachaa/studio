@@ -2,13 +2,15 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useUser, useFirestore, addDocumentNonBlocking } from "@/firebase";
-import { collection } from 'firebase/firestore';
+import { collection, serverTimestamp } from 'firebase/firestore';
 import { useToast } from "@/hooks/use-toast";
 import { MenuData } from '@/app/dashboard/create-menu/page';
 import { useRouter } from "next/navigation";
 import { CheckCircle, Leaf } from "lucide-react";
 import { useState } from "react";
 import jsPDF from "jspdf";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
 
 type Props = {
   onBack: () => void;
@@ -21,6 +23,7 @@ export default function Step5Summary({ onBack, data }: Props) {
     const { toast } = useToast();
     const router = useRouter();
     const [isSaved, setIsSaved] = useState(false);
+    const [menuTitle, setMenuTitle] = useState(`Menú para ${data.personCount} persona(s)`);
 
     const formatIngredient = (ing: { name: string; quantity: number; unit: string }) => {
         if (ing.unit === 'g' && ing.quantity >= 1000) {
@@ -33,16 +36,14 @@ export default function Step5Summary({ onBack, data }: Props) {
     const generatePDF = () => {
         const doc = new jsPDF();
         
-        // Colors from theme
         const primaryColor = '#17503D';
         const accentColor = '#5DB790';
         const textColor = '#333333';
-        const mutedColor = '#777777';
 
         doc.setFont('helvetica', 'bold');
         doc.setTextColor(primaryColor);
         doc.setFontSize(22);
-        doc.text("Resumen del Menú - MN Optimization", 14, 22);
+        doc.text(menuTitle, 14, 22);
 
         doc.setLineWidth(0.5);
         doc.setDrawColor(accentColor);
@@ -76,11 +77,11 @@ export default function Step5Summary({ onBack, data }: Props) {
 
         if (data.ageGroup) addSection("Grupo de Edad:", data.ageGroup);
         if (data.personCount) addSection("Número de Raciones:", `${data.personCount} persona(s)`);
-        if (data.foods?.length) addSection("Alimentos Seleccionados:", data.foods.map(f => f.name));
-        if (data.totalIngredients?.length) addSection("Ingredientes Necesarios:", data.totalIngredients.map(formatIngredient));
+        if (data.menuDia?.nom_men) addSection("Menú Base:", data.menuDia.nom_men);
+        if (data.totalIngredients?.length) addSection("Ingredientes Calculados:", data.totalIngredients.map(formatIngredient));
         if (data.recipeDescription) addSection("Preparación:", data.recipeDescription);
 
-        doc.save(`Menu_${data.ageGroup?.replace(' ', '_') || 'Custom'}.pdf`);
+        doc.save(`${menuTitle.replace(/\s/g, '_')}.pdf`);
     };
 
     const handleSaveMenu = async () => {
@@ -95,19 +96,21 @@ export default function Step5Summary({ onBack, data }: Props) {
 
         const menuToSave = {
             userId: user.uid,
-            title: `Menú para ${data.ageGroup}`,
-            description: `Menú para ${data.personCount} persona(s)`,
-            ageGroup: data.ageGroup,
-            energyRequirement: data.energyRequirement,
-            personCount: data.personCount,
-            createdAt: new Date(),
-            ingredients: data.totalIngredients || [],
-            foods: data.foods || [],
-            recipeDescription: data.recipeDescription || '',
+            titulo_menu: menuTitle,
+            grupo_edad_id: data.ageGroupId,
+            porciones: data.personCount,
+            nom_menu_id: data.menuDia?.id,
+            ingredientes_calculados: data.totalIngredients?.map(ing => ({
+                id: ing.id,
+                nombre: ing.name,
+                cantidad: ing.quantity,
+                unidad: ing.unit,
+            })) || [],
+            fecha_creacion: serverTimestamp(),
         };
         
-        const menusCollection = collection(firestore, 'menus');
-        addDocumentNonBlocking(menusCollection, menuToSave);
+        const userMenusCollection = collection(firestore, 'usuarios', user.uid, 'menus_guardados');
+        addDocumentNonBlocking(userMenusCollection, menuToSave);
         
         generatePDF();
 
@@ -146,27 +149,40 @@ export default function Step5Summary({ onBack, data }: Props) {
                 Resumen del Menú
             </CardTitle>
         </CardHeader>
-      <CardContent className="p-6 md:p-8 space-y-4">
-        <div>
-            <h3 className="font-semibold text-primary">Grupo de Edad</h3>
-            <p className="text-muted-foreground">{data.ageGroup}</p>
+      <CardContent className="p-6 md:p-8 space-y-6">
+        <div className="space-y-2">
+            <Label htmlFor="menu-title" className="text-primary font-semibold">Título del Menú</Label>
+            <Input 
+                id="menu-title"
+                value={menuTitle}
+                onChange={(e) => setMenuTitle(e.target.value)}
+                className="text-lg"
+            />
         </div>
-        <div>
-            <h3 className="font-semibold text-primary">Número de Raciones</h3>
-            <p className="text-muted-foreground">{data.personCount} persona(s)</p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <h3 className="font-semibold text-primary">Grupo de Edad</h3>
+                <p className="text-muted-foreground">{data.ageGroup}</p>
+            </div>
+            <div>
+                <h3 className="font-semibold text-primary">Número de Raciones</h3>
+                <p className="text-muted-foreground">{data.personCount} persona(s)</p>
+            </div>
         </div>
+
         <div>
-            <h3 className="font-semibold text-primary">Alimentos Seleccionados</h3>
-            <ul className="list-disc list-inside text-muted-foreground">
-                {data.foods?.map(food => <li key={food.name}>{food.name}</li>)}
-            </ul>
+            <h3 className="font-semibold text-primary">Menú Base Seleccionado</h3>
+             <p className="text-muted-foreground">{data.menuDia?.nom_men}</p>
         </div>
+        
          <div>
-            <h3 className="font-semibold text-primary">Ingredientes Necesarios</h3>
-            <ul className="list-disc list-inside text-muted-foreground">
+            <h3 className="font-semibold text-primary">Ingredientes Calculados</h3>
+            <ul className="list-disc list-inside text-muted-foreground columns-2">
                 {data.totalIngredients?.map(ing => <li key={ing.name}>{formatIngredient(ing)}</li>)}
             </ul>
         </div>
+
          <div>
             <h3 className="font-semibold text-primary">Preparación</h3>
             <p className="text-muted-foreground whitespace-pre-line">{data.recipeDescription}</p>
@@ -176,7 +192,7 @@ export default function Step5Summary({ onBack, data }: Props) {
           <Button onClick={onBack} variant="outline" size="lg">
             &larr; Atrás
           </Button>
-          <Button onClick={handleSaveMenu} size="lg">
+          <Button onClick={handleSaveMenu} size="lg" disabled={!menuTitle}>
             Guardar y Descargar PDF
           </Button>
         </div>
@@ -184,3 +200,5 @@ export default function Step5Summary({ onBack, data }: Props) {
     </Card>
   );
 }
+
+    

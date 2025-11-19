@@ -192,13 +192,16 @@
           "type": "string"
         },
         "men_com": {
-          "type": "string"
+          "type": "string",
+          "description": "ID del menú de comida"
         },
         "men_beb": {
-          "type": ["string", "null"]
+          "type": ["string", "null"],
+          "description": "ID del menú de bebida"
         },
         "men_col": {
-          "type": ["string", "null"]
+          "type": ["string", "null"],
+          "description": "ID del menú de colación"
         },
         "kcal": {
           "type": ["number", "null"]
@@ -207,7 +210,7 @@
           "type": "boolean"
         }
       },
-      "required": ["id", "nom_men", "men_com", "kcal", "activo"]
+      "required": ["id", "nom_men", "men_com", "activo"]
     },
     "GrupoEdad": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -267,44 +270,74 @@
     "MenuGuardado": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Menu Guardado",
+      "description": "Representa un menú personalizado y guardado por un usuario.",
       "type": "object",
-      "description": "Representa un menú guardado por un usuario.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "ID del documento, ejemplo: 'mg001'"
+          "description": "ID único del documento, autogenerado por Firestore."
         },
         "titulo_menu": {
-          "type": "string"
+          "type": "string",
+          "description": "Nombre personalizado que el usuario le da al menú."
         },
         "grupo_edad_id": {
-          "type": ["string", "null"]
+          "type": "string",
+          "description": "ID del documento de la colección 'gruposEdad'."
         },
         "porciones": {
-          "type": "number"
+          "type": "number",
+          "description": "Número de porciones para las que se calculó el menú."
         },
         "nom_menu_id": {
-          "type": "string"
+          "type": "string",
+          "description": "ID del menú base seleccionado de la colección 'menus_dia'."
         },
         "ingredientes_calculados": {
           "type": "array",
+          "description": "Lista de ingredientes con las cantidades ya multiplicadas por las porciones.",
           "items": {
             "type": "object",
             "properties": {
-              "id": { "type": "string" },
-              "nombre": { "type": "string" },
-              "cantidad": { "type": "number" },
-              "unidad": { "type": "string" }
+              "id": {
+                "type": "string",
+                "description": "ID del ingrediente."
+              },
+              "nombre": {
+                "type": "string",
+                "description": "Nombre del ingrediente."
+              },
+              "cantidad": {
+                "type": "number",
+                "description": "Cantidad calculada para el total de porciones."
+              },
+              "unidad": {
+                "type": "string",
+                "description": "Unidad de medida del ingrediente."
+              }
             },
             "required": ["id", "nombre", "cantidad", "unidad"]
           }
         },
         "fecha_creacion": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "Fecha y hora en que se guardó el menú."
+        },
+        "userId": {
+          "type": "string",
+          "description": "UID del usuario que guardó el menú."
         }
       },
-      "required": ["id", "titulo_menu", "porciones", "nom_menu_id", "ingredientes_calculados", "fecha_creacion"]
+      "required": [
+        "titulo_menu",
+        "grupo_edad_id",
+        "porciones",
+        "nom_menu_id",
+        "ingredientes_calculados",
+        "fecha_creacion",
+        "userId"
+      ]
     }
   },
   "auth": {
@@ -397,3 +430,5 @@
     ]
   }
 }
+
+    

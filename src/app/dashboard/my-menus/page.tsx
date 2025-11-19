@@ -1,12 +1,11 @@
 
 'use client';
 import { useUser, useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, query, where } from 'firebase/firestore';
+import { collection, query, orderBy } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { PlusCircle, FileText, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import MenuCard from '@/components/my-menus/MenuCard';
-import { useMemo } from 'react';
 
 export default function MyMenusPage() {
     const { user } = useUser();
@@ -15,21 +14,12 @@ export default function MyMenusPage() {
     const menusQuery = useMemoFirebase(() => {
         if (!user) return null;
         return query(
-            collection(firestore, 'menus'),
-            where('userId', '==', user.uid)
+            collection(firestore, 'usuarios', user.uid, 'menus_guardados'),
+            orderBy('fecha_creacion', 'desc')
         );
     }, [firestore, user]);
 
     const { data: menus, isLoading: isLoadingMenus } = useCollection(menusQuery);
-
-    const sortedMenus = useMemo(() => {
-        if (!menus) return [];
-        return [...menus].sort((a, b) => {
-            const dateA = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : 0;
-            const dateB = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : 0;
-            return dateB - dateA;
-        });
-    }, [menus]);
 
     return (
         <div className="p-4 sm:p-6 md:p-8">
@@ -57,15 +47,15 @@ export default function MyMenusPage() {
                         </div>
                     )}
                     
-                    {!isLoadingMenus && sortedMenus && sortedMenus.length > 0 && (
+                    {!isLoadingMenus && menus && menus.length > 0 && (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                           {sortedMenus.map((menu) => (
+                           {menus.map((menu) => (
                                <MenuCard key={menu.id} menu={menu} />
                            ))}
                         </div>
                     )}
 
-                    {!isLoadingMenus && (!sortedMenus || sortedMenus.length === 0) && (
+                    {!isLoadingMenus && (!menus || menus.length === 0) && (
                         <div className="text-center bg-white/80 backdrop-blur-sm rounded-2xl p-12 mt-8">
                             <FileText className="mx-auto h-16 w-16 text-gray-400" />
                             <h2 className="mt-6 text-2xl font-semibold text-primary">No tienes menús guardados</h2>
@@ -85,4 +75,3 @@ export default function MyMenusPage() {
 }
 
     
-

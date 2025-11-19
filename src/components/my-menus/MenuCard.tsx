@@ -3,49 +3,59 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { Download, Trash2, Eye, Calendar, Users, Flame, Utensils, ClipboardList } from 'lucide-react';
-import { useFirestore, deleteDocumentNonBlocking } from "@/firebase";
+import { Download, Trash2, Eye, Calendar, Users, ClipboardList } from 'lucide-react';
+import { useFirestore, useUser, deleteDocumentNonBlocking } from "@/firebase";
 import { doc } from 'firebase/firestore';
 import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
 import jsPDF from "jspdf";
-import { Timestamp } from 'firebase/firestore';
+import type { Timestamp } from 'firebase/firestore';
 
-
-type MenuDocument = {
-    id: string;
-    title: string;
-    createdAt: Timestamp;
-    ageGroup: string;
-    personCount: number;
-    energyRequirement: number;
-    foods: { name: string }[];
-    totalIngredients: { name: string; quantity: number; unit: string }[];
-    recipeDescription: string;
+type MenuGuardado = {
+  id: string;
+  titulo_menu: string;
+  fecha_creacion: Timestamp;
+  grupo_edad_id: string;
+  porciones: number;
+  nom_menu_id: string;
+  ingredientes_calculados: { nombre: string; cantidad: number; unidad: string }[];
+  // Assuming these will be fetched or joined later for the PDF
+  ageGroup?: string;
+  recipeDescription?: string;
 };
 
-const formatIngredient = (ing: { name: string; quantity: number; unit: string }) => {
-    if (ing.unit === 'g' && ing.quantity >= 1000) {
-        const kg = ing.quantity / 1000;
-        return `${ing.name}: ${kg.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}kg`;
+const formatIngredient = (ing: { nombre: string; cantidad: number; unidad: string }) => {
+    if (ing.unidad === 'g' && ing.cantidad >= 1000) {
+        const kg = ing.cantidad / 1000;
+        return `${ing.nombre}: ${kg.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}kg`;
     }
-    return `${ing.name}: ${ing.quantity}${ing.unit}`;
+    // For string quantities like "1/2", just return them as is
+    if (typeof ing.cantidad === 'string') {
+        return `${ing.nombre}: ${ing.cantidad} ${ing.unidad}`;
+    }
+    return `${ing.nombre}: ${ing.cantidad}${ing.unidad}`;
 };
 
-export default function MenuCard({ menu }: { menu: MenuDocument }) {
+export default function MenuCard({ menu }: { menu: MenuGuardado }) {
     const firestore = useFirestore();
+    const { user } = useUser();
     const { toast } = useToast();
 
     const handleDelete = () => {
-        const menuDocRef = doc(firestore, 'menus', menu.id);
+        if (!user) {
+            toast({ variant: "destructive", title: "No estás autenticado." });
+            return;
+        }
+        const menuDocRef = doc(firestore, 'usuarios', user.uid, 'menus_guardados', menu.id);
         deleteDocumentNonBlocking(menuDocRef);
         toast({
             title: "Menú eliminado",
-            description: `El menú "${menu.title}" ha sido eliminado.`,
+            description: `El menú "${menu.titulo_menu}" ha sido eliminado.`,
         });
     };
     
     const generatePDF = () => {
+        // This function might need to be adjusted to fetch related data if not present
         const doc = new jsPDF();
         const primaryColor = '#17503D';
         const accentColor = '#5DB790';
@@ -54,7 +64,7 @@ export default function MenuCard({ menu }: { menu: MenuDocument }) {
         doc.setFont('helvetica', 'bold');
         doc.setTextColor(primaryColor);
         doc.setFontSize(22);
-        doc.text("Resumen del Menú - MN Optimization", 14, 22);
+        doc.text(menu.titulo_menu, 14, 22);
 
         doc.setLineWidth(0.5);
         doc.setDrawColor(accentColor);
@@ -86,31 +96,26 @@ export default function MenuCard({ menu }: { menu: MenuDocument }) {
             yPosition += 8;
         };
 
-        if (menu.title) addSection("Título del Menú:", menu.title);
-        if (menu.ageGroup) addSection("Grupo de Edad:", menu.ageGroup);
-        if (menu.personCount) addSection("Número de Raciones:", `${menu.personCount} persona(s)`);
-        if (menu.foods?.length) addSection("Alimentos Seleccionados:", menu.foods.map(f => f.name));
-        if (menu.totalIngredients?.length) addSection("Ingredientes Necesarios:", menu.totalIngredients.map(formatIngredient));
+        addSection("Número de Raciones:", `${menu.porciones} persona(s)`);
+        if (menu.ingredientes_calculados?.length) addSection("Ingredientes Calculados:", menu.ingredientes_calculados.map(formatIngredient));
         if (menu.recipeDescription) addSection("Preparación:", menu.recipeDescription);
 
-        doc.save(`Menu_${menu.title.replace(/\s/g, '_')}.pdf`);
+        doc.save(`Menu_${menu.titulo_menu.replace(/\s/g, '_')}.pdf`);
     };
 
-    const creationDate = menu.createdAt?.toDate ? menu.createdAt.toDate().toLocaleDateString() : 'Fecha no disponible';
+    const creationDate = menu.fecha_creacion?.toDate ? menu.fecha_creacion.toDate().toLocaleDateString() : 'Fecha no disponible';
 
     return (
         <Card className="bg-white/90 backdrop-blur-sm border-none shadow-sm rounded-2xl flex flex-col hover:scale-105 hover:shadow-md transition-all">
             <CardHeader>
-                <CardTitle className="text-primary">{menu.title}</CardTitle>
+                <CardTitle className="text-primary">{menu.titulo_menu}</CardTitle>
                 <CardDescription className="flex items-center gap-2 text-sm">
                     <Calendar className="w-4 h-4" /> {creationDate}
                 </CardDescription>
             </CardHeader>
             <CardContent className="flex-grow space-y-3 text-sm">
-                <div className="flex items-center gap-2 text-muted-foreground"><Users className="w-4 h-4 text-viridian" /> <span>Para <strong>{menu.personCount}</strong> personas</span></div>
-                <div className="flex items-center gap-2 text-muted-foreground"><Flame className="w-4 h-4 text-viridian" /> <span><strong>{menu.energyRequirement}</strong> kcal</span></div>
-                <div className="flex items-center gap-2 text-muted-foreground"><Utensils className="w-4 h-4 text-viridian" /> <span><strong>{menu.foods?.length || 0}</strong> alimentos</span></div>
-                <div className="flex items-center gap-2 text-muted-foreground"><ClipboardList className="w-4 h-4 text-viridian" /> <span><strong>{menu.totalIngredients?.length || 0}</strong> ingredientes</span></div>
+                <div className="flex items-center gap-2 text-muted-foreground"><Users className="w-4 h-4 text-viridian" /> <span>Para <strong>{menu.porciones}</strong> personas</span></div>
+                <div className="flex items-center gap-2 text-muted-foreground"><ClipboardList className="w-4 h-4 text-viridian" /> <span><strong>{menu.ingredientes_calculados?.length || 0}</strong> ingredientes</span></div>
             </CardContent>
             <CardFooter className="flex justify-end gap-2 p-4 bg-gray-50/50 rounded-b-2xl">
                  <AlertDialog>
@@ -146,4 +151,5 @@ export default function MenuCard({ menu }: { menu: MenuDocument }) {
         </Card>
     );
 }
+
     
