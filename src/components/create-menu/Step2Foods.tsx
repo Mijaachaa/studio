@@ -32,6 +32,30 @@ type Props = {
   data: Partial<MenuData>;
 };
 
+const fixImagePath = (path?: string | null) => {
+  if (!path) {
+    return "https://placehold.co/400x300/a7d7c5/17503d?text=Sin+Imagen";
+  }
+
+  // si empieza con public/, lo removemos y agregamos /
+  if (path.startsWith("public/")) {
+    return "/" + path.replace("public/", "");
+  }
+
+  // si ya empieza con /
+  if (path.startsWith("/")) {
+    return path;
+  }
+
+  // si es URL absoluta
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+
+  // cualquier otra cosa: asumir que es relativa y agregar /
+  return "/" + path;
+};
+
 export default function Step2Foods({ onNext, onBack, data }: Props) {
   const firestore = useFirestore();
 
@@ -113,7 +137,7 @@ export default function Step2Foods({ onNext, onBack, data }: Props) {
               >
                 <div className="relative w-full h-24">
                   <Image
-                    src={menu.comidaInfo?.imagen || 'https://placehold.co/400x300/a7d7c5/17503d?text=Sin+Imagen'}
+                    src={fixImagePath(menu.comidaInfo?.imagen)}
                     alt={menu.comidaInfo?.nom_com || menu.nom_men}
                     fill={true}
                     style={{objectFit: 'cover'}}
