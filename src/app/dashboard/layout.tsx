@@ -1,6 +1,16 @@
 'use client';
 import { useUser, useFirestore } from '@/firebase';
-import { Sidebar, SidebarTrigger, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarFooter, SidebarMenuButton } from "@/components/ui/sidebar";
+import {
+  Sidebar,
+  SidebarProvider,
+  SidebarHeader,
+  SidebarContent,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarFooter,
+  SidebarMenuButton,
+  SidebarInset,
+} from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { LogOut, User as UserIcon, Home, Send, Settings, MenuSquare } from 'lucide-react';
 import Link from 'next/link';
@@ -17,7 +27,6 @@ function DashboardSidebarContent() {
 
   const [displayName, setDisplayName] = useState<string | null>(null);
 
-  // Traer displayName desde Firestore
   useEffect(() => {
     const fetchDisplayName = async () => {
       if (!user?.uid) return;
@@ -48,7 +57,6 @@ function DashboardSidebarContent() {
       </SidebarHeader>
 
       <SidebarContent className="p-0">
-        {/* Avatar */}
         <div className="flex flex-col items-center gap-2 px-4 py-6 group-data-[state=collapsed]:hidden">
           <Avatar className="h-24 w-24">
             <AvatarImage src={user?.photoURL ?? undefined} />
@@ -57,7 +65,6 @@ function DashboardSidebarContent() {
           <p className="text-lg font-semibold text-center">{displayName}</p>
         </div>
 
-        {/* Menú */}
         <SidebarMenu className="px-4">
           <SidebarMenuItem>
             <SidebarMenuButton asChild tooltip={{ children: 'Inicio' }}>
@@ -115,4 +122,24 @@ function DashboardSidebarContent() {
   );
 }
 
-export default DashboardSidebarContent;
+
+function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <DashboardSidebarContent />
+      <SidebarInset>
+        <div className="p-4 sm:p-6 md:p-8">
+            {children}
+        </div>
+      </SidebarInset>
+    </>
+  );
+}
+
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <SidebarProvider>
+      <DashboardLayoutContent>{children}</DashboardLayoutContent>
+    </SidebarProvider>
+  );
+}
