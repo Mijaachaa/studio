@@ -4,29 +4,26 @@ import { useUser } from '@/firebase';
 import { Skeleton } from "@/components/ui/skeleton";
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarFooter, SidebarMenuButton } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { LogOut, User as UserIcon, Home, PanelLeft, Send, Settings, MenuSquare, BookCopy, ChevronLeft, ChevronRight } from 'lucide-react';
+import { LogOut, User as UserIcon, Home, Send, Settings, MenuSquare } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from "next/navigation";
 import { getAuth } from "firebase/auth";
-import { Button } from "@/components/ui/button";
 
 function DashboardSidebarContent() {
   const pathname = usePathname();
   const { user } = useUser();
   const router = useRouter();
 
-  const getVariant = (path: string) => pathname === path ? 'secondary' : 'ghost';
-
   return (
     <Sidebar>
       <SidebarHeader>
         <div className="flex items-center gap-2">
             <img src="/images/logo.png" alt="Logo" className="h-10 w-10 object-contain" />
-            <span className="font-bold text-primary text-lg">PTIMIZATION</span>
+            <span className="font-bold text-primary text-lg group-data-[state=collapsed]:hidden">PTIMIZATION</span>
         </div>
       </SidebarHeader>
       <SidebarContent className="p-0">
-        <div className="flex flex-col items-center gap-2 px-4 py-6">
+        <div className="flex flex-col items-center gap-2 px-4 py-6 group-data-[state=collapsed]:hidden">
             <Avatar className="h-24 w-24">
                 <AvatarImage src={user?.photoURL ?? undefined} />
                 <AvatarFallback>{user?.displayName?.charAt(0).toUpperCase() || <UserIcon />}</AvatarFallback>
@@ -38,7 +35,7 @@ function DashboardSidebarContent() {
             <SidebarMenuButton asChild tooltip={{ children: 'Inicio' }}>
               <Link href="/dashboard" className={pathname === '/dashboard' ? 'bg-sidebar-accent' : ''}>
                 <Home />
-                <span>Inicio</span>
+                <span className="group-data-[state=collapsed]:hidden">Inicio</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -46,7 +43,7 @@ function DashboardSidebarContent() {
             <SidebarMenuButton asChild tooltip={{ children: 'Mis Menús' }}>
               <Link href="/dashboard/my-menus" className={pathname.startsWith('/dashboard/my-menus') ? 'bg-sidebar-accent' : ''}>
                 <MenuSquare />
-                <span>Mis Menús</span>
+                <span className="group-data-[state=collapsed]:hidden">Mis Menús</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -54,7 +51,7 @@ function DashboardSidebarContent() {
             <SidebarMenuButton asChild tooltip={{ children: 'Q&A' }}>
               <Link href="/dashboard/qna" className={pathname === '/dashboard/qna' ? 'bg-sidebar-accent' : ''}>
                 <Send />
-                <span>Q&A</span>
+                <span className="group-data-[state=collapsed]:hidden">Q&A</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -62,7 +59,7 @@ function DashboardSidebarContent() {
             <SidebarMenuButton asChild tooltip={{ children: 'Configuración' }}>
               <Link href="/dashboard/settings" className={pathname === '/dashboard/settings' ? 'bg-sidebar-accent' : ''}>
                 <Settings />
-                <span>Configuración</span>
+                <span className="group-data-[state=collapsed]:hidden">Configuración</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -73,7 +70,7 @@ function DashboardSidebarContent() {
             <SidebarMenuItem>
                 <SidebarMenuButton tooltip={{ children: 'Cerrar Sesión' }} onClick={async () => { await getAuth().signOut(); router.push("/"); }}>
                     <LogOut />
-                    <span>Cerrar Sesión</span>
+                    <span className="group-data-[state=collapsed]:hidden">Cerrar Sesión</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
         </SidebarMenu>
