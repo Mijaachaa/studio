@@ -10,6 +10,7 @@ import {
   SidebarFooter,
   SidebarMenuButton,
   SidebarInset,
+  SidebarTrigger, // Importar el trigger
 } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { LogOut, User as UserIcon, Home, Send, Settings, MenuSquare } from 'lucide-react';
@@ -129,7 +130,11 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
       <DashboardSidebarContent />
       <SidebarInset>
         <div className="p-4 sm:p-6 md:p-8">
-            {children}
+           {/* Botón para móvil */}
+          <div className="md:hidden mb-4">
+              <SidebarTrigger />
+          </div>
+          {children}
         </div>
       </SidebarInset>
     </>
