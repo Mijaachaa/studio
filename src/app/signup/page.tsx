@@ -97,10 +97,10 @@ export default function SignupPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-mint to-celadon-light flex items-center justify-center p-4">
-      <div className="w-full max-w-6xl bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border-none overflow-hidden flex flex-col md:flex-row">
+      <div className="w-full max-w-6xl bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border-none overflow-hidden grid md:grid-cols-2">
 
-        {/* Imagen lateral / superior en móvil */}
-        <div className="w-full md:w-2/5 h-64 md:h-[80vh] relative overflow-hidden rounded-t-2xl md:rounded-l-2xl">
+        {/* Imagen lateral */}
+        <div className="relative hidden md:block">
           <Image
             src="https://images.unsplash.com/photo-1543353071-873f17a7a088?q=80&w=2070&auto=format&fit=crop"
             alt="Nutrition and science"
@@ -108,15 +108,15 @@ export default function SignupPage() {
             className="object-cover"
           />
           <div className="absolute inset-0 bg-black/30 flex flex-col items-center justify-center p-6 text-center">
-             <h2 className="text-2xl md:text-3xl font-headline font-bold text-white tracking-tight">MN Optimization</h2>
-            <p className="text-sm md:text-lg text-white/90 mt-2 md:mt-4">
+            <h2 className="text-3xl font-headline font-bold text-white tracking-tight">MN Optimization</h2>
+            <p className="text-lg text-white/90 mt-4">
               Crece, aprende y optimiza tu bienestar con nosotros.
             </p>
           </div>
         </div>
 
         {/* Formulario */}
-        <div className="w-full md:w-3/5 flex flex-col justify-center p-6 md:p-12">
+        <div className="w-full flex flex-col justify-center p-8 sm:p-12">
           <div className="text-center mb-8">
             <h1 className="text-4xl font-headline font-bold text-primary tracking-tight">
               Crea tu cuenta
@@ -232,12 +232,8 @@ export default function SignupPage() {
 
           <p className="text-center text-xs text-muted-foreground mt-4 max-w-md mx-auto w-full">
             Al registrarte, aceptas nuestros{' '}
-            <Link href="/terms" className="underline hover:text-accent">
-              Términos
-            </Link> y{' '}
-            <Link href="/privacy" className="underline hover:text-accent">
-              Política de Privacidad
-            </Link>.
+            <Link href="/terms" className="underline hover:text-accent">Términos</Link> y{' '}
+            <Link href="/privacy" className="underline hover:text-accent">Política de Privacidad</Link>.
           </p>
 
           <div className="text-center text-sm text-gray-500 mt-6">

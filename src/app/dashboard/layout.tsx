@@ -51,7 +51,7 @@ function DashboardSidebarContent() {
   return (
     <Sidebar>
       <SidebarHeader>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-0">
           <img src="/images/logo.png" alt="Logo" className="h-10 w-10 object-contain" />
           <span className="font-bold text-primary text-lg group-data-[state=collapsed]:hidden">PTIMIZATION</span>
         </div>
