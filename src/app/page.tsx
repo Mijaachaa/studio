@@ -1,33 +1,38 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import { Leaf } from "lucide-react";
-
 import { getWelcomeData } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 
 export default async function Home() {
-  const { title, slogan, footerText, illustration } = await getWelcomeData();
+  const { title, slogan,footerText } = await getWelcomeData();
 
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-b from-mint to-celadon-light">
       <main className="flex-grow flex flex-col items-center justify-center p-6 text-center space-y-8">
         <div className="w-full max-w-2xl mx-auto">
           <Image
-            src={illustration.imageUrl}
-            alt={illustration.description}
+            src="/images/Inicio.png"
+            alt="Inicio"
             width={1200}
             height={800}
             className="rounded-xl shadow-2xl object-cover w-full h-auto aspect-[3/2]"
-            data-ai-hint={illustration.imageHint}
             priority
           />
         </div>
 
         <div className="space-y-4">
-          <div className="flex items-center justify-center gap-3">
-            <Leaf className="h-8 w-8 md:h-10 md:w-10 text-primary" />
-            <h1 className="text-4xl md:text-6xl font-headline font-bold text-primary tracking-tight">
+          <div className="flex items-center justify-center gap-0">
+           {/* <Leaf className="h-8 w-8 md:h-10 md:w-10 text-primary" /> */}
+            {/* Logo al lado del título */}
+            <Image
+              src="/images/logo.png" // Tu logo
+              alt="Logo MN Optimization"
+              width={50}
+              height={50}
+              className="object-contain"
+            />
+            <h1 className="text-3xl md:text-5xl font-headline font-bold text-primary tracking-tight">
               {title}
             </h1>
           </div>

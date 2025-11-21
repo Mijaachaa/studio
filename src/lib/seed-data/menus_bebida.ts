@@ -6,7 +6,7 @@ export const menusBebidaData = [
     "desc": [
       "Servir un vaso de agua de jamaica endulzado."
     ],
-    "ingredientes": [
+    "ingr_beb": [
       { "id": "ing042", "cantidad": 300, "unidad": "ml" },
       { "id": "ing009", "cantidad": 1, "unidad": "cdta", "nota": "2 g aprox" },
       { "id": "ing040", "cantidad": 1, "unidad": "pza" }
@@ -21,7 +21,7 @@ export const menusBebidaData = [
     "desc": [
       "Licuar las fresas con el agua."
     ],
-    "ingredientes": [
+    "ingr_beb": [
       { "id": "ing042", "cantidad": 100, "unidad": "ml" },
       { "id": "ing016", "cantidad": 17, "unidad": "pza", "nota": "fresas medianas" }
     ],
@@ -35,7 +35,7 @@ export const menusBebidaData = [
     "desc": [
       "Licuar las piezas de guayaba con el agua."
     ],
-    "ingredientes": [
+    "ingr_beb": [
       { "id": "ing042", "cantidad": 250, "unidad": "ml" },
       { "id": "ing022", "cantidad": 2, "unidad": "pza" }
     ],
@@ -49,7 +49,7 @@ export const menusBebidaData = [
     "desc": [
       "Licuar la zarzamora con el agua."
     ],
-    "ingredientes": [
+    "ingr_beb": [
       { "id": "ing042", "cantidad": 250, "unidad": "ml" },
       { "id": "ing028", "cantidad": 1, "unidad": "taza" }
     ],
@@ -63,7 +63,7 @@ export const menusBebidaData = [
     "desc": [
       "Servir una taza de leche."
     ],
-    "ingredientes": [
+    "ingr_beb": [
       { "id": "ing035", "cantidad": 1, "unidad": "taza" }
     ],
     "categoria": "Bebida",
@@ -76,7 +76,7 @@ export const menusBebidaData = [
     "desc": [
       "Servir agua fresca de avena endulzada con stevia."
     ],
-    "ingredientes": [
+    "ingr_beb": [
       { "id": "ing042", "cantidad": 300, "unidad": "ml" },
       { "id": "ing029", "cantidad": 2, "unidad": "cda", "nota": "20 g aprox" },
       { "id": "ing040", "cantidad": 1, "unidad": "pza" }
@@ -91,7 +91,7 @@ export const menusBebidaData = [
     "desc": [
       "Licuar el pepino con el agua y agregar stevia."
     ],
-    "ingredientes": [
+    "ingr_beb": [
       { "id": "ing042", "cantidad": 300, "unidad": "ml" },
       { "id": "ing047", "cantidad": 50, "unidad": "g", "nota": "medio pepino" },
       { "id": "ing040", "cantidad": 1, "unidad": "pza" }
@@ -106,7 +106,7 @@ export const menusBebidaData = [
     "desc": [
       "Licuar la sandía con el agua y endulzar con stevia."
     ],
-    "ingredientes": [
+    "ingr_beb": [
       { "id": "ing042", "cantidad": 300, "unidad": "ml" },
       { "id": "ing048", "cantidad": 100, "unidad": "g", "nota": "1 taza" },
       { "id": "ing040", "cantidad": 1, "unidad": "pza" }
@@ -121,7 +121,7 @@ export const menusBebidaData = [
     "desc": [
       "Servir un vaso de agua de tamarindo endulzado con stevia."
     ],
-    "ingredientes": [
+    "ingr_beb": [
       { "id": "ing042", "cantidad": 300, "unidad": "ml" },
       { "id": "ing053", "cantidad": 15, "unidad": "g", "nota": "1 cda" },
       { "id": "ing040", "cantidad": 1, "unidad": "pza" }

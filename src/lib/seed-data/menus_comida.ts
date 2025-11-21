@@ -13,7 +13,7 @@ export const menusComidaData = [
       "Cocinar la milanesa de pollo con aceite y condimentar.",
       "Trocear el pollo, agregar a la pasta y servir."
     ],
-    "ingredientes": [
+    "ingr_com": [
       { "id": "ing001", "cantidad": 60, "unidad": "g" },
       { "id": "ing002", "cantidad": "1/2", "unidad": "taza" },
       { "id": "ing003", "cantidad": 5, "unidad": "cda" },
@@ -37,7 +37,7 @@ export const menusComidaData = [
       "Calentar tortillas, rellenar y freír ligeramente.",
       "Servir con lechuga, jitomate y salsa."
     ],
-    "ingredientes": [
+    "ingr_com": [
       { "id": "ing010", "cantidad": 84, "unidad": "g" },
       { "id": "ing011", "cantidad": 1, "unidad": "pza" },
       { "id": "ing012", "cantidad": 1, "unidad": "g", "nota": "al gusto" },
@@ -60,7 +60,7 @@ export const menusComidaData = [
       "Partir bolillo y untar frijoles; agregar panela.",
       "Preparar salsa mexicana con jitomate, cebolla y cilantro."
     ],
-    "ingredientes": [
+    "ingr_com": [
       { "id": "ing017", "cantidad": 1, "unidad": "pza" },
       { "id": "ing018", "cantidad": 80, "unidad": "g" },
       { "id": "ing019", "cantidad": 43, "unidad": "g" },
@@ -86,7 +86,7 @@ export const menusComidaData = [
       "Agregar crema y mayonesa.",
       "Servir en tostadas."
     ],
-    "ingredientes": [
+    "ingr_com": [
       { "id": "ing023", "cantidad": 87, "unidad": "g", "nota": "cocido" },
       { "id": "ing002", "cantidad": "1/2", "unidad": "taza" },
       { "id": "ing024", "cantidad": 1, "unidad": "pza" },
@@ -109,7 +109,7 @@ export const menusComidaData = [
       "Colocar mezcla en sartén.",
       "Servir con miel."
     ],
-    "ingredientes": [
+    "ingr_com": [
       { "id": "ing029", "cantidad": 1, "unidad": "taza" },
       { "id": "ing030", "cantidad": 1, "unidad": "pza" },
       { "id": "ing031", "cantidad": 1, "unidad": "pza" },
@@ -133,7 +133,7 @@ export const menusComidaData = [
       "Cocinar pan hasta dorar.",
       "Servir caliente."
     ],
-    "ingredientes": [
+    "ingr_com": [
       { "id": "ing036", "cantidad": 2, "unidad": "pza" },
       { "id": "ing030", "cantidad": 2, "unidad": "pza" },
       { "id": "ing035", "cantidad": 1, "unidad": "cda" },
@@ -157,7 +157,7 @@ export const menusComidaData = [
       "Agregar huevo y cocinar.",
       "Servir con tortillas y frijoles."
     ],
-    "ingredientes": [
+    "ingr_com": [
       { "id": "ing030", "cantidad": 2, "unidad": "pza" },
       { "id": "ing025", "cantidad": "1/2", "unidad": "pza" },
       { "id": "ing011", "cantidad": "1/2", "unidad": "pza" },
@@ -182,7 +182,7 @@ export const menusComidaData = [
       "Calentar tortillas y rellenar.",
       "Acompañar con lechuga."
     ],
-    "ingredientes": [
+    "ingr_com": [
       { "id": "ing023", "cantidad": 60, "unidad": "g" },
       { "id": "ing002", "cantidad": "1/2", "unidad": "pza" },
       { "id": "ing025", "cantidad": "1/2", "unidad": "pza" },
@@ -205,7 +205,7 @@ export const menusComidaData = [
       "Abrir bolillo y untar mayonesa.",
       "Rellenar y servir con lechuga."
     ],
-    "ingredientes": [
+    "ingr_com": [
       { "id": "ing023", "cantidad": 60, "unidad": "g", "nota": "desmenuzado" },
       { "id": "ing049", "cantidad": 1, "unidad": "cda" },
       { "id": "ing011", "cantidad": "1/3", "unidad": "pza" },
@@ -229,7 +229,7 @@ export const menusComidaData = [
       "Calentar tortillas.",
       "Servir con frijoles, cebolla y cilantro."
     ],
-    "ingredientes": [
+    "ingr_com": [
       { "id": "ing051", "cantidad": "2/3", "unidad": "taza" },
       { "id": "ing049", "cantidad": 1, "unidad": "cda" },
       { "id": "ing019", "cantidad": "1/2", "unidad": "taza" },

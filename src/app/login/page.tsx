@@ -16,7 +16,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 
-
 const loginSchema = z.object({
   email: z.string().email({ message: "Por favor, introduce un correo electrónico válido." }),
   password: z.string().min(6, { message: "La contraseña debe tener al menos 6 caracteres." }),
@@ -45,7 +44,6 @@ export default function LoginPage() {
     }
   }, [user, isUserLoading, router]);
 
-
   const onSubmit: SubmitHandler<LoginFormValues> = async (data) => {
     try {
       initiateEmailSignIn(auth, data.email, data.password);
@@ -53,7 +51,6 @@ export default function LoginPage() {
         title: "Iniciando sesión...",
         description: "Serás redirigido en un momento.",
       });
-      // The useEffect will handle redirection upon successful login
     } catch (error: any) {
       toast({
         variant: "destructive",
@@ -66,6 +63,8 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-mint to-celadon-light flex items-center justify-center p-4">
       <div className="w-full max-w-4xl bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border-none overflow-hidden grid md:grid-cols-2">
+        
+        {/* Imagen lateral */}
         <div className="hidden md:block">
           <Image
             src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?q=80&w=2070&auto=format&fit=crop"
@@ -77,6 +76,7 @@ export default function LoginPage() {
           />
         </div>
 
+        {/* Formulario */}
         <div className="flex flex-col justify-center p-8 md:p-12">
           <div className="text-center mb-8">
             <h1 className="text-4xl font-headline font-bold text-primary tracking-tight">
@@ -89,6 +89,8 @@ export default function LoginPage() {
 
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 max-w-md mx-auto w-full">
+              
+              {/* Email */}
               <FormField
                 control={form.control}
                 name="email"
@@ -104,6 +106,8 @@ export default function LoginPage() {
                   </FormItem>
                 )}
               />
+
+              {/* Password */}
               <FormField
                 control={form.control}
                 name="password"
@@ -111,14 +115,14 @@ export default function LoginPage() {
                   <FormItem>
                     <div className="relative">
                       <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                       <FormControl>
+                      <FormControl>
                         <Input
                           type={showPassword ? "text" : "password"}
                           placeholder="Contraseña"
                           className="pl-10 pr-10 h-12"
                           {...field}
                         />
-                       </FormControl>
+                      </FormControl>
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
@@ -127,10 +131,12 @@ export default function LoginPage() {
                         {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                       </button>
                     </div>
-                     <FormMessage />
+                    <FormMessage />
                   </FormItem>
                 )}
               />
+
+              {/* Botón login */}
               <Button
                 type="submit"
                 className="w-full bg-accent hover:bg-accent/90 text-accent-foreground h-12 text-base font-bold rounded-lg shadow-md transform transition-transform hover:scale-105"
@@ -140,15 +146,26 @@ export default function LoginPage() {
               </Button>
             </form>
           </Form>
-          
-          <div className="text-center text-sm text-gray-500 mt-6">
-            <p>
-              ¿No tienes cuenta?{' '}
-              <Link href="/signup" className="font-semibold text-accent hover:underline">
-                Regístrate
-              </Link>
-            </p>
-          </div>
+
+          {/* Registro + botón volver */}
+<div className="flex items-center justify-between mt-6 max-w-md mx-auto w-full">
+  <Button
+    variant="outline"
+    size="sm"
+    className="text-primary/80 hover:text-primary hover:bg-primary/10 px-4 py-2 rounded-md shadow-sm"
+    asChild
+  >
+    <Link href="/">Volver</Link>
+  </Button>
+
+  <p className="text-sm text-gray-500">
+    ¿No tienes cuenta?{' '}
+    <Link href="/signup" className="font-semibold text-accent hover:underline">
+      Regístrate
+    </Link>
+  </p>
+</div>
+
         </div>
       </div>
     </div>

@@ -7,7 +7,7 @@ export const menusColacionData = [
       "Picar el mango hasta llenar una taza.",
       "Servir."
     ],
-    "ingredientes": [
+    "ingr_col": [
       { "id": "ing008", "cantidad": 1, "unidad": "taza" }
     ],
     "categoria": "Colación",
@@ -20,7 +20,7 @@ export const menusColacionData = [
     "desc": [
       "Tomar una guayaba."
     ],
-    "ingredientes": [
+    "ingr_col": [
       { "id": "ing022", "cantidad": 1, "unidad": "pza" }
     ],
     "categoria": "Colación",
@@ -33,7 +33,7 @@ export const menusColacionData = [
     "desc": [
       "Tomar una manzana."
     ],
-    "ingredientes": [
+    "ingr_col": [
       { "id": "ing027", "cantidad": 1, "unidad": "pza" }
     ],
     "categoria": "Colación",
@@ -42,13 +42,13 @@ export const menusColacionData = [
   {
     "tipo_menu": "colacion",
     "id": "cl004",
-    "nom_cola": "Biónico",
+    "nom_col": "Biónico",
     "desc": [
       "Picar una taza de fruta al gusto.",
       "Agregar yogurth a la fruta.",
       "Servir con granola."
     ],
-    "ingredientes": [
+    "ingr_col": [
       { "id": "ing041", "cantidad": 1, "unidad": "taza", "nota": "120 ml aprox" },
       { "id": "ing044", "cantidad": 1, "unidad": "taza" },
       { "id": "ing043", "cantidad": 1, "unidad": "cda", "nota": "15 g aprox" }
@@ -66,7 +66,7 @@ export const menusColacionData = [
       "Agregar agua fría y mezclar.",
       "Vaciar en molde y refrigerar."
     ],
-    "ingredientes": [
+    "ingr_col": [
       { "id": "ing046", "cantidad": 10, "unidad": "g" },
       { "id": "ing042", "cantidad": 100, "unidad": "ml" }
     ],
@@ -81,7 +81,7 @@ export const menusColacionData = [
       "Picar el pepino y la sandía.",
       "Agregar en un recipiente y exprimir limón."
     ],
-    "ingredientes": [
+    "ingr_col": [
       { "id": "ing047", "cantidad": 1, "unidad": "pza" },
       { "id": "ing048", "cantidad": 1, "unidad": "taza", "nota": "100 g aprox" },
       { "id": "ing021", "cantidad": "1/2", "unidad": "pza" }
@@ -97,7 +97,7 @@ export const menusColacionData = [
       "Quitar la cáscara a la fruta.",
       "Rallar y servir en un recipiente."
     ],
-    "ingredientes": [
+    "ingr_col": [
       { "id": "ing047", "cantidad": 1, "unidad": "pza" },
       { "id": "ing002", "cantidad": 1, "unidad": "pza" },
       { "id": "ing050", "cantidad": "1/3", "unidad": "pza" },
@@ -113,7 +113,7 @@ export const menusColacionData = [
     "desc": [
       "Tomar una naranja."
     ],
-    "ingredientes": [
+    "ingr_col": [
       { "id": "ing052", "cantidad": "1/2", "unidad": "pza" }
     ],
     "categoria": "Colación",

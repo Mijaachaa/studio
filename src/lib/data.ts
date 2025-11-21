@@ -15,7 +15,7 @@ type WelcomeData = {
 export async function getWelcomeData(): Promise<WelcomeData> {
   // In a real app, you would fetch this from Firestore
   const content = {
-    title: 'MN Optimization',
+    title: 'PTIMIZATION',
     slogan: 'Nutriendo al futuro',
     footerText: '© 2025 MN Optimization. Un producto para el futuro de la nutrición.',
   };
