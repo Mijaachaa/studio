@@ -36,10 +36,13 @@ export default function Step5Summary({ onBack, data }: Props) {
     quantity: number;
     unit: string;
   }) => {
-    if (ing.unit === "g" && ing.quantity >= 1000) {
-      return `${ing.name}: ${(ing.quantity / 1000).toFixed(2)} kg`;
+    // Redondear a 2 decimales para evitar números muy largos
+    const quantity = Number(ing.quantity.toFixed(2));
+
+    if (ing.unit === "g" && quantity >= 1000) {
+      return `${ing.name}: ${(quantity / 1000).toFixed(2)} kg`;
     }
-    return `${ing.name}: ${ing.quantity}${ing.unit}`;
+    return `${ing.name}: ${quantity} ${ing.unit}`;
   };
 
   // ------------------------------
@@ -128,7 +131,7 @@ export default function Step5Summary({ onBack, data }: Props) {
         data.totalIngredients?.map((ing) => ({
           id: ing.id,
           nombre: ing.name,
-          cantidad: ing.quantity,
+          cantidad: Number(ing.quantity.toFixed(2)),
           unidad: ing.unit,
         })) || [],
       fecha_creacion: serverTimestamp(),
@@ -219,9 +222,9 @@ export default function Step5Summary({ onBack, data }: Props) {
         {/* INGREDIENTES */}
         <div>
           <h3 className="font-semibold text-primary">Ingredientes</h3>
-          <ul className="list-disc list-inside text-muted-foreground columns-2">
-            {data.totalIngredients?.map((ing) => (
-              <li key={ing.name}>{formatIngredient(ing)}</li>
+          <ul className="list-disc list-inside text-muted-foreground columns-1 sm:columns-2">
+            {data.totalIngredients?.map((ing, index) => (
+              <li key={`${ing.name}-${index}`}>{formatIngredient(ing)}</li>
             ))}
           </ul>
         </div>
@@ -235,24 +238,19 @@ export default function Step5Summary({ onBack, data }: Props) {
         </div>
 
         {/* ------------------------ BOTONES ------------------------ */}
-        <div className="flex justify-between pt-6">
+        <div className="flex flex-col-reverse sm:flex-row sm:justify-between gap-4 pt-6">
 
-          <Button onClick={onBack} variant="outline" size="lg">
+          <Button onClick={onBack} variant="outline" size="lg" className="w-full sm:w-auto">
             ← Atrás
           </Button>
 
-          <div className="flex gap-4">
-
-            {/* 🔥 SOLO GUARDAR */}
-            <Button onClick={handleSaveMenu} size="lg">
-              Guardar Menú
-            </Button>
-
-            {/* 🔥 SOLO PDF */}
-            <Button onClick={generatePDF} variant="secondary" size="lg">
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Button onClick={generatePDF} variant="secondary" size="lg" className="w-full sm:w-auto">
               Descargar PDF
             </Button>
-
+            <Button onClick={handleSaveMenu} size="lg" className="w-full sm:w-auto">
+              Guardar Menú
+            </Button>
           </div>
         </div>
       </CardContent>
